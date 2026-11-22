@@ -403,6 +403,7 @@
   flex-direction: column;
   border-left: 3px solid var(--color-accent);
   background: color-mix(in srgb, var(--color-accent-soft) 40%, transparent);
+  position: relative; /* anchors the Go live button */
 }
 
 /* Scout canvas — ink border + tint instead of rust */
@@ -649,4 +650,62 @@
 
 .pbpv2__challenge--overturned {
   color: var(--color-accent);
+}
+
+/* At-bat outcome: closes the pitch table (PROMPT_ab_outcome.md A3). */
+.pbpv2__outcome-cell {
+  padding: 0;
+}
+
+.pbpv2__outcome {
+  margin-top: 6px;
+  border-top: 2px solid var(--color-ink);
+  padding: 10px 0 2px 12px;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  column-gap: 10px;
+  row-gap: 6px;
+}
+
+.pbpv2__outcome-text {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.pbpv2__outcome-detail {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.pbpv2__outcome-next {
+  margin-top: 10px;
+  padding: 8px 0 0 12px;
+  border-top: 1px dashed var(--color-border-strong);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.pbpv2__outcome-next-name {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Go live: shown once the viewer scrolls up in the live pitch list. */
+.pbpv2__go-live-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12px;
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
 }

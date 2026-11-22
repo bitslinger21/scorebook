@@ -36,6 +36,8 @@ import { fmtClock } from "./game/pregameLineups";
 import { HeadToHeadScreen } from "./game/HeadToHeadScreen";
 import { isHalfInningTransition, deriveDueUpNext, deriveHalfJustEnded } from "./game/halfInningTransition";
 import { batterUpAfter, playEndsGame, postPlayState, upNextAtBat } from "./game/atBatTransitions";
+import { buildOutcome, useOutcomeHold, type AtBatOutcome } from "./game/atBatOutcome";
+import { batterTodayLine } from "./game/lineupUtils";
 import type { AtBatState } from "../components/AtBatCard/atBatTypes";
 
 function ordinal(n: number): string {
@@ -328,7 +330,12 @@ export function GamePage(): ReactElement {
   // reliable real-time signal, independent of the REST fetch or play status fields.
   const dailyIndicatesFinal = gameId != null && gameOverrides.get(gameId)?.phase === 'FINAL';
 
-  const isFinalGame = game?.status === "final" || liveEndedFinal || updatesIndicateFinal || dailyIndicatesFinal || navStatusHint === 'final';
+  // A game-ending play stays in the live view until its outcome row has been
+  // seen (PROMPT_ab_outcome.md A1), whichever final signal lands first.
+  const [gameEndHold, setGameEndHold] = useState(false);
+  const gameEndHoldRef = useRef(false);
+
+  const isFinalGame = !gameEndHold && (game?.status === "final" || liveEndedFinal || updatesIndicateFinal || dailyIndicatesFinal || navStatusHint === 'final');
 
   // Final inning: last play's inning (stableUpdates is the authoritative source; fall back to
   // currentInning from the REST snapshot, which is now populated from the schedule API).
@@ -373,24 +380,47 @@ export function GamePage(): ReactElement {
   // If that call is ever wrong (a scoring correction), the feed wins: a later
   // live pitch switches back.
   const localFinalAtRef = useRef<number | null>(null);
+  const handOffToScout = useCallback((): void => {
+    const plays = stableUpdatesRef.current;
+    if (plays[plays.length - 1]?.status !== 'final') localFinalAtRef.current = plays.length;
+    liveEndedFinalRef.current = true;
+    setLiveEndedFinal(true);
+    setScoutMarkerIdx(plays.length);
+    setScoutPlaying(false);
+  }, []);
+
   useEffect(() => {
     const last = stableUpdates[stableUpdates.length - 1];
+    if (gameEndHoldRef.current && last?.status === 'live' && !playEndsGame(last)) {
+      gameEndHoldRef.current = false;
+      setGameEndHold(false);
+    }
     if (localFinalAtRef.current != null && stableUpdates.length > localFinalAtRef.current && last?.status === 'live' && !playEndsGame(last)) {
       localFinalAtRef.current = null;
       liveEndedFinalRef.current = false;
       setLiveEndedFinal(false);
     }
     if (liveEndedFinalRef.current) return;
+    // Only a viewer who was already following gets the hold: a page opened on a
+    // just-ended game goes straight to Scout.
+    const wasFollowing = hasSeenLiveRef.current;
     if (last?.status === 'live') hasSeenLiveRef.current = true;
     const endsHere = last?.status === 'final' || playEndsGame(last ?? null);
     if (endsHere && hasSeenLiveRef.current) {
-      if (last?.status !== 'final') localFinalAtRef.current = stableUpdates.length;
-      liveEndedFinalRef.current = true;
-      setLiveEndedFinal(true);
-      setScoutMarkerIdx(stableUpdates.length);
-      setScoutPlaying(false);
+      if (wasFollowing && last?.isFinalPitchOfAtBat === true && last.playResult != null) {
+        gameEndHoldRef.current = true;
+        setGameEndHold(true);
+      } else if (!gameEndHoldRef.current) {
+        handOffToScout();
+      }
     }
-  }, [stableUpdates]);
+  }, [stableUpdates, handOffToScout]);
+
+  useOutcomeHold(gameEndHold, () => {
+    gameEndHoldRef.current = false;
+    setGameEndHold(false);
+    handOffToScout();
+  });
 
   // Handle game navigation while mounted (e.g. browsing /game/A → /game/B).
   // On first mount prevGameIdRef is null, so nothing resets — the useState
@@ -403,6 +433,8 @@ export function GamePage(): ReactElement {
       scoutPositionStore.clear(prevGameIdRef.current);
       setScoutMarkerIdx(0);
       setScoutPlaying(false);
+      gameEndHoldRef.current = false;
+      setGameEndHold(false);
     }
     prevGameIdRef.current = gameId;
   }, [gameId]);
@@ -840,7 +872,7 @@ export function GamePage(): ReactElement {
   // so we leave it as-is everywhere and only add a distinct "due up next"
   // signal, derived from box score lineup order, for the transition surfaces
   // (PROMPT_half_inning_transition.md).
-  const inHalfInningTransition = !isFinalGame && isHalfInningTransition(latest);
+  const inHalfInningTransition = !isFinalGame && !gameEndHold && isHalfInningTransition(latest);
   const dueUpNext = useMemo(
     () => (inHalfInningTransition && latest != null && boxScore != null && game != null
       ? deriveDueUpNext(latest, boxScore, replayUpdates, completedAtBats, { homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr })
@@ -917,7 +949,7 @@ export function GamePage(): ReactElement {
   // That at-bat stays the one shown — the views draw a current at-bat that has
   // its result as finished (scorecard, At-bats row).
   const lastClosed = completedAtBats.length > 0 ? completedAtBats[completedAtBats.length - 1] : null;
-  const headClosed = isFinalGame && currentAtBat == null && lastClosed != null && latest?.atBatIndex === lastClosed.atBatIndex
+  const headClosed = (isFinalGame || gameEndHold) && currentAtBat == null && lastClosed != null && latest?.atBatIndex === lastClosed.atBatIndex
     ? lastClosed
     : null;
   // Live, not the 3rd out, game not over: pre-stage the next batter (Part B) —
@@ -933,6 +965,59 @@ export function GamePage(): ReactElement {
   const viewCompletedAtBats = useMemo(
     () => (headClosed != null ? completedAtBats.slice(0, -1) : completedAtBats),
     [headClosed, completedAtBats],
+  );
+
+  // The at-bat outcome row (PROMPT_ab_outcome.md Part A). The finished at-bat
+  // keeps the feed's canvas until the next batter's first pitch; the batter card
+  // and matchup still pre-stage him (above). Everything else on the screen
+  // follows viewCurrentAtBat, so this only reroutes the feed.
+  const [outcomeDoneFor, setOutcomeDoneFor] = useState<number | null>(null);
+  const liveEnded = !isFinalGame && currentAtBat == null && lastClosed != null
+    && latest?.isFinalPitchOfAtBat === true && latest.atBatIndex === lastClosed.atBatIndex
+    && outcomeDoneFor !== lastClosed.atBatIndex;
+  const candidate = headClosed ?? (liveEnded ? lastClosed : null);
+  const outcomeAtBat = candidate?.result != null ? candidate : null;
+
+  // The 3rd out: Due Up takes over, once the row has been seen.
+  useOutcomeHold(
+    outcomeAtBat != null && inHalfInningTransition,
+    () => setOutcomeDoneFor(outcomeAtBat?.atBatIndex ?? null),
+  );
+  // A pinch hitter or lineup refresh changes who's up: he takes the canvas.
+  const stagedRef = useRef<{ atBatIndex: number; batterId: number } | null>(null);
+  useEffect(() => {
+    if (outcomeAtBat == null || upNext == null) return;
+    const staged = stagedRef.current;
+    if (staged == null || staged.atBatIndex !== outcomeAtBat.atBatIndex) {
+      stagedRef.current = { atBatIndex: outcomeAtBat.atBatIndex, batterId: upNext.batterId };
+    } else if (staged.batterId !== upNext.batterId) {
+      setOutcomeDoneFor(outcomeAtBat.atBatIndex);
+    }
+  }, [outcomeAtBat, upNext]);
+
+  const outcome = useMemo((): AtBatOutcome | null => {
+    if (outcomeAtBat == null || latest == null) return null;
+    let next: { batterId: number; name: string } | null = null;
+    if (upNext != null) {
+      next = { batterId: upNext.batterId, name: upNext.batterName };
+    } else if (isFinalGame) {
+      // Scout: whoever actually batted next. Known, not projected.
+      const after = stableUpdates.find((u, i) => i >= scoutMarkerIdx && u.atBatIndex !== latest.atBatIndex);
+      if (after?.batterId != null && after.inning === latest.inning && after.half === latest.half) {
+        next = { batterId: after.batterId, name: after.batterName ?? "" };
+      }
+    }
+    const line = next != null ? batterTodayLine(completedAtBats, next.batterId) : null;
+    const walkOff = latest.half === "bottom" && playEndsGame(latest) && latest.homeScore > latest.awayScore;
+    return buildOutcome(outcomeAtBat, latest, walkOff, next != null ? {
+      ...next,
+      today: line != null && line.ab > 0 ? `Today ${line.h}-for-${line.ab}` : null,
+    } : null);
+  }, [outcomeAtBat, latest, upNext, isFinalGame, stableUpdates, scoutMarkerIdx, completedAtBats]);
+  const feedCurrentAtBat = outcomeAtBat ?? viewCurrentAtBat;
+  const feedCompletedAtBats = useMemo(
+    () => (outcomeAtBat != null && headClosed == null ? completedAtBats.slice(0, -1) : viewCompletedAtBats),
+    [outcomeAtBat, headClosed, completedAtBats, viewCompletedAtBats],
   );
   // The play as the up-next view shows it: his name, 0-0, and the outs and
   // bases the finished play left. Otherwise the play itself.
@@ -1322,8 +1407,9 @@ export function GamePage(): ReactElement {
               <div className="game-page__right-anchor" ref={pitchByPitchAnchorRef}>
                 <div className="game-page__right-col">
                   <PitchByPitchV2
-                    completedAtBats={viewCompletedAtBats}
-                    currentAtBat={viewCurrentAtBat}
+                    completedAtBats={feedCompletedAtBats}
+                    currentAtBat={feedCurrentAtBat}
+                    outcome={outcome}
                     game={game}
                     boxScore={boxScore}
                     scoringByAtBat={scoringByAtBat}
@@ -1337,7 +1423,7 @@ export function GamePage(): ReactElement {
                     flipped={scorecardOpen}
                     onFlipChange={handleScorecardFlip}
                     onScorecardNeed={onScorecardNeed}
-                    dueUpNext={dueUpNext}
+                    dueUpNext={outcome != null ? null : dueUpNext}
                     clips={visibleClipIndex}
                     playerClips={visibleClips}
                     playingClipId={activeClipId}

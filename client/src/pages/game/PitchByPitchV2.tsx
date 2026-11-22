@@ -1,3 +1,4 @@
+import type { AtBatOutcome } from "./atBatOutcome";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -199,6 +200,34 @@ function ScoringChip({ info }: { info: ScoringInfo }): ReactElement {
 
 interface ZoneChipProps {
   n: number;
+}
+
+// Closes the pitch table when an at-bat ends (PROMPT_ab_outcome.md A3): the
+// result, where the viewer is already looking. No "RESULT" label.
+function OutcomeRow({ outcome, scoring, orderByBatter }: {
+  outcome: AtBatOutcome;
+  scoring: ScoringInfo | null;
+  orderByBatter?: ReadonlyMap<number, number>;
+}): ReactElement {
+  return (
+    <tr>
+      <td colSpan={6} className="pbpv2__outcome-cell">
+        <div className="pbpv2__outcome">
+          <span className="pbpv2__outcome-text">{outcome.text}</span>
+          {outcome.detail != null && <span className="pbpv2__outcome-detail">{outcome.detail}</span>}
+          {scoring != null && <ScoringChip info={scoring} />}
+        </div>
+        {outcome.next != null && (
+          <div className="pbpv2__outcome-next">
+            <Pill tone="soft" style={{ fontSize: 10 }}>UP NEXT</Pill>
+            {renderOrderSpot(orderByBatter, outcome.next.batterId)}
+            <span className="pbpv2__outcome-next-name">{outcome.next.name}</span>
+            {outcome.next.today != null && <span>· {outcome.next.today}</span>}
+          </div>
+        )}
+      </td>
+    </tr>
+  );
 }
 
 function ZoneChip({ n }: ZoneChipProps): ReactElement {
@@ -663,6 +692,9 @@ interface PitchByPitchV2Props {
       stale LIVE pill. Same batter the Due Up tile leads with (one answer,
       two places). See PROMPT_half_inning_transition.md §3g. */
   dueUpNext?: DueUpNext | null;
+  /** `currentAtBat` has just ended: it stays in the canvas, closed by this
+   *  outcome row (PROMPT_ab_outcome.md Part A). Null while an at-bat is open. */
+  outcome?: AtBatOutcome | null;
   /** This game's play → clip mapping, already scout-gated by the caller — drives
    *  the Watch buttons and scorecard marks (PROMPT_video_clips.md). */
   clips?: readonly ClipIndexWire[];
@@ -674,7 +706,7 @@ interface PitchByPitchV2Props {
   onCloseClip?: () => void;
 }
 
-export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, scoringByAtBat, runnerFinalBaseByAtBat, orderByBatter, isReplayMode = false, scoutMode = false, allCompletedAtBats, markerAtBatIndex, onSeek, scoutControls, flipped: flippedProp, onFlipChange, onScorecardNeed, dueUpNext = null, clips = [], playerClips = [], playingClipId = null, onPlayClip, onCloseClip }: PitchByPitchV2Props): ReactElement {
+export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, scoringByAtBat, runnerFinalBaseByAtBat, orderByBatter, isReplayMode = false, scoutMode = false, allCompletedAtBats, markerAtBatIndex, onSeek, scoutControls, flipped: flippedProp, onFlipChange, onScorecardNeed, dueUpNext = null, outcome = null, clips = [], playerClips = [], playingClipId = null, onPlayClip, onCloseClip }: PitchByPitchV2Props): ReactElement {
   const clipByAtBatIndex = useMemo(() => {
     const m = new Map<number, ClipIndexWire>();
     for (const c of clips) if (c.atBatIndex != null) m.set(c.atBatIndex, c);
@@ -697,7 +729,9 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
   const isStreaming = isLive || (isReplayMode && !scoutMode);
   // Canvas layout: live and replay-mode games (including final-game scout replay).
   // scoutMode is intentionally not excluded — GamePage sets both for final games.
-  const useCanvasLayout = isLive || isReplayMode;
+  // An outcome row counts: a game-ending play is held in the canvas even if the
+  // schedule's FINAL lands first.
+  const useCanvasLayout = isLive || isReplayMode || outcome != null;
 
   // Old-layout live-follow state machine (inert in canvas mode — bodyRef.current is null)
   const [following, setFollowing] = useState(true);
@@ -764,9 +798,10 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [completedAtBats.length, currentAtBat?.pitches.length]);
 
-  // Canvas live mode: auto-scroll pitch region to bottom when new pitches arrive.
+  // Canvas live mode: auto-scroll pitch region to bottom when new pitches arrive,
+  // unless the viewer has scrolled up in it.
   useLayoutEffect(() => {
-    if (!useCanvasLayout || scoutMode) return;
+    if (!useCanvasLayout || scoutMode || !followingRef.current) return;
     const el = canvasPitchesRef.current;
     if (el == null) return;
     el.scrollTop = el.scrollHeight;
@@ -792,6 +827,22 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
     el.scrollTop = 0;
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [markerAtBatIndex, useCanvasLayout, scoutMode]);
+
+  // A new batter replaces the pitch list, so the old reading position is gone.
+  useLayoutEffect(() => {
+    followingRef.current = true;
+    setFollowing(true);
+  }, [currentAtBat?.atBatIndex]);
+
+  // The outcome row lands: bring it into view (a long at-bat may have pushed it
+  // below the fold), unless the viewer has broken follow. Declared after the
+  // reset-to-top effect so a Scout seek onto a final pitch ends on the row.
+  useLayoutEffect(() => {
+    const el = canvasPitchesRef.current;
+    if (outcome == null || el == null || !followingRef.current) return;
+    el.scrollTop = el.scrollHeight;
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [outcome?.text, outcome?.detail, outcome?.next?.batterId, markerAtBatIndex]);
 
   // Live canvas "Earlier at-bats" ref — used in wheel handler to let native scroll work.
   const liveEarlierRef = useRef<HTMLDivElement>(null);
@@ -1024,6 +1075,24 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
     followingRef.current = atTop;
     setFollowing(atTop);
     if (atTop) setNewCount(0);
+  }
+
+  // Live canvas: scrolling up in the pitch list stops it following the newest
+  // pitch; the rest of the page keeps updating. Back at the bottom re-arms it.
+  function handleCanvasScroll(): void {
+    const el = canvasPitchesRef.current;
+    if (el == null) return;
+    const atBottom = el.scrollHeight - el.scrollTop - el.clientHeight <= 8;
+    if (atBottom === followingRef.current) return;
+    followingRef.current = atBottom;
+    setFollowing(atBottom);
+  }
+
+  function goLive(): void {
+    const el = canvasPitchesRef.current;
+    if (el != null) el.scrollTop = el.scrollHeight;
+    followingRef.current = true;
+    setFollowing(true);
   }
 
   function jumpToLive(): void {
@@ -1356,6 +1425,36 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
     setFlipped(true);
   }
 
+  // The finished badge: the same cell wherever a closed at-bat is drawn.
+  function renderFinishedCell(atBat: AtBatState, width = 40): ReactElement {
+    const { base: runnerFinal, isOut: runnerOut } = lastRunnerStop(runnerFinalBaseByAtBat?.get(atBat.atBatIndex));
+    const cellProps = playResultToCellProps(atBat.result, atBat.scorebookCode);
+    const scored = atBat.result === 'HomeRun'
+      || scoredByAtBatIndex.has(atBat.atBatIndex)
+      || (!runnerOut && runnerFinal != null && runnerFinal >= 4);
+    return (
+      <ScorebookCell
+        codeIn
+        {...cellProps}
+        finalBase={runnerOut ? undefined : (runnerFinal ?? cellProps.finalBase)}
+        outAt={runnerOut ? runnerFinal : undefined}
+        scored={scored}
+        width={width}
+      />
+    );
+  }
+
+  // "· Single to LF · 1-1": the canvas header once its at-bat has ended.
+  function renderFinishedSummary(atBat: AtBatState, finished: AtBatOutcome): ReactElement {
+    return (
+      <span className="pbpv2__pa-summary">
+        · {playResultToLabel(atBat.result, atBat.scorebookCode)}
+        {finished.hitTo != null && ` to ${finished.hitTo}`}
+        {atBat.finalCount != null && <span className="num"> · {atBat.finalCount}</span>}
+      </span>
+    );
+  }
+
   // Shared collapsed-row renderer — used in both canvas "Earlier" zone and old layout.
   // Scout mode has no accordion model: one marker the whole screen reflects, so a
   // click here SEEKS instead of expanding in place (PROMPT_scout_earlier_ab_seek.md).
@@ -1384,23 +1483,7 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
             />
           </div>
 
-          {(() => {
-            const { base: runnerFinal, isOut: runnerOut } = lastRunnerStop(runnerFinalBaseByAtBat?.get(atBat.atBatIndex));
-            const cellProps = playResultToCellProps(atBat.result, atBat.scorebookCode);
-            const scored = atBat.result === 'HomeRun'
-              || scoredByAtBatIndex.has(atBat.atBatIndex)
-              || (!runnerOut && runnerFinal != null && runnerFinal >= 4);
-            return (
-              <ScorebookCell
-                codeIn
-                {...cellProps}
-                finalBase={runnerOut ? undefined : (runnerFinal ?? cellProps.finalBase)}
-                outAt={runnerOut ? runnerFinal : undefined}
-                scored={scored}
-                width={40}
-              />
-            );
-          })()}
+          {renderFinishedCell(atBat)}
 
           <div className="pbpv2__pa-text">
             {renderOrderSpot(orderByBatter, atBat.batterId)}
@@ -1622,19 +1705,26 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
                         <span className="pbpv2__pa-inning">{halfLabel(currentAtBat.half, currentAtBat.inning)}</span>
                         <TeamMark logoUrl={currentAtBat.half === "top" ? awayLogoUrl : homeLogoUrl} abbr={currentAtBat.half === "top" ? awayAbbr : homeAbbr} size={22} />
                       </div>
-                      <span />
+                      {outcome != null ? renderFinishedCell(currentAtBat, 44) : <span />}
                       <div className="pbpv2__pa-text">
                         {renderOrderSpot(orderByBatter, currentAtBat.batterId)}
                         <Link to={`/player/${currentAtBat.batterId}`} state={{ fromGame: game?.providerGameId }} className="pbpv2__batter-name player-link">{currentAtBat.batterName}</Link>
                         {" "}
-                        <span className="pbpv2__pa-summary">· At bat</span>
+                        {outcome != null ? renderFinishedSummary(currentAtBat, outcome) : <span className="pbpv2__pa-summary">· At bat</span>}
                       </div>
                       <span />
                     </div>
                   </div>
                   <div key={`pitches-${currentAtBat.atBatIndex}`} className="pbpv2__canvas-pitches" ref={canvasPitchesRef}>
                     {currentAtBat.pitches.length > 0 ? (
-                      <div className="pbpv2__pitches"><PitchTable atBat={currentAtBat} /></div>
+                      <div className="pbpv2__pitches">
+                        <PitchTable
+                          atBat={currentAtBat}
+                          outcome={outcome}
+                          scoring={scoringByAtBat?.get(currentAtBat.atBatIndex) ?? null}
+                          orderByBatter={orderByBatter}
+                        />
+                      </div>
                     ) : (
                       <div className="pbpv2__empty">Select a pitch…</div>
                     )}
@@ -1707,12 +1797,17 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
                       </div>
                       {/* Live at-bat: the empty rust-dashed scorebook cell — the same cell the batter card shows for the current PA (PROMPT_live_ab_badge.md). Width matches this list's finished badges (40) so the column stays aligned. */}
                       {/* Up next (before his first pitch): the cell is neutral, not rust. */}
-                      <ScorebookCell live active={currentAtBat.upNext !== true} codeIn width={40} />
+                      {/* The at-bat just ended: the finished badge, until the next batter's first pitch. */}
+                      {outcome != null
+                        ? renderFinishedCell(currentAtBat, 44)
+                        : <ScorebookCell live active={currentAtBat.upNext !== true} codeIn width={40} />}
                       <div className="pbpv2__pa-text">
                         {renderOrderSpot(orderByBatter, currentAtBat.batterId)}
                         <Link to={`/player/${currentAtBat.batterId}`} state={{ fromGame: game?.providerGameId }} className="pbpv2__batter-name player-link">{currentAtBat.batterName}</Link>
                         {" "}
-                        {currentAtBat.upNext === true ? (
+                        {outcome != null ? (
+                          renderFinishedSummary(currentAtBat, outcome)
+                        ) : currentAtBat.upNext === true ? (
                           <>
                             <span className="pbpv2__pa-summary">· up next · 0-0</span>
                             <Pill tone="soft">UP NEXT</Pill>
@@ -1727,15 +1822,29 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
                       <span />
                     </div>
                   </div>
-                  <div className="pbpv2__canvas-pitches" ref={canvasPitchesRef}>
+                  <div className="pbpv2__canvas-pitches" ref={canvasPitchesRef} onScroll={handleCanvasScroll}>
                     {currentAtBat.pitches.length > 0 ? (
                       <div className="pbpv2__pitches">
-                        <PitchTable atBat={currentAtBat} />
+                        <PitchTable
+                          atBat={currentAtBat}
+                          outcome={outcome}
+                          scoring={scoringByAtBat?.get(currentAtBat.atBatIndex) ?? null}
+                          orderByBatter={orderByBatter}
+                        />
                       </div>
                     ) : (
                       <div className="pbpv2__empty">Waiting for first pitch…</div>
                     )}
                   </div>
+                  {!following && (
+                    <div className="pbpv2__go-live-wrap">
+                      {/* Not a tap that ends an outcome hold: it's how you get to that row. */}
+                      <button type="button" className="pbpv2__jump-pill" onClick={goLive} onPointerDown={(e) => e.stopPropagation()}>
+                        <span className="pbpv2__jump-arrow">↓</span>
+                        Go live
+                      </button>
+                    </div>
+                  )}
                 </>
               ) : (
                 <div className="pbpv2__empty">Waiting for updates…</div>
@@ -1830,23 +1939,7 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
                     </div>
                     {isFuture
                       ? <ScorebookCell muted width={40} />
-                      : (() => {
-                          const { base: runnerFinal, isOut: runnerOut } = lastRunnerStop(runnerFinalBaseByAtBat?.get(atBat.atBatIndex));
-                          const cellProps = playResultToCellProps(atBat.result, atBat.scorebookCode);
-                          const scored = atBat.result === 'HomeRun'
-                            || scoredByAtBatIndex.has(atBat.atBatIndex)
-                            || (!runnerOut && runnerFinal != null && runnerFinal >= 4);
-                          return (
-                            <ScorebookCell
-                              codeIn
-                              {...cellProps}
-                              finalBase={runnerOut ? undefined : (runnerFinal ?? cellProps.finalBase)}
-                              outAt={runnerOut ? runnerFinal : undefined}
-                              scored={scored}
-                              width={40}
-                            />
-                          );
-                        })()
+                      : renderFinishedCell(atBat)
                     }
                     <div className="pbpv2__pa-text">
                       {renderOrderSpot(orderByBatter, atBat.batterId)}
@@ -1921,7 +2014,12 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
   );
 }
 
-function PitchTable({ atBat }: { atBat: AtBatState }): ReactElement {
+function PitchTable({ atBat, outcome = null, scoring = null, orderByBatter }: {
+  atBat: AtBatState;
+  outcome?: AtBatOutcome | null;
+  scoring?: ScoringInfo | null;
+  orderByBatter?: ReadonlyMap<number, number>;
+}): ReactElement {
   return (
     <table className="pbpv2__table">
       <thead>
@@ -1938,10 +2036,7 @@ function PitchTable({ atBat }: { atBat: AtBatState }): ReactElement {
         {atBat.pitches.map((p) => {
           const n = zoneCell(p.pitchX, p.pitchZ, atBat.strikeZoneTop, atBat.strikeZoneBottom);
           return (
-            <tr
-              key={p.seq}
-              style={p.isLastPitch ? { background: "var(--color-accent-soft)" } : undefined}
-            >
+            <tr key={p.seq}>
               <Td align="left" dim style={{ paddingLeft: 12 }}>{p.seq}</Td>
               <Td align="left" mono={false} style={{ fontWeight: 600 }}>
                 <span className="pbpv2__pitch-type-cell">
@@ -1967,6 +2062,7 @@ function PitchTable({ atBat }: { atBat: AtBatState }): ReactElement {
             </tr>
           );
         })}
+        {outcome != null && <OutcomeRow outcome={outcome} scoring={scoring} orderByBatter={orderByBatter} />}
       </tbody>
     </table>
   );
