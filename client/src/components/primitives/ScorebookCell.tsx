@@ -1,4 +1,3 @@
-import { useId } from "react";
 import type { ReactElement } from "react";
 import "./ScorebookCell.css";
 
@@ -23,27 +22,25 @@ function kindFromCode(code: string): "hit" | "walk" | "hbp" | "fc" | "out" {
   return "out";
 }
 
-// BB/IBB/HBP also map to base 1 — same foul-line label as 1B (consistent reach-first treatment).
-// HR is intentionally not mapped: rendered as a centered code with no drawn circuit path.
-function baseFromCode(code: string): 1 | 2 | 3 | null {
-  const c = code.toUpperCase();
-  if (c === "1B" || c === "BB" || c === "IBB" || c === "HBP") return 1;
-  if (c === "2B") return 2;
-  if (c === "3B") return 3;
-  return null;
-}
-
-// Foul-line label positions (viewBox 0 0 44 44, overflow:visible) — in true foul territory
-// past the base vertex, not in the diamond corner. 1B vertex is at [41,22]; label at [47,19]
-// is 6 units right and 3 above — past the foul-line extension with no SVG content there.
-// 3B is the mirror ([-3,19]). These extend outside the viewBox; overflow:visible + the cell's
-// own width (40px vs svgSize=32px) contain them in practice.
-// No halo rect: the foul-territory area is empty SVG space, readable on the surface background.
-const FOUL_LABEL: Readonly<Record<number, readonly [number, number]>> = {
-  1: [47, 19],
-  2: [22, 4],
-  3: [-3, 19],
+// Outward normal of each base path, for the feed badge's label: 1st path ↘, 2nd ↗, 3rd ↖.
+const PATH_NORMAL: Readonly<Record<number, readonly [number, number]>> = {
+  1: [Math.SQRT1_2, Math.SQRT1_2],
+  2: [Math.SQRT1_2, -Math.SQRT1_2],
+  3: [-Math.SQRT1_2, -Math.SQRT1_2],
 };
+
+// Beside the path the batter's own PA ended on, at that path's midpoint. The
+// offset is half the stroke + the gap + the label box's half-extent along the
+// 45° normal, so the box's nearest corner, not its centre, clears the line:
+// `1B` and `HBP` get the same visual gap (PROMPT_ab_outcome.md Part B).
+function pathLabelPos(base: number, fontSize: number, len: number): [number, number] {
+  const [fx, fy] = PTS[base - 1];
+  const [tx, ty] = PTS[base];
+  const halfExtent = ((0.6 * fontSize * len) / 2 + (0.72 * fontSize) / 2) / Math.SQRT2;
+  const off = 2 + 2.5 + halfExtent;
+  const [nx, ny] = PATH_NORMAL[base];
+  return [(fx + tx) / 2 + nx * off, (fy + ty) / 2 + ny * off];
+}
 
 // ── F-006 spray line — ported verbatim from holistic/shared.jsx
 // (window.sprayPathFor, window.SPRAY_CELL_RMAX). Every ball in play gets a
@@ -156,19 +153,13 @@ export function ScorebookCell({
 
   const isOut = resolvedKind === "out";
   const svgSize = Math.floor(width * 36 / 44);
-  const clipId = useId();
 
-  // codeIn sizing — in viewBox units (viewBox is 0 0 44 44)
+  // codeIn label, in viewBox units (viewBox is 0 0 44 44): outside the diamond
+  // for a batter who reached base; a HR or an out is centred in it.
   const codeLen = resolvedCode.length;
-  const inFontSize = codeLen <= 1 ? 14 : codeLen <= 2 ? 12 : codeLen <= 3 ? 10 : 8;
-  const inHaloW = codeLen <= 1 ? 13 : codeLen <= 2 ? 18 : codeLen <= 3 ? 22 : 26;
-  const inHaloH = 13;
-
-  // For codeIn reach codes, use foul-line position so the label doesn't sit on the infield.
-  // A HR has no foul-line spot: its code sits centred on its halo, over the
-  // full bold diamond like every other hit's path (PROMPT_bug_fixes_oct9.md D1).
-  const hitBase = codeIn ? baseFromCode(resolvedCode) : null;
-  const [codeInX, codeInY] = hitBase != null ? FOUL_LABEL[hitBase] : [22, 22];
+  const labelBase = codeIn && onPA > 0 && onPA < 4 ? onPA : null;
+  const labelFs = labelBase != null ? (codeLen >= 3 ? 10 : 11) : (codeLen >= 3 ? 11 : 14);
+  const [labelX, labelY] = labelBase != null ? pathLabelPos(labelBase, labelFs, codeLen) : [22, 23];
   const boldD = inactive ? null : seg(0, Math.min(onPA, 4));
   // The feed badge (codeIn) never draws a spray line, and a live cell has no result yet.
   const sp = !codeIn && !live ? sprayPathFor(spray, [22, 41], OVERFLOW_RMAX, OVERFLOW_BRK) : null;
@@ -185,9 +176,6 @@ export function ScorebookCell({
       )}
 
       <svg width={svgSize} height={svgSize} viewBox="0 0 44 44" overflow="visible" aria-hidden="true" style={{ display: "block" }}>
-        <defs>
-          <clipPath id={clipId}><rect x="0" y="0" width="44" height="44" /></clipPath>
-        </defs>
         {/* Green fill when a run scored */}
         {didScore && !inactive && (
           <polygon points="22,41 41,22 22,3 3,22" fill="var(--color-positive-soft)" stroke="none" />
@@ -260,45 +248,23 @@ export function ScorebookCell({
           </g>
         )}
 
-        {/* codeIn: result code label.
-            Reach codes (1B/BB/HBP/2B/3B): text-only in the open foul-territory corner —
-            no halo needed since those corners are empty SVG space.
-            Centered codes (HR, outs, etc.): halo rect + text, clipped to this cell's viewBox. */}
+        {/* codeIn: result code label, on a halo in the cell's background. */}
         {codeIn && !muted && resolvedCode !== "" && (
-          hitBase != null ? (
-            <text
-              x={codeInX} y={codeInY}
-              dominantBaseline="central"
-              textAnchor="middle"
-              fontFamily="var(--font-mono)"
-              fontWeight="700"
-              fontSize={inFontSize}
-              fill="var(--color-ink)"
-            >
-              {resolvedCode}
-            </text>
-          ) : (
-            <g clipPath={`url(#${clipId})`}>
-              {!didScore && (
-                <rect
-                  x={codeInX - inHaloW / 2} y={codeInY - inHaloH / 2}
-                  width={inHaloW} height={inHaloH}
-                  fill="var(--color-surface)" rx="2"
-                />
-              )}
-              <text
-                x={codeInX} y={codeInY}
-                dominantBaseline="central"
-                textAnchor="middle"
-                fontFamily="var(--font-mono)"
-                fontWeight="700"
-                fontSize={inFontSize}
-                fill={isOut ? "var(--color-text-muted)" : "var(--color-ink)"}
-              >
-                {resolvedCode}
-              </text>
-            </g>
-          )
+          <text
+            x={labelX} y={labelY}
+            dominantBaseline="central"
+            textAnchor="middle"
+            fontFamily="var(--font-mono)"
+            fontWeight="700"
+            fontSize={labelFs}
+            letterSpacing="-0.02em"
+            fill={live ? "var(--color-text-muted)" : "var(--color-ink)"}
+            stroke="var(--color-surface)"
+            strokeWidth="2.6"
+            paintOrder="stroke"
+          >
+            {resolvedCode}
+          </text>
         )}
       </svg>
 
