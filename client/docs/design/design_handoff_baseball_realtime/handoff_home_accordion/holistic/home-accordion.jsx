@@ -1,0 +1,594 @@
+/* global React, T, TEAMS, HS, StoryCard, RailRow, ManagePanel, RaceCard, ChaseCard, GroupLabel, colRule, ChampionBanner */
+
+// ============================================================
+// HOME · ACCORDION — Nov 21, 2026 (review page).
+//
+// The Home page re-cut as four stacked sections, each one a disclosure the
+// reader opens and closes: In the news · Following · Races · Chases.
+// In the news leads and opens by default; the other three start closed and
+// say in their header what is inside, so a closed section still answers
+// "anything there for me?" without opening it.
+//
+// TWO SEASON STATES (mock control at the foot of the page):
+//   In-season  — Today's games card, then the day's stories. All four sections.
+//   Off-season — the WORLD SERIES CHAMPION banner leads In the news (the same
+//                ChampionBanner the postseason bracket uses, from bracket.jsx),
+//                then the COMPLETED BRACKET (a compact card, `BracketBanner`),
+//                then off-season stories. No games, so no Today's games card;
+//                Races and Chases are hidden by default (the season is over),
+//                and Following shows each club's or player's 2026 line.
+// The foot control can also show or hide each section, to review any mix.
+//
+// Reuses the existing Home atoms (RailRow, RaceCard, ChaseCard, ManagePanel)
+// from home.jsx, so rows look exactly as they do on Home.
+//
+// IN THE NEWS changes one earlier rule on purpose: the old section had no
+// thumbnails, so a headline could not outweigh the app's own insights. Here
+// the news IS the lead section, so each story carries an action photo.
+// ============================================================
+
+// ---- MOCK news. Photos are local MLB action shots.
+window.HOME_ACC_TODAY = {
+  photo: 'assets/mlb/action/663656.jpg', photoAlt: 'Kyle Tucker at bat',
+  title: "Today's games",
+  body: 'Seven games are scheduled for today. Three are already over, three are in progress and one has yet to start.',
+  link: 'See the list of games',
+  href: 'Games - Broadcasts.html',
+};
+window.HOME_ACC_NEWS_IN = [
+  { id: 'verlander-nh', photo: 'assets/mlb/action/434378.jpg', photoAlt: 'Justin Verlander pitching',
+    title: 'Justin Verlander completes a no-hitter',
+    body: 'For the fifth time in his career, Justin Verlander has pitched a complete game without giving up a hit. He struck out eleven and walked one, and the only base runner was erased on a double play in the fourth.',
+    source: 'MLB.com', ago: '2h', highlights: true },
+  { id: 'alvarez-trade', photo: 'assets/mlb/action/670541.jpg', photoAlt: 'Yordan Álvarez swinging',
+    title: 'Astros trade Yordan Álvarez to the Dodgers',
+    body: 'Houston has sent Yordan Álvarez to Los Angeles in a deal that reshapes both lineups for the final stretch. Álvarez is expected to join the Dodgers in San Francisco on Saturday.',
+    source: 'ESPN', ago: '4h', highlights: false },
+];
+window.HOME_ACC_NEWS_OFF = [
+  { id: 'gold-glove', photo: 'assets/mlb/action/643289.jpg', photoAlt: 'Mauricio Dubón fielding',
+    title: 'Gold Glove winners announced',
+    body: 'On Monday, Rawlings announced the winners of the 2026 Gold Glove Awards. Notably, Mauricio Dubón has won his third award as a utility player, after logging innings at six positions this season.',
+    source: 'Rawlings', ago: '5h', highlights: true },
+];
+// Off-season Following: no live rows, each follow shows its 2026 line.
+window.HOME_ACC_FOLLOW_OFF = {
+  'Houston Astros': ['2026 World Series champions', '93–69 · 1st AL West'],
+  'Hunter Brown': ['2026: 17–8 · 2.58 ERA · 241 K'],
+  'Jeremy Peña': ['World Series MVP', '2026: .322 · 16 HR · 68 RBI'],
+  'Aaron Judge': ['2026: .326 · 53 HR · 131 RBI'],
+  'Chicago Cubs': ['2026: 84–78 · 3rd NL Central'],
+  'Kyle Tucker': ['2026: .308 · 34 HR · 104 RBI'],
+  'Baltimore Orioles': ['2026: 85–77 · 4th AL East'],
+  'Shohei Ohtani': ['2026: .298 · 52 HR · 115 RBI'],
+};
+const ACC_SEASONS = {
+  in: { date: 'Friday, September 19', show: { news: true, following: true, races: true, chases: true } },
+  off: { date: 'Saturday, November 21', show: { news: true, following: true, races: false, chases: false } },
+};
+
+// ---- ONE accordion section, built on the browser's own <details>/<summary>
+// (Nov 21, 2026). The browser opens and closes it by itself, so a section
+// toggles even where the page's script never sees the click. React only
+// follows along (onToggle) to update the closed-state summary.
+// The header's right-hand control (Manage, AL/NL) sits OUTSIDE the summary,
+// laid over its right end, so pressing it does not also toggle the section.
+const ACC_CSS = `
+.acc > summary { list-style: none; cursor: pointer; }
+.acc > summary::-webkit-details-marker { display: none; }
+.acc > summary .acc-chev { transition: transform 160ms ease; }
+.acc[open] > summary .acc-chev { transform: rotate(90deg); }
+.acc > summary:hover .acc-label, .acc > summary:hover .acc-chev path { color: var(--acc-hover); stroke: var(--acc-hover); }
+.acc > summary:focus-visible { outline: 2px solid var(--acc-hover); outline-offset: 2px; border-radius: 4px; }
+`;
+function AccSection({ id, label, summary, right, open, onToggle, children }) {
+  return (
+    <section style={{ borderTop: `1px solid ${T.borderStrong}`, position: 'relative', '--acc-hover': T.accent }}>
+      <details className="acc" open={open} onToggle={e => onToggle(e.currentTarget.open)}>
+        <summary style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '16px 0', paddingRight: right ? 120 : 0, color: T.text }}>
+          <svg className="acc-chev" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" style={{ flexShrink: 0 }}>
+            <path d="M5 3l4 4-4 4" fill="none" stroke={T.text} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+          <span className="acc-label" style={{ fontFamily: T.sans, fontSize: HS.md, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: T.text }}>{label}</span>
+          {summary && <span style={{ fontFamily: T.sans, fontSize: HS.base, color: T.textMuted, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{summary}</span>}
+        </summary>
+        <div id={`acc-${id}`} style={{ paddingBottom: 32 }}>{children}</div>
+      </details>
+      {right && open && <div style={{ position: 'absolute', top: 0, right: 0, height: 55, display: 'flex', alignItems: 'center' }}>{right}</div>}
+    </section>
+  );
+}
+
+const STORY_FADE = 'linear-gradient(to right, #000 0%, #000 55%, rgba(0,0,0,0.75) 70%, rgba(0,0,0,0.35) 85%, rgba(0,0,0,0) 100%)';
+
+// ---- a story card: photo left, words right. Used for "Today's games" too,
+// which has a link where a story has its source and Highlights.
+function StoryCard({ photo, photoAlt, eyebrow, title, body, footer, action }) {
+  return (
+    <article style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 300px) minmax(0,1fr)', background: T.surface, border: `1px solid ${T.border}`, borderRadius: T.r.md, overflow: 'hidden', minHeight: 168 }}>
+      {/* Right edge fades into the card, so the photo dissolves into the text side rather than ending on a hard line. */}
+      <img src={photo} alt={photoAlt} style={{ width: '100%', height: '100%', minHeight: 168, objectFit: 'cover', objectPosition: 'center 30%', display: 'block', WebkitMaskImage: STORY_FADE, maskImage: STORY_FADE }} />
+      <div style={{ padding: '16px 20px 16px 24px', display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 24 }}>
+          {eyebrow && <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>{eyebrow}</window.Eyebrow>}
+          <span style={{ flex: 1 }} />
+          {action}
+        </div>
+        <h3 style={{ margin: 0, fontFamily: T.sans, fontSize: HS.xl, fontWeight: 700, letterSpacing: '-0.01em', lineHeight: 1.2, color: T.text, textWrap: 'pretty' }}>{title}</h3>
+        <p style={{ margin: 0, fontFamily: T.sans, fontSize: HS.md, lineHeight: 1.5, color: T.textMuted, maxWidth: 680, textWrap: 'pretty' }}>{body}</p>
+        <span style={{ flex: 1 }} />
+        {footer}
+      </div>
+    </article>
+  );
+}
+
+function HighlightsButton({ label }) {
+  const [hov, setHov] = React.useState(false);
+  return (
+    <button type="button" aria-label={`Watch highlights: ${label}`} onMouseEnter={() => setHov(true)} onMouseLeave={() => setHov(false)}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '4px 10px', fontFamily: T.sans, fontSize: HS.sm, fontWeight: 700, color: hov ? '#fff' : T.accent, background: hov ? T.accent : 'transparent', border: `1px solid ${T.accent}`, borderRadius: T.r.sm, cursor: 'pointer' }}>
+      <svg aria-hidden="true" width="9" height="10" viewBox="0 0 9 10"><path d="M0 0l9 5-9 5z" fill="currentColor" /></svg>
+      Highlights
+    </button>
+  );
+}
+
+// ============================================================
+// CONTROLS THAT WORK WITHOUT A SCRIPTED CLICK (Nov 21, 2026).
+// In the reviewer's browser, clicks never reached the page's script, so
+// buttons wired to onClick did nothing. Every control below is a native radio
+// or checkbox under a <label>: the BROWSER changes it on click, and the page
+// listens for the native 'change' event (one listener on the page root,
+// `onNativeChange`), which is a separate event from the click. The inputs are
+// UNCONTROLLED (defaultChecked) and remounted by `key` when the page resets
+// them, so React never fights the browser over their state.
+// Swipe uses native pointer listeners on the news stage.
+// ============================================================
+const NEWS_H = 196; // one news slot: the height every card and the banner fill
+const CTRL_CSS = `
+.nx-in { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.nx-seg { display: inline-flex; background: var(--seg-bg); border: 1px solid var(--seg-bd); border-radius: 999px; padding: 3px; gap: 2px; }
+.nx-seg label { padding: 4px 10px; border-radius: 999px; font: 600 11px var(--seg-font); color: var(--seg-muted); cursor: pointer; user-select: none; }
+.nx-seg input:checked + label { background: var(--seg-on); color: var(--seg-text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+.nx-seg input:focus-visible + label, .nx-chip input:focus-visible + label { outline: 2px solid var(--seg-accent); outline-offset: 1px; }
+.nx-chip label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--seg-bd); font: 600 12px var(--seg-font); color: var(--seg-muted); cursor: pointer; user-select: none; }
+.nx-chip label .nx-box { width: 12px; height: 12px; border-radius: 3px; border: 1.5px solid var(--seg-muted); display: grid; place-items: center; font-size: 9px; line-height: 1; color: transparent; }
+.nx-chip input:checked + label { color: var(--seg-text); background: var(--seg-on); border-color: var(--seg-bds); }
+.nx-chip input:checked + label .nx-box { background: var(--seg-text); border-color: var(--seg-text); color: var(--seg-on); }
+.nx-edge:hover { background: var(--seg-accentsoft) !important; color: var(--seg-accent) !important; }
+.nx-dots input:checked + label { background: var(--seg-text); }
+/* every news item fills the same box: story cards and the champion banner alike */
+.nx-item { display: grid; min-height: ${NEWS_H}px; }
+.nx-item > article { height: 100%; box-sizing: border-box; }
+/* the wrapper is the slot plus the banner's own 18px bottom margin */
+.nx-champ > [data-screen-label="Champion banner"] { height: calc(100% - 18px); box-sizing: border-box; }
+/* slide transition: the next story slides up into place, the previous one slides down */
+@keyframes nxInUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes nxOutUp { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+@keyframes nxInDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@keyframes nxOutDown { from { transform: translateY(0); } to { transform: translateY(100%); } }
+.nx-in-up { animation: nxInUp 360ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-out-up { animation: nxOutUp 360ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-in-down { animation: nxInDown 360ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-out-down { animation: nxOutDown 360ms cubic-bezier(.2,.7,.2,1) both; }
+/* Option A slides sideways, the way its edge button points: the RIGHT button
+   slides the cards to the right (the new one comes in from the left), the LEFT
+   button slides them to the left (the new one comes in from the right). */
+@keyframes nxInRight { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes nxOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes nxInLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes nxOutLeft { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.nx-in-right { animation: nxInRight 380ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-out-right { animation: nxOutRight 380ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-in-left { animation: nxInLeft 380ms cubic-bezier(.2,.7,.2,1) both; }
+.nx-out-left { animation: nxOutLeft 380ms cubic-bezier(.2,.7,.2,1) both; }
+/* twins: every other slide uses the -b class, a different animation name, so the browser
+   restarts the slide on the SAME element instead of remounting the card (which flickered) */
+@keyframes nxInRightB { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+.nx-in-right-b { animation: nxInRightB 380ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxOutRightB { from { transform: translateX(0); } to { transform: translateX(100%); } }
+.nx-out-right-b { animation: nxOutRightB 380ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxInLeftB { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.nx-in-left-b { animation: nxInLeftB 380ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxOutLeftB { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+.nx-out-left-b { animation: nxOutLeftB 380ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxInUpB { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.nx-in-up-b { animation: nxInUpB 360ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxOutUpB { from { transform: translateY(0); } to { transform: translateY(-100%); } }
+.nx-out-up-b { animation: nxOutUpB 360ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxInDownB { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+.nx-in-down-b { animation: nxInDownB 360ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes nxOutDownB { from { transform: translateY(0); } to { transform: translateY(100%); } }
+.nx-out-down-b { animation: nxOutDownB 360ms cubic-bezier(.2,.7,.2,1) both; }
+@media (prefers-reduced-motion: reduce) { [class*='nx-in-'], [class*='nx-out-'] { animation: none !important; } }
+`;
+const ctrlVars = () => ({ '--seg-bg': T.surfaceAlt, '--seg-bd': T.border, '--seg-bds': T.borderStrong, '--seg-on': T.surface, '--seg-text': T.text, '--seg-muted': T.textMuted, '--seg-accent': T.accent, '--seg-accentsoft': T.accentSoft, '--seg-font': T.sans });
+
+// A segmented switch: one native radio group.
+function NativeSeg({ name, items, value, label }) {
+  return (
+    <div className="nx-seg" role="radiogroup" aria-label={label}>
+      {items.map(([v, l]) => (
+        <React.Fragment key={v}>
+          <input className="nx-in" type="radio" id={`${name}-${v}`} name={name} value={v} defaultChecked={v === value} />
+          <label htmlFor={`${name}-${v}`}>{l}</label>
+        </React.Fragment>
+      ))}
+    </div>
+  );
+}
+// A show/hide chip: one native checkbox.
+function NativeChip({ name, value, label, on }) {
+  return (
+    <span className="nx-chip">
+      <input className="nx-in" type="checkbox" id={`${name}-${value}`} name={name} value={value} defaultChecked={on} />
+      <label htmlFor={`${name}-${value}`}><span className="nx-box" aria-hidden="true">✓</span>{label}</label>
+    </span>
+  );
+}
+
+// An edge button as a LABEL for the target radio: pressing it selects that
+// radio natively. Same look as EdgeButton (solid strip, rust on hover).
+function EdgeLabel({ htmlFor, side, label }) {
+  const vertical = side === 'left' || side === 'right';
+  const pts = { left: '8,1 2,7 8,13', right: '1,1 7,7 1,13', top: '1,8 7,2 13,8', bottom: '1,1 7,7 13,1' }[side];
+  return (
+    <label htmlFor={htmlFor} className="nx-edge" aria-label={label} title={label}
+      style={{ position: 'absolute', zIndex: 4, display: 'grid', placeItems: 'center', cursor: 'pointer', background: T.surfaceAlt, color: T.textMuted, border: `1px solid ${T.border}`, borderRadius: T.r.md,
+        ...(vertical ? { top: 0, bottom: 0, [side]: 0, width: 30 } : { left: 0, right: 0, [side]: 0, height: 26 }) }}>
+      <svg width={vertical ? 9 : 14} height={vertical ? 14 : 9} viewBox={vertical ? '0 0 9 14' : '0 0 14 9'} fill="none" aria-hidden="true">
+        <polyline points={pts} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </label>
+  );
+}
+
+// ---- COMPLETED BRACKET CARD (off-season, Nov 22, 2026). The second item in
+// the off-season deck, after the champion banner. The Postseason bracket on
+// Home is ~300px tall and can't fit the 196px slot without making every card
+// taller, so this is a COMPACT finished bracket built for the slot: the same
+// seven mirrored columns (AL WC · ALDS · ALCS · World Series · NLCS · NLDS ·
+// NL WC) and the same data (`BRACKET.final`), but each series is just two
+// rows of logo · abbr · wins. Winner in ink and bold, loser muted; the
+// champion's World Series cell is gold (the achievement colour, as on the
+// banner). "See the full bracket" opens the Postseason page.
+const MB = { row: 17, gap: 14, head: 22, gapW: 18 };
+MB.cell = MB.row * 2 + 2;                // two rows + borders
+MB.body = MB.cell * 2 + MB.gap;          // a pair of series
+const mbMid = (MB.body - MB.cell) / 2;   // top of a single, centred series
+const mbC = [MB.cell / 2, MB.cell + MB.gap + MB.cell / 2, MB.body / 2]; // pair centres, single centre
+
+function MiniTeam({ t, won, gold }) {
+  const team = TEAMS[t.abbr];
+  return (
+    <div style={{ height: MB.row, display: 'flex', alignItems: 'center', gap: 5, padding: '0 6px', opacity: won ? 1 : 0.62 }}>
+      {team ? <window.TeamDot team={team} size={12} /> : <span style={{ width: 12 }} />}
+      <span style={{ fontFamily: T.mono, fontSize: 11, fontWeight: won ? 700 : 500, color: won ? T.text : T.textMuted }}>{t.abbr}</span>
+      <span style={{ flex: 1 }} />
+      <span style={{ fontFamily: T.mono, fontSize: 11, fontWeight: won ? 700 : 500, color: won ? (gold ? T.highlightText : T.text) : T.textMuted, fontVariantNumeric: 'tabular-nums' }}>{t.w}</span>
+    </div>
+  );
+}
+function MiniSeries({ s, top, gold }) {
+  return (
+    <div title={s.done} style={{ position: 'absolute', top, left: 0, right: 0, height: MB.cell, boxSizing: 'border-box', border: `1px solid ${gold ? T.highlight + '99' : T.border}`, borderRadius: 4, background: gold ? T.highlightSoft : T.surface, overflow: 'hidden' }}>
+      <MiniTeam t={s.hi} won={!s.hi.out} gold={gold} />
+      <div style={{ height: 0, borderTop: `1px solid ${gold ? T.highlight + '44' : T.border}` }} />
+      <MiniTeam t={s.lo} won={!s.lo.out} gold={gold} />
+    </div>
+  );
+}
+// connector between two columns; `kind` as in the full bracket, `mirror` for the NL side
+function MiniGap({ kind, mirror }) {
+  const W = MB.gapW, H = MB.body, m = W / 2;
+  let d;
+  if (kind === 'straight2') d = `M0 ${mbC[0]} H${W} M0 ${mbC[1]} H${W}`;
+  else if (kind === 'straight1') d = `M0 ${mbC[2]} H${W}`;
+  else d = mirror // elbow: a pair feeds a single
+    ? `M${W} ${mbC[0]} H${m} V${mbC[1]} H${W} M${m} ${mbC[2]} H0`
+    : `M0 ${mbC[0]} H${m} V${mbC[1]} H0 M${m} ${mbC[2]} H${W}`;
+  return <svg aria-hidden="true" width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ flexShrink: 0, marginTop: MB.head, display: 'block' }}><path d={d} fill="none" stroke={T.borderStrong} strokeWidth="1.5" /></svg>;
+}
+function BracketBanner({ d, champ }) {
+  const cols = [
+    { label: 'AL WC', series: d.alwc }, { label: 'ALDS', series: d.alds }, { label: 'ALCS', series: [d.alcs] },
+    { label: 'World Series', series: [d.ws], ws: true },
+    { label: 'NLCS', series: [d.nlcs] }, { label: 'NLDS', series: d.nlds }, { label: 'NL WC', series: d.nlwc },
+  ];
+  const gaps = [{ kind: 'straight2' }, { kind: 'elbow' }, { kind: 'straight1' }, { kind: 'straight1' }, { kind: 'elbow', mirror: true }, { kind: 'straight2' }];
+  const oppName = TEAMS[champ.opp] ? TEAMS[champ.opp].name.split(' ').slice(-1)[0] : champ.opp;
+  return (
+    <article aria-label={`2026 postseason bracket. ${champ.name} beat the ${oppName} ${champ.w} games to ${champ.l} in the World Series.`}
+      style={{ background: T.surface, border: `1px solid ${T.border}`, borderRadius: T.r.md, padding: '14px 20px 14px', display: 'flex', flexDirection: 'column', gap: 10, height: '100%', boxSizing: 'border-box', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: 12 }}>
+        <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>2026 Postseason</window.Eyebrow>
+        <span style={{ fontFamily: T.sans, fontSize: HS.lg, fontWeight: 700, color: T.text }}>Final bracket</span>
+        <span style={{ flex: 1 }} />
+        <a href="Home - Postseason.html" style={{ fontFamily: T.sans, fontSize: HS.base, fontWeight: 700, color: T.accent }}>See the full bracket ›</a>
+      </div>
+      <div style={{ display: 'flex', alignItems: 'flex-start', minWidth: 0 }}>
+        {cols.map((c, i) => (
+          <React.Fragment key={c.label}>
+            {i > 0 && <MiniGap {...gaps[i - 1]} />}
+            <div style={{ flex: '1 1 0', minWidth: 0 }}>
+              <div style={{ height: MB.head, fontFamily: T.sans, fontSize: 11, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: c.ws ? T.highlightText : T.textMuted, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{c.label}</div>
+              <div style={{ position: 'relative', height: MB.body }}>
+                {c.series.length === 2
+                  ? c.series.map((s, k) => <MiniSeries key={k} s={s} top={k * (MB.cell + MB.gap)} />)
+                  : <MiniSeries s={c.series[0]} top={mbMid} gold={c.ws} />}
+              </div>
+            </div>
+          </React.Fragment>
+        ))}
+      </div>
+    </article>
+  );
+}
+
+// The news items for a season, as render functions, in order.
+function newsItems(season, follows) {
+  const g = window.HOME_ACC_TODAY;
+  const champ = window.BRACKET && window.BRACKET.final && window.BRACKET.final.champ;
+  const items = [];
+  if (season === 'off' && champ) items.push({ id: 'champ', node: (
+    // ChampionBanner carries the bracket's side margins (0 32px 18px); cancelled here.
+    <div className="nx-champ" style={{ margin: '0 -32px -18px', height: 'calc(100% + 18px)' }}><ChampionBanner c={champ} followed={follows.filter(f => f.kind === 'team').map(f => f.k)} /></div>) });
+  // off-season item 2: the completed bracket, compact, in the same slot
+  if (season === 'off' && champ) items.push({ id: 'bracket', node: <BracketBanner d={window.BRACKET.final} champ={champ} /> });
+  if (season === 'in') items.push({ id: 'today', node: (
+    <StoryCard photo={g.photo} photoAlt={g.photoAlt} eyebrow="Today" title={g.title} body={g.body}
+      footer={<a href={g.href} style={{ alignSelf: 'flex-end', fontFamily: T.sans, fontSize: HS.base, fontWeight: 700, color: T.accent }}>{g.link} ›</a>} />) });
+  (season === 'off' ? window.HOME_ACC_NEWS_OFF : window.HOME_ACC_NEWS_IN).forEach(n => items.push({ id: n.id, node: (
+    <StoryCard photo={n.photo} photoAlt={n.photoAlt} eyebrow="In the news" title={n.title} body={n.body}
+      action={n.highlights ? <HighlightsButton label={n.title} /> : null}
+      footer={<span style={{ display: 'flex', gap: 7, alignItems: 'baseline' }}>
+        <span style={{ fontFamily: T.sans, fontSize: HS.sm, fontWeight: 600, color: T.textMuted }}>{n.source}</span>
+        <span style={{ fontFamily: T.mono, fontSize: HS.sm, color: T.textMuted }}>{n.ago}</span>
+      </span>} />) }));
+  return items;
+}
+
+// Which way the news just moved, and from where, for the slide transition:
+// forward = slide up, back = slide down. Clears itself once the slide is over.
+// `axis` 'x' (Option A): forward = 'right', back = 'left', matching the edge
+// buttons. A swipe sets `force` so the cards follow the finger instead.
+// `circ` = item count when the list wraps around (Option A, Nov 22): then
+// "forward" is the short way round, so 3 → 1 on the right button still
+// slides right, and 1 → 3 on the left button slides left.
+function useSlide(pos, axis = 'y', force, circ) {
+  // Worked out DURING render, not in an effect: an effect runs after the new
+  // card has already painted once in place, which showed as a flicker.
+  const [st, setSt] = React.useState({ pos, dir: null, from: null, n: 0 });
+  let s = st;
+  if (st.pos !== pos) {
+    const fwd = circ ? ((pos - st.pos + circ) % circ) <= circ / 2 : pos > st.pos;
+    const dir = axis === 'x' ? ((force && force.current) || (fwd ? 'right' : 'left')) : (fwd ? 'up' : 'down');
+    if (force) force.current = null;
+    s = { pos, dir, from: st.pos, n: st.n + 1 };
+    setSt(s);
+  }
+  React.useEffect(() => {
+    if (s.from === null) return;
+    const tm = setTimeout(() => setSt(o => (o.n === s.n ? { ...o, from: null } : o)), 400);
+    return () => clearTimeout(tm);
+  }, [s.n]);
+  return { ...s, cls: kind => s.dir ? `nx-${kind}-${s.dir}${s.n % 2 ? '' : '-b'}` : '' };
+}
+
+const DECK_GUTTER = 38; // room beside the card for the edge buttons
+
+// ---- OPTION A · one card, the rest stacked behind it. Left/right edge
+// buttons and a horizontal swipe move to the previous/next card. All cards
+// sit in ONE grid cell, so the stage is as tall as the tallest and nothing
+// jumps when the card changes. The stack depth shows how many are left.
+function NewsDeck({ items, idx, setIdx, name }) {
+  const stageRef = React.useRef(null);
+  const n = items.length;
+  // CIRCULAR (Nov 22): past the last item comes the first, before the first comes the last.
+  const wrap = k => ((k % n) + n) % n;
+  const go = to => { const k = wrap(to); const r = document.getElementById(`${name}-${k}`); if (r) r.checked = true; setIdx(k); };
+  React.useEffect(() => {
+    const el = stageRef.current; if (!el) return;
+    let x0 = null, y0 = null;
+    const down = e => { x0 = e.clientX; y0 = e.clientY; };
+    const up = e => { if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (n > 1) { swipeDir.current = dx < 0 ? 'left' : 'right'; go(idx + (dx < 0 ? 1 : -1)); } } };
+    el.addEventListener('pointerdown', down); el.addEventListener('pointerup', up);
+    return () => { el.removeEventListener('pointerdown', down); el.removeEventListener('pointerup', up); };
+  });
+  const swipeDir = React.useRef(null);
+  const slide = useSlide(idx, 'x', swipeDir, n);
+  // circular, so there are always cards still to come: the stack never runs out
+  const behind = Math.min(2, n - 1);
+  return (
+    <div>
+      {items.map((it, i) => <input key={it.id} className="nx-in" type="radio" name={name} id={`${name}-${i}`} value={i} defaultChecked={i === idx} aria-label={`News ${i + 1} of ${n}`} />)}
+      <div ref={stageRef} className="nx-stage" style={{ position: 'relative', paddingBottom: behind * 8, touchAction: 'pan-y' }}>
+        {/* the stack: sheets peeking out under the current card, one per card still to come (max two; the list wraps, so it never empties) */}
+        {[1, 2].slice(0, behind).reverse().map(k => (
+          <div key={k} aria-hidden="true" style={{ position: 'absolute', left: DECK_GUTTER + k * 12, right: DECK_GUTTER + k * 12, top: 0, bottom: (behind - k) * 8, background: T.surface, border: `1px solid ${T.border}`, borderRadius: T.r.md, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }} />
+        ))}
+        {/* the edge buttons sit in the gutters BESIDE the card, so they never cover its content */}
+        <div style={{ display: 'grid', position: 'relative', margin: `0 ${DECK_GUTTER}px`, overflow: 'hidden', borderRadius: T.r.md, boxShadow: '0 2px 6px rgba(0,0,0,0.06)' }}>
+          {items.map((it, i) => {
+            const leaving = slide.from === i;
+            return (
+              <div key={it.id} aria-hidden={i !== idx} className={'nx-item ' + (i === idx ? slide.cls('in') : leaving ? slide.cls('out') : '')}
+                style={{ gridArea: '1 / 1', visibility: i === idx || leaving ? 'visible' : 'hidden' }}>{it.node}</div>
+            );
+          })}
+        </div>
+        <div style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: behind * 8, pointerEvents: 'none' }}>
+          <div style={{ pointerEvents: 'auto' }}>
+            {n > 1 && <EdgeLabel htmlFor={`${name}-${wrap(idx - 1)}`} side="left" label="Previous story" />}
+            {n > 1 && <EdgeLabel htmlFor={`${name}-${wrap(idx + 1)}`} side="right" label="Next story" />}
+          </div>
+        </div>
+      </div>
+      {n > 1 && (
+        <div className="nx-dots" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 12 }}>
+          {items.map((it, i) => <label key={it.id} htmlFor={`${name}-${i}`} title={`Story ${i + 1}`} style={{ width: 8, height: 8, borderRadius: 4, cursor: 'pointer', border: `1.5px solid ${T.textMuted}`, background: i === idx ? T.text : 'transparent' }} />)}
+          <span style={{ fontFamily: T.mono, fontSize: HS.sm, color: T.textMuted, marginLeft: 6 }}>{idx + 1} of {n}</span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- OPTION B · a window of two cards with up/down arrows above and below.
+// Each arrow moves the window by one card.
+const B_SHOWN = 2;
+function NewsList({ items, start, setStart, name }) {
+  const n = items.length, last = Math.max(0, n - B_SHOWN);
+  const shown = items.slice(start, start + B_SHOWN);
+  const slide = useSlide(start);
+  const arrow = (to, side, label, on) => on
+    ? <label htmlFor={`${name}-${to}`} aria-label={label} title={label} className="nx-arrow"
+        style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, height: 30, cursor: 'pointer', border: `1px solid ${T.border}`, borderRadius: T.r.sm, background: T.surfaceAlt, color: T.textMuted, fontFamily: T.sans, fontSize: HS.sm, fontWeight: 600 }}>
+        <svg width="14" height="9" viewBox="0 0 14 9" fill="none" aria-hidden="true"><polyline points={side === 'up' ? '1,8 7,2 13,8' : '1,1 7,7 13,1'} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+        {label}
+      </label>
+    : <div style={{ height: 30, border: `1px dashed ${T.border}`, borderRadius: T.r.sm, display: 'grid', placeItems: 'center', fontFamily: T.sans, fontSize: HS.sm, color: T.textMuted }}>{side === 'up' ? 'Top of the news' : 'End of the news'}</div>;
+  return (
+    <div style={{ display: 'grid', gap: 12 }}>
+      {Array.from({ length: last + 1 }, (_, i) => <input key={i} className="nx-in" type="radio" name={name} id={`${name}-${i}`} value={i} defaultChecked={i === start} aria-label={`Stories ${i + 1} to ${Math.min(n, i + B_SHOWN)} of ${n}`} />)}
+      {n > B_SHOWN && arrow(start - 1, 'up', 'Earlier stories', start > 0)}
+      {shown.map(it => <div key={it.id} className={'nx-item ' + slide.cls('in')} style={{ overflow: 'hidden', borderRadius: T.r.md }}>{it.node}</div>)}
+      {n > B_SHOWN && arrow(start + 1, 'down', `More stories · ${start + 1}–${Math.min(n, start + B_SHOWN)} of ${n}`, start < last)}
+    </div>
+  );
+}
+
+// Every load starts the same way: In the news open, the rest closed. Nothing is
+// remembered between visits, so the page always opens on the news.
+const ACC_OPEN = { news: true, following: false, races: false, chases: false };
+
+window.HomeAccordionScreen = function HomeAccordionScreen({ initialSeason = 'in', initialLayout = 'A' }) {
+  const [season, setSeason] = React.useState(initialSeason); // MOCK — in / off
+  const [show, setShow] = React.useState(ACC_SEASONS[initialSeason].show); // MOCK — which sections are on the page
+  const [layout, setLayout] = React.useState(initialLayout); // MOCK — news option A / B
+  const [idx, setIdx] = React.useState(0);     // option A: current card
+  const [start, setStart] = React.useState(0); // option B: first card in the window
+  const [open, setOpen] = React.useState(ACC_OPEN);
+  const toggle = k => isOpen => setOpen(o => (o[k] === isOpen ? o : { ...o, [k]: isOpen }));
+  const [rawFollows, setFollows] = React.useState(window.HOME_FOLLOWING);
+  const follows = React.useMemo(() => {
+    const list = season === 'off'
+      ? rawFollows.map(f => ({ ...f, live: false, tiles: window.HOME_ACC_FOLLOW_OFF[f.name] || f.tiles }))
+      : rawFollows;
+    return list.slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
+  }, [rawFollows, season]);
+  const [managing, setManaging] = React.useState(false);
+  const [chaseLg, setChaseLg] = React.useState('al');
+  const items = newsItems(season, follows);
+  const races = window.HOME_SEPT_TEAMS;
+  const chases = window.HOME_CHASES_RUNIN;
+  const live = follows.filter(f => f.live).length;
+  const newsCount = items.length;
+  const col = { maxWidth: 1240, margin: '0 auto' };
+  const two = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: 24, alignItems: 'start' };
+  const anyShown = Object.values(show).some(Boolean);
+
+  // ONE native 'change' listener for every control on the page.
+  const rootRef = React.useRef(null);
+  React.useEffect(() => {
+    const el = rootRef.current; if (!el) return;
+    const on = e => {
+      const t = e.target; if (!t || !t.name) return;
+      if (t.name === 'acc-season') { setSeason(t.value); setShow(ACC_SEASONS[t.value].show); setIdx(0); setStart(0); }
+      else if (t.name === 'acc-layout') setLayout(t.value);
+      else if (t.name === 'acc-sec') setShow(s => ({ ...s, [t.value]: t.checked }));
+      else if (t.name === 'acc-lg') setChaseLg(t.value);
+      else if (t.name.indexOf('news-a') === 0) setIdx(Number(t.value));
+      else if (t.name.indexOf('news-b') === 0) setStart(Number(t.value));
+    };
+    el.addEventListener('change', on);
+    return () => el.removeEventListener('change', on);
+  }, []);
+
+  return (
+    <div ref={rootRef} style={{ width: '100%', background: T.bg, color: T.text, fontFamily: T.sans, minHeight: 900, ...ctrlVars() }}>
+      <style>{ACC_CSS + CTRL_CSS}</style>
+      <window.BrandHeader active="home" colStyle={col} iqContext="Today across the league" iqScope={{ kind: 'league' }} />
+      <div style={col}>
+        <window.PageTitle title="Home" subtitle={ACC_SEASONS[season].date} />
+        <div style={{ padding: '2px 28px 40px' }}><div style={{ borderBottom: anyShown ? `1px solid ${T.borderStrong}` : 'none' }}>
+
+          {show.news && <AccSection id="news" label="In the news" open={open.news} onToggle={toggle('news')}
+            summary={open.news ? null : (season === 'off' ? `2026 World Series champions · ${newsCount} items` : `Today's games · ${newsCount} items`)}>
+            {layout === 'A'
+              ? <NewsDeck key={'a' + season} items={items} idx={Math.min(idx, items.length - 1)} setIdx={setIdx} name={`news-a-${season}`} />
+              : <NewsList key={'b' + season} items={items} start={Math.min(start, Math.max(0, items.length - B_SHOWN))} setStart={setStart} name={`news-b-${season}`} />}
+          </AccSection>}
+
+          {show.following && <AccSection id="following" label="Following" open={open.following} onToggle={toggle('following')}
+            summary={follows.length ? `${follows.length} followed${live ? ` · ${live} playing now` : ''}` : 'Nothing followed yet'}
+            right={follows.length ? <button type="button" onClick={() => setManaging(m => !m)} style={{ background: 'none', border: 'none', padding: 0, fontFamily: T.sans, fontSize: HS.sm, fontWeight: 600, color: T.accent, cursor: 'pointer' }}>Manage</button> : null}>
+            {managing && (
+              <div style={{ maxWidth: 420, marginBottom: 16 }}>
+                <ManagePanel list={follows} onClose={() => setManaging(false)}
+                  onRemove={name => setFollows(fs => fs.filter(f => f.name !== name))}
+                  onAdd={r => setFollows(fs => fs.concat([{ ...r, tiles: ['Season line pending'] }]))} />
+              </div>
+            )}
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))', columnGap: 32 }}>
+              {follows.map(f => <RailRow key={f.name + season} f={f} />)}
+            </div>
+          </AccSection>}
+
+          {show.races && <AccSection id="races" label="Races" open={open.races} onToggle={toggle('races')}
+            summary="9 games left in the regular season">
+            <div style={two}>
+              <div>
+                <GroupLabel>Divisions</GroupLabel>
+                <div style={{ marginTop: 9 }}>{races.filter(r => !r.wc).map(r => <RaceCard key={r.id} r={r} />)}</div>
+              </div>
+              <div style={colRule}>
+                <GroupLabel>Wild card</GroupLabel>
+                <div style={{ marginTop: 9 }}>{races.filter(r => r.wc).map(r => <RaceCard key={r.id} r={r} />)}</div>
+              </div>
+            </div>
+          </AccSection>}
+
+          {show.chases && <AccSection id="chases" label="Chases" open={open.chases} onToggle={toggle('chases')}
+            summary="Individual leaders · top three"
+            right={<NativeSeg name="acc-lg" label="League" value={chaseLg} items={[['al', 'AL'], ['nl', 'NL']]} />}>
+            <div style={two}>
+              <div>
+                <GroupLabel>Hitting</GroupLabel>
+                <div style={{ marginTop: 9 }}>{chases.hitting.map(c => <ChaseCard key={c.id} c={c} lg={chaseLg} />)}</div>
+              </div>
+              <div style={colRule}>
+                <GroupLabel>Pitching</GroupLabel>
+                <div style={{ marginTop: 9 }}>{chases.pitching.map(c => <ChaseCard key={c.id} c={c} lg={chaseLg} />)}</div>
+              </div>
+            </div>
+          </AccSection>}
+        </div></div>
+      </div>
+
+      {/* MOCK CONTROL — NOT FOR PORT. Its own row at the foot, never over the page. */}
+      <div style={col}>
+        <div style={{ margin: '0 28px 28px', padding: '10px 13px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8, background: T.surfaceAlt, border: `1px dashed ${T.borderStrong}`, borderRadius: T.r.md }}>
+          <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>Mock states · not for port</window.Eyebrow>
+          <span style={{ flex: 1 }} />
+          <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>News</window.Eyebrow>
+          <NativeSeg name="acc-layout" label="News layout" value={layout} items={[['A', 'A · One + stack'], ['B', 'B · Two + arrows']]} />
+          <span style={{ width: 8 }} />
+          <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>Season</window.Eyebrow>
+          <NativeSeg name="acc-season" label="Season" value={season} items={[['in', 'In-season'], ['off', 'Off-season']]} />
+          <span style={{ width: 8 }} />
+          <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>Sections</window.Eyebrow>
+          {/* keyed by season: switching season resets which sections are ticked */}
+          <React.Fragment key={season}>
+            {[['news', 'In the news'], ['following', 'Following'], ['races', 'Races'], ['chases', 'Chases']].map(([k, l]) => (
+              <NativeChip key={k} name="acc-sec" value={k} label={l} on={show[k]} />
+            ))}
+          </React.Fragment>
+        </div>
+      </div>
+    </div>
+  );
+};
