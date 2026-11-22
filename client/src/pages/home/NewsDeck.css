@@ -1,0 +1,266 @@
+/* ── Story card ───────────────────────────────────────────────────────── */
+
+.story {
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  height: 100%;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+/* The right edge dissolves into the card. Eased stops on purpose: a
+   two-stop fade shows an edge. */
+.story__photo {
+  --story-fade: linear-gradient(to right, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 70%, rgba(0, 0, 0, 0.35) 85%, rgba(0, 0, 0, 0) 100%);
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  -webkit-mask-image: var(--story-fade);
+  mask-image: var(--story-fade);
+}
+
+.story__photo--empty {
+  display: grid;
+  place-items: center;
+  background: var(--color-surface-alt);
+}
+
+.story__text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 16px 20px 16px 24px;
+}
+
+.story__top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.story__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.story__spacer {
+  flex: 1;
+}
+
+.story__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  color: var(--color-text);
+  text-wrap: pretty;
+}
+
+.story__body {
+  margin: 0;
+  max-width: 680px;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.story__link {
+  align-self: flex-end;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+
+.story__link:hover {
+  text-decoration: underline;
+}
+
+/* Phones: the photo becomes a band on top, fading downward (the same move
+   the champion banner makes below 640px). */
+@media (max-width: 640px) {
+  .story {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 140px auto;
+  }
+
+  .story__photo {
+    --story-fade: linear-gradient(to bottom, #000 0%, #000 55%, rgba(0, 0, 0, 0.75) 70%, rgba(0, 0, 0, 0.35) 85%, rgba(0, 0, 0, 0) 100%);
+  }
+}
+
+/* ── Deck ─────────────────────────────────────────────────────────────── */
+
+.deck {
+  --deck-gutter: 38px; /* room beside the card for the edge buttons */
+}
+
+.deck:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.deck__stage {
+  position: relative;
+  touch-action: pan-y;
+}
+
+.deck__sheet {
+  position: absolute;
+  top: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deck__frame {
+  position: relative;
+  display: grid;
+  margin: 0 var(--deck-gutter);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.deck__item {
+  grid-area: 1 / 1;
+  display: grid;
+  min-height: 196px;
+}
+
+/* The champion banner fills the slot like any card: no bracket margins,
+   full slot height instead of its own 156px minimum. */
+.deck__item .pb__champ {
+  margin: 0;
+  height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+}
+
+.deck__placeholder {
+  height: 196px;
+  margin: 0 var(--deck-gutter);
+  background: var(--color-surface-alt);
+  border-radius: var(--radius-md);
+}
+
+.deck__dots--placeholder {
+  height: 18px; /* the dots row: the mono 12 counter sets its height */
+}
+
+.deck__edges {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+
+.deck__edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 30px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.deck__edge:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.deck__edge--left {
+  left: 0;
+}
+
+.deck__edge--right {
+  right: 0;
+}
+
+.deck__dots {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.deck__dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1.5px solid var(--color-text-muted);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.deck__dot--on {
+  background: var(--color-text);
+}
+
+.deck__count {
+  margin-left: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* Right button: the current card exits right, the next enters from the
+   left. Left button: the mirror. Both visible for the duration; the frame
+   clips them. */
+@keyframes deckInRight { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes deckOutRight { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes deckInLeft { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes deckOutLeft { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+.deck__item--in-right { animation: deckInRight 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--out-right { animation: deckOutRight 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--in-left { animation: deckInLeft 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--out-left { animation: deckOutLeft 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+/* Twins, used on every other slide: a different animation name restarts the
+   slide on the same element, so cards never remount (which reloaded photos
+   and flickered). */
+@keyframes deckInRightB { from { transform: translateX(-100%); } to { transform: translateX(0); } }
+@keyframes deckOutRightB { from { transform: translateX(0); } to { transform: translateX(100%); } }
+@keyframes deckInLeftB { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes deckOutLeftB { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+
+.deck__item--in-right-b { animation: deckInRightB 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--out-right-b { animation: deckOutRightB 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--in-left-b { animation: deckInLeftB 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.deck__item--out-left-b { animation: deckOutLeftB 380ms cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="deck__item--in-"],
+  [class*="deck__item--out-"] {
+    animation: none !important;
+  }
+}

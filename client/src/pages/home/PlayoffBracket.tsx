@@ -250,7 +250,7 @@ function ChampMvpPanel({ mvp, team }: { mvp: PostseasonMvpWire | null; team: Tea
 
 // Gold is the achievement colour; club colours appear only in the stripe, and
 // there's no rust, because rust means live.
-function ChampionBanner({ c, followed }: { c: PostseasonChampion; followed: ReadonlySet<string> }): ReactElement {
+export function ChampionBanner({ c, followed }: { c: PostseasonChampion; followed: ReadonlySet<string> }): ReactElement {
   const team = teamInfo(c.team.abbr, c.team.id);
   return (
     <div className="pb__champ">

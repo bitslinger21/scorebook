@@ -12,6 +12,7 @@ import TeamTransactionsPage from "./pages/TeamTransactionsPage";
 import StandingsPage from "./pages/StandingsPage";
 import LeadersPage from "./pages/LeadersPage";
 import HighlightsPage from "./pages/HighlightsPage";
+import PostseasonPage from "./pages/PostseasonPage";
 import { BrandHeader } from "./components/primitives/BrandHeader";
 import { PageTitle } from "./components/primitives/PageTitle";
 import { getAutoplayVideo, setAutoplayVideo } from "./utils/videoPrefs";
@@ -139,6 +140,7 @@ export default function AppRoutes(): ReactElement {
       <Route path="/" element={<HomePage />} />
       <Route path="/games" element={<DailyGamesPage />} />
       <Route path="/games/highlights" element={<HighlightsPage />} />
+      <Route path="/postseason" element={<PostseasonPage />} />
       <Route path="/teams" element={<TeamsPage />} />
       <Route path="/standings" element={<StandingsPage />} />
       <Route path="/leaders" element={<LeadersPage />} />

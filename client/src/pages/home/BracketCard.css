@@ -1,0 +1,162 @@
+.mb {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 20px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.mb__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mb__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.mb__title {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mb__spacer {
+  flex: 1;
+}
+
+.mb__link {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.mb__link:hover {
+  text-decoration: underline;
+}
+
+.mb__row {
+  display: flex;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.mb__col {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mb__label {
+  height: 22px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mb__label--ws {
+  color: var(--color-highlight-text);
+}
+
+.mb__body {
+  position: relative;
+  height: 86px; /* a pair of 36px series, 14px apart */
+}
+
+.mb__gap {
+  flex-shrink: 0;
+  display: block;
+  margin-top: 22px; /* below the column labels */
+}
+
+.mb__series {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 36px;
+  box-sizing: border-box;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.mb__divider {
+  height: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+/* The champion's World Series cell is gold: the achievement colour, as on
+   the banner. */
+.mb__series--gold {
+  background: var(--color-highlight-soft);
+  border-color: #c8941c99;
+}
+
+.mb__series--gold .mb__divider {
+  border-top-color: #c8941c44;
+}
+
+.mb__team {
+  height: 17px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 6px;
+  opacity: 0.62;
+}
+
+.mb__team--won {
+  opacity: 1;
+}
+
+.mb__dot-slot {
+  width: 12px;
+}
+
+.mb__abbr,
+.mb__wins {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.mb__team--won .mb__abbr,
+.mb__team--won .mb__wins {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.mb__team--gold .mb__wins {
+  color: var(--color-highlight-text);
+}
+
+/* Narrow screens: the seven columns don't fit, so just the final four
+   columns — ALCS · World Series · NLCS — with the same cells. */
+@media (max-width: 760px) {
+  .mb__outer {
+    display: none;
+  }
+}

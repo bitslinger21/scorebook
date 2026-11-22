@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { TEAMS, type TeamInfo } from "../../utils/teams";
+import { readSession, writeSession } from "./sessionCache";
 
 // Wire shapes for GET /api/home/postseason (PROMPT_postseason_bracket.md).
 // Hand-typed like the rest of Home's endpoints (races, day-ahead).
@@ -89,9 +90,13 @@ export interface PostseasonWire {
 
 // A live game moves the bracket footer, so this polls faster than Races.
 const POSTSEASON_REFRESH_MS = 60_000;
+const POSTSEASON_CACHE_KEY = "br-home-postseason";
 
-export function usePostseason(): PostseasonWire | null {
-  const [data, setData] = useState<PostseasonWire | null>(null);
+// `failed`: the last request failed and there's no answer yet, so Home can
+// fall back to the schedule to decide the season (§5a).
+export function usePostseason(): { data: PostseasonWire | null; failed: boolean } {
+  const [data, setData] = useState<PostseasonWire | null>(() => readSession<PostseasonWire>(POSTSEASON_CACHE_KEY));
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     let cancelled = false;
@@ -99,10 +104,14 @@ export function usePostseason(): PostseasonWire | null {
       void fetch("/api/home/postseason")
         .then((res) => (res.ok ? res.json() : Promise.reject(new Error("bad response"))))
         .then((res: PostseasonWire) => {
-          if (!cancelled) setData(res);
+          if (cancelled) return;
+          setData(res);
+          setFailed(false);
+          writeSession(POSTSEASON_CACHE_KEY, res);
         })
         .catch(() => {
           // Leave whatever was last successfully loaded.
+          if (!cancelled) setFailed(true);
         });
     };
     load();
@@ -113,7 +122,7 @@ export function usePostseason(): PostseasonWire | null {
     };
   }, []);
 
-  return data;
+  return { data, failed };
 }
 
 // TeamDot needs a TeamInfo; an abbr the static table doesn't know still gets
