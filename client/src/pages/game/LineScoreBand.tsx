@@ -5,6 +5,7 @@ import type { PlayUpdate } from "../../realtime/types";
 import { Link } from "react-router-dom";
 import { TEAM_NICKNAMES } from "../../utils/teamNicknames";
 import { BandInsight } from "./BandInsight";
+import { teamLogo } from "../../utils/mlbAssets";
 import "./LineScoreBand.css";
 
 interface Leader {
@@ -92,8 +93,9 @@ function deriveLeaders(
 // Team logo: real MLB logo where available, letter-mark fallback.
 // onDark wraps the logo in a white circular plate so dark-dominant marks
 // (e.g. Twins navy, Royals blue) remain legible against the ink band.
-function TeamMark({ logoUrl, abbr, size, onDark = false }: { logoUrl: string | null; abbr: string; size: number; onDark?: boolean }): ReactElement {
+function TeamMark({ logoUrl: rawLogoUrl, abbr, size, onDark = false }: { logoUrl: string | null; abbr: string; size: number; onDark?: boolean }): ReactElement {
   const [failed, setFailed] = useState(false);
+  const logoUrl = teamLogo(rawLogoUrl);
   if (logoUrl != null && !failed) {
     const img = (
       <img
@@ -219,8 +221,8 @@ export function LineScoreBand({
 
   const awayMeta = game.awayTeamMeta as TeamMeta | null;
   const homeMeta = game.homeTeamMeta as TeamMeta | null;
-  const awayLogoUrl = awayMeta?.logoUrl ?? null;
-  const homeLogoUrl = homeMeta?.logoUrl ?? null;
+  const awayLogoUrl = teamLogo(awayMeta?.logoUrl);
+  const homeLogoUrl = teamLogo(homeMeta?.logoUrl);
   const awayNick = TEAM_NICKNAMES[game.awayAbbr] ?? game.awayName;
   const homeNick = TEAM_NICKNAMES[game.homeAbbr] ?? game.homeName;
 

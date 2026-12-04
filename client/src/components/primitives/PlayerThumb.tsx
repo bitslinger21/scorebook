@@ -1,6 +1,7 @@
 import './PlayerThumb.css';
 import { useEffect, useState } from 'react';
 import type { ReactElement } from 'react';
+import { MlbImg } from './MlbImg';
 
 interface PlayerThumbProps {
   mlbId: number | null;
@@ -19,7 +20,7 @@ export function PlayerThumb({ mlbId, className }: PlayerThumbProps): ReactElemen
     return <div className={`${className} player-thumb--empty`} />;
   }
   return (
-    <img
+    <MlbImg
       className={className}
       src={`https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_60,q_auto:best/v1/people/${mlbId}/headshot/67/current`}
       alt=""

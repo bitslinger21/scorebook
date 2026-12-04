@@ -14,6 +14,7 @@ import { BroadcastLine } from "../components/primitives/BroadcastLine";
 import { ScoringWidget } from "./dailyGames/ScoringWidget";
 import { GameCardFinal } from "./dailyGames/GameCardFinal";
 import { GameCardUpcoming } from "./dailyGames/GameCardUpcoming";
+import { teamLogo } from "../utils/mlbAssets";
 
 const DATE_STORAGE_KEY = "br-selected-date";
 
@@ -219,7 +220,7 @@ function teamBase(meta: TeamMeta | null, abbr: string | null | undefined) {
   return {
     name: meta?.displayName ?? abbr ?? "?",
     abbr: abbr ?? "?",
-    logoUrl: meta?.logoUrl ?? null,
+    logoUrl: teamLogo(meta?.logoUrl),
     primaryColor: meta?.primaryColorHex ?? "var(--color-text-faint)",
   };
 }
@@ -458,11 +459,11 @@ export default function DailyGamesPage() {
                     >
                       <div className="dgp-dock-chip__teams">
                         <div className="dgp-dock-chip__row dgp-dock-chip__row--away">
-                          {awayMeta?.logoUrl && <img src={awayMeta.logoUrl} alt={g.awayAbbr ?? ''} className="dgp-dock-chip__logo" />}
+                          {teamLogo(awayMeta?.logoUrl) != null && <img src={teamLogo(awayMeta?.logoUrl)!} alt={g.awayAbbr ?? ''} className="dgp-dock-chip__logo" />}
                           <span className="num">{scores.away ?? '—'}</span>
                         </div>
                         <div className="dgp-dock-chip__row dgp-dock-chip__row--home">
-                          {homeMeta?.logoUrl && <img src={homeMeta.logoUrl} alt={g.homeAbbr ?? ''} className="dgp-dock-chip__logo dgp-dock-chip__logo--home" />}
+                          {teamLogo(homeMeta?.logoUrl) != null && <img src={teamLogo(homeMeta?.logoUrl)!} alt={g.homeAbbr ?? ''} className="dgp-dock-chip__logo dgp-dock-chip__logo--home" />}
                           <span className="num">{scores.home ?? '—'}</span>
                         </div>
                       </div>
@@ -492,8 +493,8 @@ export default function DailyGamesPage() {
                   ? Math.max(0, Math.floor((Date.now() - new Date(startUtc).getTime()) / 60_000))
                   : null;
                 // top = home pitches / away bats; bottom = away pitches / home bats
-                const pitcherLogoUrl = half === 'top' ? homeMeta?.logoUrl ?? null : half === 'bottom' ? awayMeta?.logoUrl ?? null : null;
-                const batterLogoUrl  = half === 'top' ? awayMeta?.logoUrl ?? null : half === 'bottom' ? homeMeta?.logoUrl ?? null : null;
+                const pitcherLogoUrl = teamLogo(half === 'top' ? homeMeta?.logoUrl : half === 'bottom' ? awayMeta?.logoUrl : null);
+                const batterLogoUrl  = teamLogo(half === 'top' ? awayMeta?.logoUrl : half === 'bottom' ? homeMeta?.logoUrl : null);
                 const pitcher = ws?.pitcherName
                   ? { name: ws.pitcherName, era: ws.pitcherEra ?? null, pc: ws.pitchCount ?? null, logoUrl: pitcherLogoUrl }
                   : null;

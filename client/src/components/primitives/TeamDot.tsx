@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { ReactElement } from 'react';
 import type { TeamInfo } from '../../utils/teams';
+import { teamLogoById } from '../../utils/mlbAssets';
 
 interface TeamDotProps {
   team: TeamInfo;
@@ -10,9 +11,9 @@ interface TeamDotProps {
 
 export function TeamDot({ team, size = 28, onDark = false }: TeamDotProps): ReactElement {
   const [failed, setFailed] = useState(false);
-  const url = `https://www.mlbstatic.com/team-logos/${team.id}.svg`;
+  const url = teamLogoById(team.id);
 
-  if (!failed) {
+  if (url != null && !failed) {
     const img = (
       <img
         src={url}

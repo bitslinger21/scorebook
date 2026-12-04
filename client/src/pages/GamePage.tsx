@@ -38,6 +38,7 @@ import { isHalfInningTransition, deriveDueUpNext, deriveHalfJustEnded } from "./
 import { batterUpAfter, playEndsGame, postPlayState, upNextAtBat } from "./game/atBatTransitions";
 import { buildOutcome, useOutcomeHold, type AtBatOutcome } from "./game/atBatOutcome";
 import { batterTodayLine } from "./game/lineupUtils";
+import { teamLogo } from "../utils/mlbAssets";
 import type { AtBatState } from "../components/AtBatCard/atBatTypes";
 
 function ordinal(n: number): string {
@@ -1112,11 +1113,11 @@ export function GamePage(): ReactElement {
 
   const gameTitle = game != null ? (
     <span className="game-page__title-matchup">
-      {awayMeta?.logoUrl && <img src={awayMeta.logoUrl} alt="" className="game-page__title-logo" />}
+      {teamLogo(awayMeta?.logoUrl) != null && <img src={teamLogo(awayMeta?.logoUrl)!} alt="" className="game-page__title-logo" />}
       <Link to={`/team/${game.awayAbbr}`} className="game-page__title-team-link" state={{ from: location.pathname }}>{game.awayName}</Link>
       <span className="game-page__title-at">@</span>
       <Link to={`/team/${game.homeAbbr}`} className="game-page__title-team-link" state={{ from: location.pathname }}>{game.homeName}</Link>
-      {homeMeta?.logoUrl && <img src={homeMeta.logoUrl} alt="" className="game-page__title-logo" />}
+      {teamLogo(homeMeta?.logoUrl) != null && <img src={teamLogo(homeMeta?.logoUrl)!} alt="" className="game-page__title-logo" />}
     </span>
   ) : `Game ${gameId ?? "(unknown)"}`;
 

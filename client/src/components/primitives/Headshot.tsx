@@ -1,6 +1,7 @@
 import './Headshot.css';
 import { useState, useEffect } from 'react';
 import type { ReactElement } from 'react';
+import { MlbImg } from './MlbImg';
 
 interface HeadshotProps {
   mlbId: number | null;
@@ -46,7 +47,7 @@ export function Headshot({ mlbId, initials, teamColor, size, ratio = 1.40, actio
     <div className="hs" style={{ width: size, height: boxH }}>
       <div className="hs__stripe" style={{ background: teamColor }} />
       {src != null ? (
-        <img
+        <MlbImg
           key={src}
           src={src}
           alt={initials}

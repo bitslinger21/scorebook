@@ -199,7 +199,9 @@ export function SearchField({ onNavigate }: SearchFieldProps): ReactElement {
                   <div className="search-field__group-label">Teams</div>
                   {teamMatches.map((t) => (
                     <button key={t.abbr} type="button" className="search-field__row" onClick={() => goTo(`/team/${t.abbr}`)}>
-                      <img src={mlbLogoUrl(t.abbr) ?? ""} alt="" className="search-field__row-logo" />
+                      {mlbLogoUrl(t.abbr) != null
+                        ? <img src={mlbLogoUrl(t.abbr)!} alt="" className="search-field__row-logo" />
+                        : <span className="search-field__row-logo" />}
                       <span className="search-field__row-name">{t.name}</span>
                       <span className="search-field__row-abbr num">{t.abbr}</span>
                     </button>
@@ -215,7 +217,9 @@ export function SearchField({ onNavigate }: SearchFieldProps): ReactElement {
                     const first = parts.slice(0, -1).join(" ");
                     return (
                       <button key={p.mlbId} type="button" className="search-field__row" onClick={() => goTo(`/player/${p.mlbId}`)}>
-                        <img src={mlbLogoUrl(p.teamAbbr) ?? ""} alt="" className="search-field__row-logo" />
+                        {mlbLogoUrl(p.teamAbbr) != null
+                          ? <img src={mlbLogoUrl(p.teamAbbr)!} alt="" className="search-field__row-logo" />
+                          : <span className="search-field__row-logo" />}
                         <span className="search-field__row-name">{first} <strong>{last}</strong></span>
                         <span className="search-field__row-pos">{p.position}</span>
                         <span className="search-field__row-abbr num">{p.teamAbbr}</span>

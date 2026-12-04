@@ -1,6 +1,7 @@
 export { Card } from './Card';
 export { Donut } from './Donut';
 export { Headshot } from './Headshot';
+export { MlbImg } from './MlbImg';
 export { Pill, LivePill } from './Pill';
 export type { PillTone } from './Pill';
 export { Segmented } from './Segmented';

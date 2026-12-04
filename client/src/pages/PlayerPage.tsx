@@ -26,6 +26,7 @@ import { Donut } from '../components/primitives/Donut';
 import { StrikeZone } from '../components/primitives/StrikeZone';
 import { TeamDot } from '../components/primitives/TeamDot';
 import { TEAMS } from '../utils/teams';
+import { teamLogoById } from '../utils/mlbAssets';
 import { LEAGUE_AVG } from '../utils/leagueAverages';
 import { UpcomingTab } from './player/UpcomingTab';
 
@@ -56,8 +57,8 @@ function formatDebut(iso: string | null): string | null {
 }
 
 
-function teamLogoUrl(teamId: number): string {
-  return `https://www.mlbstatic.com/team-logos/${teamId}.svg`;
+function teamLogoUrl(teamId: number): string | null {
+  return teamLogoById(teamId);
 }
 
 function formatDate(iso: string): string {
@@ -369,10 +370,10 @@ function PlayerHero(props: HeroProps): ReactElement {
           {/* Headline */}
           <div>
             <div className="ph__team-row">
-              {teamId != null && logoOk ? (
+              {teamId != null && logoOk && teamLogoUrl(teamId) != null ? (
                 <img
                   className="ph__team-logo"
-                  src={teamLogoUrl(teamId)}
+                  src={teamLogoUrl(teamId)!}
                   alt={teamFull ?? ''}
                   onError={() => setLogoOk(false)}
                 />

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactElement, ReactNode } from "react";
 import { TeamDot } from "../../components/primitives/TeamDot";
+import { MlbImg } from "../../components/primitives/MlbImg";
 import type { TeamInfo } from "../../utils/teams";
 import "./NewsDeck.css";
 
@@ -29,7 +30,7 @@ function Photo({ photo, alt }: { photo: StoryPhoto; alt: string }): ReactElement
   const srcs = photo == null ? [] : "mlbId" in photo ? [actionPhotoUrl(photo.mlbId), headshotUrl(photo.mlbId)] : [photo.src];
   const [stage, setStage] = useState(0);
   if (stage < srcs.length) {
-    return <img key={stage} className="story__photo" src={srcs[stage]} alt={alt} onError={() => setStage((s) => s + 1)} />;
+    return <MlbImg key={stage} className="story__photo" src={srcs[stage]} alt={alt} onError={() => setStage((s) => s + 1)} />;
   }
   return (
     <div className="story__photo story__photo--empty">

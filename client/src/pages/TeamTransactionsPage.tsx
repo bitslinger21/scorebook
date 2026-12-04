@@ -11,13 +11,10 @@ import { RouteTabs } from '../components/primitives/RouteTabs';
 import { PlayerThumb } from '../components/primitives/PlayerThumb';
 import { FollowButton } from '../components/primitives/FollowButton';
 import { TEAMS } from '../utils/teams';
+import { teamLogo } from '../utils/mlbAssets';
 import { getReturnLabel } from '../utils/backLabel';
 
 const CURRENT_SEASON = String(new Date().getFullYear());
-
-function logoUrlStr(v: unknown): string | null {
-  return typeof v === 'string' && v.length > 0 ? v : null;
-}
 
 // ── data ──────────────────────────────────────────────────────────────────────
 
@@ -199,7 +196,7 @@ export default function TeamTransactionsPage(): ReactElement {
   }, [abbr]);
 
   const myStanding = standings.find((s) => s.abbr === abbr);
-  const heroLogoSrc = logoUrlStr(myStanding?.logoUrl);
+  const heroLogoSrc = teamLogo(myStanding?.logoUrl);
   const divPart = (myStanding?.divisionName.match(/East|Central|West/) ?? [''])[0];
   const heroEyebrow = myStanding != null ? `${myStanding.leagueName} ${divPart}` : '';
 

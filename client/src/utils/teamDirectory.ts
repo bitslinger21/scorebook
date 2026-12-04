@@ -1,5 +1,6 @@
 import type { StandingTeamDto } from '@bitslinger21/scorebook-client';
 import { TEAMS } from './teams';
+import { teamLogoById } from './mlbAssets';
 
 // One source for the team list — consumed by both Standings and the Teams
 // directory page, so picking a sort order on one screen can't silently change
@@ -46,7 +47,7 @@ export function flatDivisions(teams: readonly StandingTeamDto[]): DivisionData[]
 
 export function mlbLogoUrl(abbr: string): string | null {
   const id = TEAMS[abbr]?.id;
-  return id != null ? `https://www.mlbstatic.com/team-logos/${id}.svg` : null;
+  return teamLogoById(id);
 }
 
 export function divShortName(divisionName: string): string {

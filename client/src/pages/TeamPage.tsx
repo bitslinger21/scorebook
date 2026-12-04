@@ -15,6 +15,7 @@ import { FollowButton } from '../components/primitives/FollowButton';
 import { Segmented } from '../components/primitives/Segmented';
 import { TEAM_NICKNAMES } from '../utils/teamNicknames';
 import { TEAMS } from '../utils/teams';
+import { teamLogo } from '../utils/mlbAssets';
 import { teamForm } from '../utils/teamForm';
 
 const CURRENT_SEASON = String(new Date().getFullYear());
@@ -261,7 +262,8 @@ async function fetchTeamSeason(teamId: number): Promise<SeasonGame[]> {
 
 // ── TeamLogo ──────────────────────────────────────────────────────────────────
 
-function TeamLogo({ abbr, src, size }: { abbr: string; src: string | null; size: number }): ReactElement {
+function TeamLogo({ abbr, src: rawSrc, size }: { abbr: string; src: string | null; size: number }): ReactElement {
+  const src = teamLogo(rawSrc);
   if (src) {
     return (
       <img
@@ -1399,7 +1401,7 @@ export default function TeamPage(): ReactElement {
     .filter(s => s.divisionName === myStanding?.divisionName)
     .sort((a, b) => a.rank - b.rank);
 
-  const heroLogoSrc = logoUrlStr(myStanding?.logoUrl);
+  const heroLogoSrc = teamLogo(myStanding?.logoUrl);
 
   const todayCardGame: GameViewDto | null = todayGame;
   const nextGameAsUpcoming: GameViewDto | null =

@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { TeamDot } from "../../components/primitives/TeamDot";
+import { MlbImg } from "../../components/primitives/MlbImg";
 import type { TeamInfo } from "../../utils/teams";
 import { SeriesDrawer } from "./SeriesDrawer";
 import {
@@ -207,7 +208,7 @@ function ChampMvpPanel({ mvp, team }: { mvp: PostseasonMvpWire | null; team: Tea
   return (
     <div className={`pb__mvp${onPhoto ? " pb__mvp--photo" : ""}`}>
       {mvp != null && stage === 0 && (
-        <img
+        <MlbImg
           className="pb__mvp-action"
           src={`${PHOTO_BASE}/w_760,q_auto:good/v1/people/${mvp.mlbId}/action/hero/current`}
           alt={mvp.name}
@@ -216,7 +217,7 @@ function ChampMvpPanel({ mvp, team }: { mvp: PostseasonMvpWire | null; team: Tea
         />
       )}
       {mvp != null && stage === 1 && (
-        <img
+        <MlbImg
           className="pb__mvp-head"
           src={`${PHOTO_BASE}/w_240,q_auto:best/v1/people/${mvp.mlbId}/headshot/67/current`}
           alt={mvp.name}

@@ -320,10 +320,23 @@ function RankHistoryChart({
           const isHov = !isAnimating && hover?.abbr === team.abbr;
           const url = mlbLogoUrl(team.abbr);
           const half = dotSize / 2;
+          if (url == null) {
+            return (
+              <circle
+                key={team.abbr}
+                cx={cx}
+                cy={cy}
+                r={half * 0.7}
+                fill={TEAM_COLORS[team.abbr] ?? "#888"}
+                opacity={!isAnimating && hover != null && !isHov ? 0.3 : 1}
+                style={{ transition: isAnimating ? "none" : "opacity 120ms" }}
+              />
+            );
+          }
           return (
             <image
               key={team.abbr}
-              href={url ?? ""}
+              href={url}
               x={cx - half}
               y={cy - half}
               width={dotSize}

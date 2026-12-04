@@ -5,6 +5,7 @@ import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
 import type { StandingTeamDto } from '@bitslinger21/scorebook-client';
 import { standingsApi } from '../api/baseballApiClient';
 import { TEAMS } from '../utils/teams';
+import { teamLogoById } from '../utils/mlbAssets';
 import { flatDivisions, divShortName, mlbLogoUrl as teamLogoUrl, type DivisionData } from '../utils/teamDirectory';
 import { PageTitle } from '../components/primitives/PageTitle';
 import { BrandHeader } from '../components/primitives/BrandHeader';
@@ -141,7 +142,8 @@ function computeStats(games: GameWithRecord[]): SummaryStats {
 // ── Sub-components ────────────────────────────────────────────────────────────
 
 function OppLogo({ teamId, abbr }: { teamId: number | null; abbr: string }): ReactElement {
-  if (!teamId) {
+  const src = teamId ? teamLogoById(teamId) : null;
+  if (src == null) {
     return (
       <div className="sp__opp-logo sp__opp-logo--fallback">
         {abbr.slice(0, 2)}
@@ -151,7 +153,7 @@ function OppLogo({ teamId, abbr }: { teamId: number | null; abbr: string }): Rea
   return (
     <img
       className="sp__opp-logo"
-      src={`https://www.mlbstatic.com/team-logos/${teamId}.svg`}
+      src={src}
       alt={abbr}
       width={24}
       height={24}
@@ -383,7 +385,9 @@ function TeamSwitcher({ currentAbbr, displayName, divisions, onSelect }: TeamSwi
                     aria-current={isCurrent ? 'true' : undefined}
                     onClick={() => { setOpen(false); onSelect(t.abbr); }}
                   >
-                    <img className="sp__tmrow-logo" src={teamLogoUrl(t.abbr) ?? undefined} alt="" width={20} height={20} />
+                    {teamLogoUrl(t.abbr) != null
+                      ? <img className="sp__tmrow-logo" src={teamLogoUrl(t.abbr)!} alt="" width={20} height={20} />
+                      : <span className="sp__tmrow-logo" />}
                     <span className="sp__tmrow-name">{TEAMS[t.abbr]?.short ?? t.displayName}</span>
                     {isCurrent && <span className="sp__tmrow-dot" />}
                   </button>
@@ -543,7 +547,7 @@ export default function SchedulePage(): ReactElement {
 
   const displayName = myTeam?.displayName ?? abbr;
   const mlbTeamId = TEAMS[abbr]?.id ?? null;
-  const mlbLogoUrl = mlbTeamId ? `https://www.mlbstatic.com/team-logos/${mlbTeamId}.svg` : null;
+  const mlbLogoUrl = mlbTeamId ? teamLogoById(mlbTeamId) : null;
   const switcherDivisions = useMemo(() => flatDivisions(allStandings), [allStandings]);
 
   const yearOptions = [CURRENT_YEAR - 1, CURRENT_YEAR, CURRENT_YEAR + 1];

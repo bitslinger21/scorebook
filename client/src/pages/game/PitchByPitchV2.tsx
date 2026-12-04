@@ -12,6 +12,7 @@ import { Segmented } from "../../components/primitives/Segmented";
 import { Th, Td } from "../../components/primitives/Table";
 import { WatchButton } from "../../components/primitives/WatchButton";
 import { TEAMS } from "../../utils/teams";
+import { teamLogo, teamLogoById } from "../../utils/mlbAssets";
 import "./PitchByPitchV2.css";
 import "./ScoutControls.css";
 import { ClipInPlace } from "./ClipInPlace";
@@ -249,8 +250,9 @@ function renderOrderSpot(orderByBatter: ReadonlyMap<number, number> | undefined,
 }
 
 // Team logo: real MLB logo where available, letter-mark fallback
-function TeamMark({ logoUrl, abbr, size }: { logoUrl: string | null; abbr: string; size: number }): ReactElement {
+function TeamMark({ logoUrl: rawLogoUrl, abbr, size }: { logoUrl: string | null; abbr: string; size: number }): ReactElement {
   const [failed, setFailed] = useState(false);
+  const logoUrl = teamLogo(rawLogoUrl);
   if (logoUrl != null && !failed) {
     return (
       <img
@@ -1119,8 +1121,8 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
 
   const awayMeta = game?.awayTeamMeta as TeamMeta | null | undefined;
   const homeMeta = game?.homeTeamMeta as TeamMeta | null | undefined;
-  const awayLogoUrl = awayMeta?.logoUrl ?? null;
-  const homeLogoUrl = homeMeta?.logoUrl ?? null;
+  const awayLogoUrl = teamLogo(awayMeta?.logoUrl);
+  const homeLogoUrl = teamLogo(homeMeta?.logoUrl);
   const awayAbbr = game?.awayAbbr ?? "AWY";
   const homeAbbr = game?.homeAbbr ?? "HME";
   const scorecardEffSide = scorecardTeam ?? (currentAtBat?.half === "bottom" ? "home" : "away");
@@ -1184,7 +1186,7 @@ export function PitchByPitchV2({ completedAtBats, currentAtBat, game, boxScore, 
     const oppAbbr = side === "away" ? homeAbbr : awayAbbr;
     const nick = (abbr: string, meta: TeamMeta | null | undefined): string => TEAMS[abbr]?.short ?? meta?.name ?? abbr;
     const logoOf = (abbr: string, fallback: string | null): string | null =>
-      TEAMS[abbr] != null ? `https://www.mlbstatic.com/team-logos/${TEAMS[abbr].id}.svg` : fallback;
+      TEAMS[abbr] != null ? teamLogoById(TEAMS[abbr].id) : fallback;
     const logo = logoOf(ownAbbr, side === "away" ? awayLogoUrl : homeLogoUrl);
     return (
       <ScorecardGrid

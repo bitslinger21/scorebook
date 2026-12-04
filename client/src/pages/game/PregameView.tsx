@@ -9,6 +9,7 @@ import { PregameFirstMatchup } from "./PregameFirstMatchup";
 import { fmtClock, pregameLineupState } from "./pregameLineups";
 import { useGameLineups } from "../../hooks/useGameLineups";
 import { teamForm, type FormGameInput } from "../../utils/teamForm";
+import { teamLogo } from "../../utils/mlbAssets";
 import "./PregameView.css";
 
 // ── Types ─────────────────────────────────────────────────
@@ -73,10 +74,11 @@ interface TeamLogoProps {
 
 function TeamLogo({ meta, abbr, size, onDark = false }: TeamLogoProps): ReactElement {
   const color = meta?.primaryColorHex ?? "var(--color-text-faint)";
-  if (meta?.logoUrl) {
+  const logoUrl = teamLogo(meta?.logoUrl);
+  if (logoUrl != null) {
     const img = (
       <img
-        src={meta.logoUrl}
+        src={logoUrl}
         alt={abbr}
         width={size}
         height={size}
