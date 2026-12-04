@@ -22,19 +22,46 @@ function headshotUrl(mlbId: number): string {
   return `${PHOTO_BASE}/w_240,q_auto:best/v1/people/${mlbId}/headshot/67/current`;
 }
 
-export type StoryPhoto = { mlbId: number; team?: TeamInfo } | { src: string; team?: TeamInfo } | null;
+// A player's MLB photo (`kind` "action" by default, or "headshot" for the top
+// story, §4a), a source image, a club logo only, or nothing.
+export type StoryPhoto =
+  | { mlbId: number; kind?: "action" | "headshot"; team?: TeamInfo }
+  | { src: string; team?: TeamInfo }
+  | { team: TeamInfo }
+  | null;
+
+// Headshots frame high so the face stays in the crop (§4a).
+const HEADSHOT_POS = "center 6%";
 
 // Action shot, then headshot, then the club logo on surfaceAlt (§4). The
-// column never collapses, so every card in the deck lines up.
+// column never collapses, so every card in the deck lines up, and the image
+// fills it absolutely, so a tall photo crops instead of stretching the card
+// past its slot (§4a).
 function Photo({ photo, alt }: { photo: StoryPhoto; alt: string }): ReactElement {
-  const srcs = photo == null ? [] : "mlbId" in photo ? [actionPhotoUrl(photo.mlbId), headshotUrl(photo.mlbId)] : [photo.src];
+  const stages: { src: string; pos?: string }[] =
+    photo == null ? []
+    : "mlbId" in photo
+      ? photo.kind === "headshot"
+        ? [{ src: headshotUrl(photo.mlbId), pos: HEADSHOT_POS }]
+        : [{ src: actionPhotoUrl(photo.mlbId) }, { src: headshotUrl(photo.mlbId), pos: HEADSHOT_POS }]
+      : "src" in photo ? [{ src: photo.src }]
+      : [];
   const [stage, setStage] = useState(0);
-  if (stage < srcs.length) {
-    return <MlbImg key={stage} className="story__photo" src={srcs[stage]} alt={alt} onError={() => setStage((s) => s + 1)} />;
-  }
+  const current = stages[stage];
   return (
-    <div className="story__photo story__photo--empty">
-      {photo?.team != null && <TeamDot team={photo.team} size={72} />}
+    <div className={`story__media${current == null ? " story__media--empty" : ""}`}>
+      {current != null ? (
+        <MlbImg
+          key={stage}
+          className="story__photo"
+          src={current.src}
+          alt={alt}
+          style={current.pos != null ? { objectPosition: current.pos } : undefined}
+          onError={() => setStage((s) => s + 1)}
+        />
+      ) : (
+        photo?.team != null && <TeamDot team={photo.team} size={72} />
+      )}
     </div>
   );
 }

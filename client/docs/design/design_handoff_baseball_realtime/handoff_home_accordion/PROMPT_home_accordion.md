@@ -1,6 +1,6 @@
 # Home: accordion sections + In the news card stack
 
-**Rev 3 · Nov 22, 2026** (rev 1 Nov 21 · rev 2 Nov 22). **Rev 3 adds the completed playoff bracket as the second off-season card (§3g), makes the stack circular (§3d), and fixes a flicker on every slide (§3e).** Rev 2 fixed a flash of the wrong season on load (§5a). If you already ported rev 1 or 2, §8 lists the deltas.
+**Rev 4 · Nov 24, 2026** (rev 1 Nov 21 · rev 2–3 Nov 22). **Rev 4 adds the photo rule (§4a): every action shot shows a player who is in the news, and Today's games shows the top story's player.** Rev 3 added the completed bracket card, the circular stack and the no-flicker rules; rev 2 fixed a flash of the wrong season on load. If you already ported an earlier rev, §8 lists the deltas.
 
 Re-lays out Home as four stacked accordion sections and turns In the news into a one-card stack with photos. Design source: `holistic/home-accordion.jsx` (`HomeAccordionScreen`). Preview page: `Home - In Season.html` at the project root. **Port the layout values verbatim.**
 
@@ -51,7 +51,7 @@ Each section has `border-top 1px borderStrong`; the last one also closes with `b
 - **In-season:** a **Today's games** card first, then the day's stories.
 - **Off-season:** the **World Series champion banner** first (§3f), then the **completed playoff bracket** (§3g), then off-season stories. No Today's games card, because there are no games.
 
-**Today's games card:** eyebrow `TODAY`, title `Today's games`, body summarising the slate, e.g. `Seven games are scheduled for today. Three are already over, three are in progress and one has yet to start.` (count finals, live and not-yet-started from today's schedule; write the numbers out in words). The footer link `See the list of games ›` goes to the Games page, sans 13 / 700, `accent`, right-aligned. The photo is any action shot; in the mock it's Kyle Tucker.
+**Today's games card:** eyebrow `TODAY`, title `Today's games`, body summarising the slate, e.g. `Seven games are scheduled for today. Three are already over, three are in progress and one has yet to start.` (count finals, live and not-yet-started from today's schedule; write the numbers out in words). The footer link `See the list of games ›` goes to the Games page, sans 13 / 700, `accent`, right-aligned. **The photo is the top story's player (§4a)**, not a random or fixed shot.
 
 ### 3b. The slot
 - **Every item fills one slot of the same size:** `min-height 196px`, and all items in the deck share the height of the tallest. Nothing jumps when the card changes.
@@ -125,6 +125,19 @@ Each story needs:
 - **Off-season:** the champion data the banner already uses.
 - **The `assets/mlb/…` image paths in the design source are local copies for the design canvas only.** The app uses MLB's image URLs.
 
+## 4a. Which photo (rev 4)
+**Every action shot shows a player who is in the news.** No random, fixed or decorative player photos anywhere in the deck.
+
+- **Each story names its player:** `player: { mlbId, name }`, the player the story is about (the first player its title or dek names). Stories about a team or the whole league have `player: null`.
+- **Today's games → the top story's player.** The top story is the first story in the deck after Today's games. Use that player's MLB action shot. Alt text `{name} in action`.
+- **A story card → the news source's own lead photo, with its credit,** when the feed supplies one (`sourcePhoto: { src, credit }`). Show the credit in the footer after the age: `MLB.com  2h  · Photo: {credit}` (sans 12, `textMuted`). Otherwise use the action shot of the story's player.
+- **The top story's card never uses the action shot,** because Today's games, right before it, already shows that exact picture. It uses the source photo, or if there isn't one, that player's headshot (`…/headshot/67/current`, `object-position center 6%`). **The same picture never appears on two cards in a row.**
+- **No player and no source photo:** the club logo centred on `surfaceAlt` for a team story, the league logo for a league-wide one (as in §4).
+- **Off-season** there's no Today's games card, so the top story uses its action shot normally.
+- **If the top story has no player** (a team or league story), Today's games falls back to the next story that has one; if none do, the league logo.
+- **Photos never set the card's height.** The photo column is `position: relative; min-height 168` and the image fills it absolutely (`inset 0`, `object-fit cover`). A tall image (a headshot or source photo) crops; it must not stretch the card past its slot.
+- Today's games keeps its photo for the day unless the top story changes.
+
 ## 5. Off-season state
 Trigger: the season is over, i.e. the same condition that already shows the champion banner (a decided World Series), until opening day.
 - In the news: champion banner first, then the completed bracket card (§3g), then off-season stories (Gold Gloves etc.).
@@ -147,12 +160,18 @@ Fix:
 - **The control bar at the foot of the page** (News A/B, Season, Sections). It's a review tool.
 - **Option B** (`NewsList`: two cards with up/down arrows) was **rejected** in favour of the one-card stack. It's kept in the file only for the record.
 - **The radio-and-label wiring of the controls.** In the design canvas, clicks didn't reach the page's script, so every control is a native radio or checkbox under a `<label>`, driven by a native `change` listener. **In the app, use ordinary buttons** with normal click handlers. Keep the behaviour, not the wiring.
+- **The Verlander "source photo" in the mock is his MLB headshot standing in** (the design canvas has no news-source images). In the app it's whatever image the feed supplies.
 - All mock data: `HOME_ACC_TODAY`, `HOME_ACC_NEWS_IN`, `HOME_ACC_NEWS_OFF`, `HOME_ACC_FOLLOW_OFF`, and the stories themselves (the Verlander no-hitter and Álvarez trade are invented for the mock).
 
 ## 7. Open question
 **Swipe direction vs button direction.** Right button = next = slides right, but swipe left = next = slides left (following the finger). The same move slides opposite ways depending on how you trigger it. The design currently has swipes follow the finger; confirm with design before shipping.
 
 ## 8. Deltas
+
+### From rev 3 (rev 4)
+1. Add `player` (and, where the feed has it, `sourcePhoto` with a credit) to each story, and pick photos by the rule in §4a.
+2. Today's games shows the top story's player; the top story's own card switches to its source photo or the player's headshot.
+3. Make the photo column fill absolutely so a tall image can't stretch the card.
 
 ### From rev 2 (rev 3)
 1. Add the completed bracket card as the second off-season item (§3g).
@@ -184,4 +203,6 @@ Fix:
 - [ ] With reduced motion on, cards change with no slide.
 - [ ] ▶ Highlights appears only on stories with a clip and plays it.
 - [ ] Titles and deks match the source verbatim, with source and age shown.
+- [ ] **Every action shot is of a player in the news.** Today's games shows the top story's player; that story's own card shows its source photo (with credit) or the player's headshot, never the same action shot. No picture appears on two cards in a row.
+- [ ] A tall photo crops inside its column; every card stays the slot height.
 - [ ] Off-season: the champion banner leads In the news at full slot size, then the **completed bracket** card: seven columns, winners bold, the World Series cell gold, connectors drawn, and **See the full bracket ›** opens the full bracket; Races and Chases are hidden; Following shows season lines with nothing live.

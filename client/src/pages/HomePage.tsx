@@ -22,6 +22,7 @@ import { ClipOverlay } from "./home/ClipOverlay";
 import { AccSection } from "./home/AccSection";
 import { BracketCard } from "./home/BracketCard";
 import { NewsDeck, StoryCard, type NewsItem } from "./home/NewsDeck";
+import { todayGamesPhoto, type NewsStory } from "./home/newsPhotos";
 import { slateSentence, todayIso, useTodaySlate } from "./home/todaySlate";
 import { clipKey, playClips, useFollowClips, type FollowRowWire } from "./home/following";
 import "./HomePage.css";
@@ -353,8 +354,10 @@ function formatToday(): string {
   });
 }
 
-// The Today's games card's photo: any action shot will do (§3a).
-const TODAY_PHOTO_MLB_ID = 663656; // Kyle Tucker
+// The day's stories, in deck order. There's no news feed yet, so this is
+// empty; when one lands, each story carries its player and source photo and
+// storyPhoto() (home/newsPhotos.ts) picks each card's picture (§4a).
+const NEWS_STORIES: readonly NewsStory[] = [];
 
 // Every load starts the same way: In the news open, the rest closed (§2).
 // Nothing is remembered between visits.
@@ -404,12 +407,14 @@ export default function HomePage(): ReactElement {
     news.push({ id: "champ", node: <ChampionBanner c={champ} followed={followedTeams} /> });
     news.push({ id: "bracket", node: <BracketCard bracket={bracket} champ={champ} /> });
   } else if (season === "in" && slate != null) {
+    // Today's games shows the top story's player (§4a); with no stories, a plain panel.
+    const todayPhoto = todayGamesPhoto(NEWS_STORIES);
     news.push({
       id: "today",
       node: (
         <StoryCard
-          photo={{ mlbId: TODAY_PHOTO_MLB_ID }}
-          photoAlt="Kyle Tucker at bat"
+          photo={todayPhoto.photo}
+          photoAlt={todayPhoto.alt}
           eyebrow="Today"
           title="Today's games"
           body={slateSentence(slate)}

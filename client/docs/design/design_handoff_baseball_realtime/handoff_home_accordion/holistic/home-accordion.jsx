@@ -29,24 +29,26 @@
 
 // ---- MOCK news. Photos are local MLB action shots.
 window.HOME_ACC_TODAY = {
-  photo: 'assets/mlb/action/663656.jpg', photoAlt: 'Kyle Tucker at bat',
   title: "Today's games",
   body: 'Seven games are scheduled for today. Three are already over, three are in progress and one has yet to start.',
   link: 'See the list of games',
   href: 'Games - Broadcasts.html',
 };
 window.HOME_ACC_NEWS_IN = [
-  { id: 'verlander-nh', photo: 'assets/mlb/action/434378.jpg', photoAlt: 'Justin Verlander pitching',
+  // sourcePhoto: the news source's own lead image, with its credit. MOCK: Verlander's
+  // headshot stands in for it, since the design canvas has no source images.
+  { id: 'verlander-nh', player: { id: 434378, name: 'Justin Verlander' },
+    sourcePhoto: { src: 'assets/mlb/headshots/434378.jpg', alt: 'Justin Verlander', credit: 'MLB Photos', pos: 'center 6%' },
     title: 'Justin Verlander completes a no-hitter',
     body: 'For the fifth time in his career, Justin Verlander has pitched a complete game without giving up a hit. He struck out eleven and walked one, and the only base runner was erased on a double play in the fourth.',
     source: 'MLB.com', ago: '2h', highlights: true },
-  { id: 'alvarez-trade', photo: 'assets/mlb/action/670541.jpg', photoAlt: 'Yordan Álvarez swinging',
+  { id: 'alvarez-trade', player: { id: 670541, name: 'Yordan Álvarez' }, sourcePhoto: null,
     title: 'Astros trade Yordan Álvarez to the Dodgers',
     body: 'Houston has sent Yordan Álvarez to Los Angeles in a deal that reshapes both lineups for the final stretch. Álvarez is expected to join the Dodgers in San Francisco on Saturday.',
     source: 'ESPN', ago: '4h', highlights: false },
 ];
 window.HOME_ACC_NEWS_OFF = [
-  { id: 'gold-glove', photo: 'assets/mlb/action/643289.jpg', photoAlt: 'Mauricio Dubón fielding',
+  { id: 'gold-glove', player: { id: 643289, name: 'Mauricio Dubón' }, sourcePhoto: null,
     title: 'Gold Glove winners announced',
     body: 'On Monday, Rawlings announced the winners of the 2026 Gold Glove Awards. Notably, Mauricio Dubón has won his third award as a utility player, after logging innings at six positions this season.',
     source: 'Rawlings', ago: '5h', highlights: true },
@@ -103,11 +105,15 @@ const STORY_FADE = 'linear-gradient(to right, #000 0%, #000 55%, rgba(0,0,0,0.75
 
 // ---- a story card: photo left, words right. Used for "Today's games" too,
 // which has a link where a story has its source and Highlights.
-function StoryCard({ photo, photoAlt, eyebrow, title, body, footer, action }) {
+function StoryCard({ photo, photoAlt, photoPos = 'center 30%', eyebrow, title, body, footer, action }) {
   return (
     <article style={{ display: 'grid', gridTemplateColumns: 'minmax(220px, 300px) minmax(0,1fr)', background: T.surface, border: `1px solid ${T.border}`, borderRadius: T.r.md, overflow: 'hidden', minHeight: 168 }}>
       {/* Right edge fades into the card, so the photo dissolves into the text side rather than ending on a hard line. */}
-      <img src={photo} alt={photoAlt} style={{ width: '100%', height: '100%', minHeight: 168, objectFit: 'cover', objectPosition: 'center 30%', display: 'block', WebkitMaskImage: STORY_FADE, maskImage: STORY_FADE }} />
+      {/* The photo never sets the card's height: it fills its column absolutely, so a tall
+          image (a headshot, a source photo) crops instead of stretching the card. */}
+      <div style={{ position: 'relative', minHeight: 168, background: photo ? 'transparent' : T.surfaceAlt }}>
+        {photo && <img src={photo} alt={photoAlt} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', objectPosition: photoPos, display: 'block', WebkitMaskImage: STORY_FADE, maskImage: STORY_FADE }} />}
+      </div>
       <div style={{ padding: '16px 20px 16px 24px', display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minHeight: 24 }}>
           {eyebrow && <window.Eyebrow style={{ fontSize: HS.xs, color: T.textMuted }}>{eyebrow}</window.Eyebrow>}
@@ -326,6 +332,22 @@ function BracketBanner({ d, champ }) {
   );
 }
 
+// ---- WHICH PHOTO (Nov 24, 2026). Every action shot shows a PLAYER WHO IS IN THE NEWS.
+//   Today's games  → the TOP story's player (the first story in the deck).
+//   A story card   → the news source's own lead photo, with its credit, when there is one;
+//                    otherwise the action shot of the player the story is about.
+//   The top story  → ALWAYS its source photo (or that player's headshot if the source has
+//                    none), never the action shot: Today's games already shows that shot,
+//                    and the same picture must not appear twice in a row.
+// MOCK: the image files are local copies; the app builds these from MLB's image service.
+const actionSrc = id => `assets/mlb/action/${id}.jpg`;
+const headshotSrc = id => `assets/mlb/headshots/${id}.jpg`;
+function storyPhoto(n, isTop) {
+  if (n.sourcePhoto) return n.sourcePhoto;
+  if (isTop) return { src: headshotSrc(n.player.id), alt: n.player.name, pos: 'center 6%' };
+  return { src: actionSrc(n.player.id), alt: `${n.player.name} in action` };
+}
+
 // The news items for a season, as render functions, in order.
 function newsItems(season, follows) {
   const g = window.HOME_ACC_TODAY;
@@ -336,16 +358,19 @@ function newsItems(season, follows) {
     <div className="nx-champ" style={{ margin: '0 -32px -18px', height: 'calc(100% + 18px)' }}><ChampionBanner c={champ} followed={follows.filter(f => f.kind === 'team').map(f => f.k)} /></div>) });
   // off-season item 2: the completed bracket, compact, in the same slot
   if (season === 'off' && champ) items.push({ id: 'bracket', node: <BracketBanner d={window.BRACKET.final} champ={champ} /> });
+  const news = season === 'off' ? window.HOME_ACC_NEWS_OFF : window.HOME_ACC_NEWS_IN;
+  const top = news[0] && news[0].player; // Today's games shows the top story's player
   if (season === 'in') items.push({ id: 'today', node: (
-    <StoryCard photo={g.photo} photoAlt={g.photoAlt} eyebrow="Today" title={g.title} body={g.body}
+    <StoryCard photo={top ? actionSrc(top.id) : null} photoAlt={top ? `${top.name} in action` : ''} eyebrow="Today" title={g.title} body={g.body}
       footer={<a href={g.href} style={{ alignSelf: 'flex-end', fontFamily: T.sans, fontSize: HS.base, fontWeight: 700, color: T.accent }}>{g.link} ›</a>} />) });
-  (season === 'off' ? window.HOME_ACC_NEWS_OFF : window.HOME_ACC_NEWS_IN).forEach(n => items.push({ id: n.id, node: (
-    <StoryCard photo={n.photo} photoAlt={n.photoAlt} eyebrow="In the news" title={n.title} body={n.body}
+  news.forEach((n, i) => { const ph = storyPhoto(n, season === 'in' && i === 0); items.push({ id: n.id, node: (
+    <StoryCard photo={ph.src} photoAlt={ph.alt} photoPos={ph.pos} eyebrow="In the news" title={n.title} body={n.body}
       action={n.highlights ? <HighlightsButton label={n.title} /> : null}
       footer={<span style={{ display: 'flex', gap: 7, alignItems: 'baseline' }}>
         <span style={{ fontFamily: T.sans, fontSize: HS.sm, fontWeight: 600, color: T.textMuted }}>{n.source}</span>
         <span style={{ fontFamily: T.mono, fontSize: HS.sm, color: T.textMuted }}>{n.ago}</span>
-      </span>} />) }));
+        {ph.credit && <span style={{ fontFamily: T.sans, fontSize: HS.sm, color: T.textMuted }}>· Photo: {ph.credit}</span>}
+      </span>} />) }); });
   return items;
 }
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { ReactElement } from 'react';
+import type { CSSProperties, ReactElement } from 'react';
 import { MLB_PLAYER_PHOTOS } from '../../utils/mlbAssets';
 
 // A drop-in <img> for MLB player photos (img.mlbstatic.com) that treats MLB's
@@ -73,11 +73,12 @@ interface MlbImgProps {
   src: string;
   alt: string;
   className?: string;
+  style?: CSSProperties;
   onError?: () => void;
   onLoad?: () => void;
 }
 
-export function MlbImg({ src, alt, className, onError, onLoad }: MlbImgProps): ReactElement | null {
+export function MlbImg({ src, alt, className, style, onError, onLoad }: MlbImgProps): ReactElement | null {
   const [state, setState] = useState<{ src: string; r: Resolved | undefined }>(() => ({ src, r: resolved.get(src) }));
   const r = !MLB_PLAYER_PHOTOS ? OFF : state.src === src ? state.r : resolved.get(src);
 
@@ -94,5 +95,5 @@ export function MlbImg({ src, alt, className, onError, onLoad }: MlbImgProps): R
   // Still checking: hold the photo's slot (callers style the empty state with the same class).
   if (r == null) return <div className={className} aria-hidden />;
   if (r.kind === 'missing') return null;
-  return <img className={className} src={r.kind === 'ok' ? r.url : src} alt={alt} onLoad={onLoad} onError={onError} />;
+  return <img className={className} style={style} src={r.kind === 'ok' ? r.url : src} alt={alt} onLoad={onLoad} onError={onError} />;
 }

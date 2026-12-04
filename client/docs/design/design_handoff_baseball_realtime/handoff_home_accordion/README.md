@@ -1,6 +1,6 @@
 # Handoff: Home accordion + In the news card stack
 
-**Nov 22, 2026 · Rev 3** (rev 1 Nov 21 · rev 2 Nov 22). Rev 3: the completed playoff bracket is the second off-season card, the stack is circular, and the slide no longer flickers. Rev 2: no flash of the wrong season on load. Prompt §8 lists the deltas.
+**Nov 24, 2026 · Rev 4** (rev 1 Nov 21 · rev 2–3 Nov 22). Rev 4: every action shot is of a player in the news, and Today's games shows the top story's player (prompt §4a). Rev 3: completed bracket card, circular stack, no flicker. Rev 2: no flash of the wrong season. Prompt §8 lists the deltas.
 
 ## What changes
 - Home becomes four stacked accordion sections: **In the news · Following · Races · Chases**. In the news is open on every load; the others start closed and show a one-line summary.
@@ -31,7 +31,8 @@ The preview's foot bar switches News A/B, Season and Sections for review; it is 
 1. **The edge buttons sit beside the card, not over it.** Over the card, the right one covered the Highlights button.
 2. **Every item fills the same slot,** the champion banner and bracket card included. Without it the deck jumps between cards.
 3. **The slide follows the button,** wrapping included: 3 → 1 on the right button slides right. Swipe direction is an open question (prompt §7).
-4. **No flicker:** decide the slide in the same render as the index change, and keep cards mounted while restarting their animation (prompt §3e).
+4. **Photos come from the news (§4a):** Today's games shows the top story's player, and the top story's card then uses a different picture, so no photo shows twice in a row.
+5. **No flicker:** decide the slide in the same render as the index change, and keep cards mounted while restarting their animation (prompt §3e).
 
 ## Mock-only, do not port
 The foot control bar, Option B (`NewsList`, rejected), the radio-and-label wiring of controls (a design-canvas workaround: use normal buttons in the app), the local `assets/mlb/…` image copies (use MLB's image URLs), and all `HOME_ACC_*` mock data.
