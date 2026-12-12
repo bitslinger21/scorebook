@@ -1,0 +1,1905 @@
+{
+ "copyright": "Copyright 2026 MLB Advanced Media, L.P.  Use of any content on this page acknowledges agreement to the terms posted here http://gdx.mlb.com/components/copyright.txt",
+ "transactions": [
+  {
+   "id": 886520,
+   "person": {
+    "id": 687148,
+    "fullName": "Adam Fogel",
+    "link": "/api/v1/people/687148",
+    "nameSlug": "adam-fogel-687148"
+   },
+   "fromTeam": {
+    "id": 518,
+    "name": "Missoula PaddleHeads",
+    "link": "/api/v1/teams/518"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-02-12",
+   "effectiveDate": "2026-02-12",
+   "typeCode": "ACQ",
+   "typeDesc": "Acquired",
+   "description": "Chicago White Sox obtain OF Adam Fogel from Missoula PaddleHeads."
+  },
+  {
+   "id": 916891,
+   "person": {
+    "id": 682064,
+    "fullName": "Steffon Moore",
+    "link": "/api/v1/people/682064",
+    "nameSlug": "steffon-moore-682064"
+   },
+   "fromTeam": {
+    "id": 1885,
+    "name": "Kansas City Monarchs",
+    "link": "/api/v1/teams/1885"
+   },
+   "toTeam": {
+    "id": 113,
+    "name": "Cincinnati Reds",
+    "link": "/api/v1/teams/113"
+   },
+   "date": "2026-06-08",
+   "effectiveDate": "2026-06-08",
+   "typeCode": "ACQ",
+   "typeDesc": "Acquired",
+   "description": "Cincinnati Reds acquired LHP Steffon Moore from the Kansas City Monarchs of the American Association."
+  },
+  {
+   "id": 912040,
+   "person": {
+    "id": 842255,
+    "fullName": "Hector Aguilar",
+    "link": "/api/v1/people/842255",
+    "nameSlug": "hector-aguilar-842255"
+   },
+   "toTeam": {
+    "id": 605,
+    "name": "DSL Braves",
+    "link": "/api/v1/teams/605"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "RHP Hector Aguilar assigned to DSL Braves."
+  },
+  {
+   "id": 902835,
+   "person": {
+    "id": 836598,
+    "fullName": "Jaider Suárez",
+    "link": "/api/v1/people/836598",
+    "nameSlug": "jaider-suarez-836598"
+   },
+   "toTeam": {
+    "id": 2128,
+    "name": "DSL Royals Fortuna",
+    "link": "/api/v1/teams/2128"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "SS Jaider Suárez assigned to DSL Royals Fortuna."
+  },
+  {
+   "id": 883937,
+   "person": {
+    "id": 672279,
+    "fullName": "Michael Siani",
+    "link": "/api/v1/people/672279",
+    "nameSlug": "michael-siani-672279"
+   },
+   "fromTeam": {
+    "id": 147,
+    "name": "New York Yankees",
+    "link": "/api/v1/teams/147"
+   },
+   "toTeam": {
+    "id": 119,
+    "name": "Los Angeles Dodgers",
+    "link": "/api/v1/teams/119"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "typeCode": "CLW",
+   "typeDesc": "Claimed Off Waivers",
+   "description": "Los Angeles Dodgers claimed CF Michael Siani off waivers from New York Yankees."
+  },
+  {
+   "id": 883858,
+   "person": {
+    "id": 670183,
+    "fullName": "Garrett Acton",
+    "link": "/api/v1/people/670183",
+    "nameSlug": "garrett-acton-670183"
+   },
+   "fromTeam": {
+    "id": 115,
+    "name": "Colorado Rockies",
+    "link": "/api/v1/teams/115"
+   },
+   "toTeam": {
+    "id": 146,
+    "name": "Miami Marlins",
+    "link": "/api/v1/teams/146"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "typeCode": "CLW",
+   "typeDesc": "Claimed Off Waivers",
+   "description": "Miami Marlins claimed RHP Garrett Acton off waivers from Colorado Rockies."
+  },
+  {
+   "id": 905490,
+   "person": {
+    "id": 702111,
+    "fullName": "Adam Smith",
+    "link": "/api/v1/people/702111",
+    "nameSlug": "adam-smith-702111"
+   },
+   "fromTeam": {
+    "id": 1889,
+    "name": "Lancaster Stormers",
+    "link": "/api/v1/teams/1889"
+   },
+   "toTeam": {
+    "id": 136,
+    "name": "Seattle Mariners",
+    "link": "/api/v1/teams/136"
+   },
+   "date": "2026-05-01",
+   "effectiveDate": "2026-05-01",
+   "typeCode": "CP",
+   "typeDesc": "Contract Purchased",
+   "description": "Seattle Mariners purchased contract of RHP Adam Smith."
+  },
+  {
+   "id": 949548,
+   "person": {
+    "id": 824714,
+    "fullName": "Spencer Bauer",
+    "link": "/api/v1/people/824714",
+    "nameSlug": "spencer-bauer-824714"
+   },
+   "fromTeam": {
+    "id": 1954,
+    "name": "Sioux Falls Canaries",
+    "link": "/api/v1/teams/1954"
+   },
+   "toTeam": {
+    "id": 137,
+    "name": "San Francisco Giants",
+    "link": "/api/v1/teams/137"
+   },
+   "date": "2026-10-27",
+   "effectiveDate": "2026-10-27",
+   "typeCode": "CP",
+   "typeDesc": "Contract Purchased",
+   "description": "San Francisco Giants purchased contract of RHP Spencer Bauer."
+  },
+  {
+   "id": 893140,
+   "person": {
+    "id": 680686,
+    "fullName": "Josiah Gray",
+    "link": "/api/v1/people/680686",
+    "nameSlug": "josiah-gray-680686"
+   },
+   "fromTeam": {
+    "id": 534,
+    "name": "Rochester Red Wings",
+    "link": "/api/v1/teams/534"
+   },
+   "toTeam": {
+    "id": 120,
+    "name": "Washington Nationals",
+    "link": "/api/v1/teams/120"
+   },
+   "date": "2026-03-23",
+   "effectiveDate": "2026-03-23",
+   "typeCode": "CU",
+   "typeDesc": "Recalled",
+   "description": "Washington Nationals recalled RHP Josiah Gray from Rochester Red Wings."
+  },
+  {
+   "id": 893362,
+   "person": {
+    "id": 700246,
+    "fullName": "Carson Williams",
+    "link": "/api/v1/people/700246",
+    "nameSlug": "carson-williams-700246"
+   },
+   "fromTeam": {
+    "id": 234,
+    "name": "Durham Bulls",
+    "link": "/api/v1/teams/234"
+   },
+   "toTeam": {
+    "id": 139,
+    "name": "Tampa Bay Rays",
+    "link": "/api/v1/teams/139"
+   },
+   "date": "2026-03-24",
+   "effectiveDate": "2026-03-24",
+   "typeCode": "CU",
+   "typeDesc": "Recalled",
+   "description": "Tampa Bay Rays recalled SS Carson Williams from Durham Bulls."
+  },
+  {
+   "id": 883660,
+   "person": {
+    "id": 683568,
+    "fullName": "Jairo Iriarte",
+    "link": "/api/v1/people/683568",
+    "nameSlug": "jairo-iriarte-683568"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "DES",
+   "typeDesc": "Designated for Assignment",
+   "description": "Chicago White Sox designated RHP Jairo Iriarte for assignment."
+  },
+  {
+   "id": 883693,
+   "person": {
+    "id": 642215,
+    "fullName": "Weston Wilson",
+    "link": "/api/v1/people/642215",
+    "nameSlug": "weston-wilson-642215"
+   },
+   "toTeam": {
+    "id": 110,
+    "name": "Baltimore Orioles",
+    "link": "/api/v1/teams/110"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "DES",
+   "typeDesc": "Designated for Assignment",
+   "description": "Baltimore Orioles designated LF Weston Wilson for assignment."
+  },
+  {
+   "id": 884412,
+   "person": {
+    "id": 663455,
+    "fullName": "Konnor Pilkington",
+    "link": "/api/v1/people/663455",
+    "nameSlug": "konnor-pilkington-663455"
+   },
+   "toTeam": {
+    "id": 534,
+    "name": "Rochester Red Wings",
+    "link": "/api/v1/teams/534"
+   },
+   "date": "2026-02-05",
+   "effectiveDate": "2026-02-05",
+   "resolutionDate": "2026-02-05",
+   "typeCode": "DFA",
+   "typeDesc": "Declared Free Agency",
+   "description": "LHP Konnor Pilkington elected free agency."
+  },
+  {
+   "id": 897410,
+   "person": {
+    "id": 605452,
+    "fullName": "Joe Ross",
+    "link": "/api/v1/people/605452",
+    "nameSlug": "joe-ross-605452"
+   },
+   "toTeam": {
+    "id": 2310,
+    "name": "Reno Aces",
+    "link": "/api/v1/teams/2310"
+   },
+   "date": "2026-04-05",
+   "effectiveDate": "2026-04-05",
+   "resolutionDate": "2026-04-05",
+   "typeCode": "DFA",
+   "typeDesc": "Declared Free Agency",
+   "description": "RHP Joe Ross elected free agency."
+  },
+  {
+   "id": 902380,
+   "person": {
+    "id": 624645,
+    "fullName": "Julian Leon",
+    "link": "/api/v1/people/624645",
+    "nameSlug": "julian-leon-624645"
+   },
+   "fromTeam": {
+    "id": 6304,
+    "name": "Charros de Jalisco",
+    "link": "/api/v1/teams/6304"
+   },
+   "toTeam": {
+    "id": 496,
+    "name": "Leones de Yucatan",
+    "link": "/api/v1/teams/496"
+   },
+   "date": "2026-04-22",
+   "effectiveDate": "2026-04-22",
+   "typeCode": "LON",
+   "typeDesc": "Loan",
+   "description": "C Julian Leon loaned to Leones de Yucatan from Charros de Jalisco."
+  },
+  {
+   "id": 908666,
+   "person": {
+    "id": 700587,
+    "fullName": "Luis Marquez",
+    "link": "/api/v1/people/700587",
+    "nameSlug": "luis-marquez-700587"
+   },
+   "fromTeam": {
+    "id": 5567,
+    "name": "El Aguila de Veracruz",
+    "link": "/api/v1/teams/5567"
+   },
+   "toTeam": {
+    "id": 5010,
+    "name": "Toros de Tijuana",
+    "link": "/api/v1/teams/5010"
+   },
+   "date": "2026-05-13",
+   "effectiveDate": "2026-05-13",
+   "typeCode": "LON",
+   "typeDesc": "Loan",
+   "description": "LHP Luis Marquez loaned to Toros de Tijuana from El Aguila de Veracruz."
+  },
+  {
+   "id": 884161,
+   "person": {
+    "id": 695238,
+    "fullName": "Will Wagner",
+    "link": "/api/v1/people/695238",
+    "nameSlug": "will-wagner-695238"
+   },
+   "toTeam": {
+    "id": 135,
+    "name": "San Diego Padres",
+    "link": "/api/v1/teams/135"
+   },
+   "date": "2026-02-04",
+   "effectiveDate": "2026-02-04",
+   "resolutionDate": "2026-02-04",
+   "typeCode": "NUM",
+   "typeDesc": "Number Change",
+   "description": "3B Will Wagner changed number to 7."
+  },
+  {
+   "id": 885269,
+   "person": {
+    "id": 669372,
+    "fullName": "J.T. Ginn",
+    "link": "/api/v1/people/669372",
+    "nameSlug": "j-t-ginn-669372"
+   },
+   "toTeam": {
+    "id": 133,
+    "name": "Athletics",
+    "link": "/api/v1/teams/133"
+   },
+   "date": "2026-02-06",
+   "effectiveDate": "2026-02-06",
+   "resolutionDate": "2026-02-06",
+   "typeCode": "NUM",
+   "typeDesc": "Number Change",
+   "description": "RHP J.T. Ginn changed number to 35."
+  },
+  {
+   "id": 908325,
+   "person": {
+    "id": 841138,
+    "fullName": "Luke Schafer",
+    "link": "/api/v1/people/841138",
+    "nameSlug": "luke-schafer-841138"
+   },
+   "fromTeam": {
+    "id": 6092,
+    "name": "Glacier Range Riders",
+    "link": "/api/v1/teams/6092"
+   },
+   "toTeam": {
+    "id": 108,
+    "name": "Los Angeles Angels",
+    "link": "/api/v1/teams/108"
+   },
+   "date": "2026-05-11",
+   "effectiveDate": "2026-05-11",
+   "typeCode": "OBT",
+   "typeDesc": "Obtained",
+   "description": "Los Angeles Angels obtain RHP Luke Schafer from Glacier Range Riders."
+  },
+  {
+   "id": 910377,
+   "person": {
+    "id": 809130,
+    "fullName": "Simon Gregersen",
+    "link": "/api/v1/people/809130",
+    "nameSlug": "simon-gregersen-809130"
+   },
+   "fromTeam": {
+    "id": 495,
+    "name": "Lexington Legends",
+    "link": "/api/v1/teams/495"
+   },
+   "toTeam": {
+    "id": 109,
+    "name": "Arizona Diamondbacks",
+    "link": "/api/v1/teams/109"
+   },
+   "date": "2026-05-19",
+   "effectiveDate": "2026-05-19",
+   "typeCode": "OBT",
+   "typeDesc": "Obtained",
+   "description": "Arizona Diamondbacks obtain RHP Simon Gregersen from Lexington Legends."
+  },
+  {
+   "id": 888608,
+   "person": {
+    "id": 805373,
+    "fullName": "Nacho Alvarez Jr.",
+    "link": "/api/v1/people/805373",
+    "nameSlug": "nacho-alvarez-jr-805373"
+   },
+   "fromTeam": {
+    "id": 144,
+    "name": "Atlanta Braves",
+    "link": "/api/v1/teams/144"
+   },
+   "toTeam": {
+    "id": 431,
+    "name": "Gwinnett Stripers",
+    "link": "/api/v1/teams/431"
+   },
+   "date": "2026-02-28",
+   "effectiveDate": "2026-02-28",
+   "typeCode": "OPT",
+   "typeDesc": "Optioned",
+   "description": "Atlanta Braves optioned SS Nacho Alvarez Jr. to Gwinnett Stripers."
+  },
+  {
+   "id": 888607,
+   "person": {
+    "id": 692013,
+    "fullName": "Henry Baez",
+    "link": "/api/v1/people/692013",
+    "nameSlug": "henry-baez-692013"
+   },
+   "fromTeam": {
+    "id": 133,
+    "name": "Athletics",
+    "link": "/api/v1/teams/133"
+   },
+   "toTeam": {
+    "id": 237,
+    "name": "Midland RockHounds",
+    "link": "/api/v1/teams/237"
+   },
+   "date": "2026-02-28",
+   "effectiveDate": "2026-02-28",
+   "typeCode": "OPT",
+   "typeDesc": "Optioned",
+   "description": "Athletics optioned RHP Henry Baez to Midland RockHounds."
+  },
+  {
+   "id": 883707,
+   "person": {
+    "id": 685133,
+    "fullName": "Wade Meckler",
+    "link": "/api/v1/people/685133",
+    "nameSlug": "wade-meckler-685133"
+   },
+   "fromTeam": {
+    "id": 108,
+    "name": "Los Angeles Angels",
+    "link": "/api/v1/teams/108"
+   },
+   "toTeam": {
+    "id": 561,
+    "name": "Salt Lake Bees",
+    "link": "/api/v1/teams/561"
+   },
+   "date": "2026-02-02",
+   "effectiveDate": "2026-02-02",
+   "typeCode": "OUT",
+   "typeDesc": "Outrighted",
+   "description": "Los Angeles Angels sent OF Wade Meckler outright to Salt Lake Bees."
+  },
+  {
+   "id": 883938,
+   "person": {
+    "id": 682617,
+    "fullName": "Marco Luciano",
+    "link": "/api/v1/people/682617",
+    "nameSlug": "marco-luciano-682617"
+   },
+   "fromTeam": {
+    "id": 147,
+    "name": "New York Yankees",
+    "link": "/api/v1/teams/147"
+   },
+   "toTeam": {
+    "id": 531,
+    "name": "Scranton/Wilkes-Barre Highlanders",
+    "link": "/api/v1/teams/531"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "typeCode": "OUT",
+   "typeDesc": "Outrighted",
+   "description": "New York Yankees sent OF Marco Luciano outright to Scranton/Wilkes-Barre RailRiders."
+  },
+  {
+   "id": 891570,
+   "person": {
+    "id": 839315,
+    "fullName": "Cole Fowler",
+    "link": "/api/v1/people/839315",
+    "nameSlug": "cole-fowler-839315"
+   },
+   "fromTeam": {
+    "id": 1978,
+    "name": "Washington Wild Things",
+    "link": "/api/v1/teams/1978"
+   },
+   "toTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "date": "2026-03-12",
+   "effectiveDate": "2026-03-12",
+   "typeCode": "PUR",
+   "typeDesc": "Purchase",
+   "description": "New York Mets purchased 3B Cole Fowler from Washington Wild Things."
+  },
+  {
+   "id": 891563,
+   "person": {
+    "id": 694842,
+    "fullName": "JT Benson",
+    "link": "/api/v1/people/694842",
+    "nameSlug": "jt-benson-694842"
+   },
+   "fromTeam": {
+    "id": 6488,
+    "name": "Lake Country DockHounds",
+    "link": "/api/v1/teams/6488"
+   },
+   "toTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "date": "2026-03-12",
+   "effectiveDate": "2026-03-12",
+   "typeCode": "PUR",
+   "typeDesc": "Purchase",
+   "description": "New York Mets purchased OF JT Benson from Lake Country DockHounds."
+  },
+  {
+   "id": 883848,
+   "person": {
+    "id": 805130,
+    "fullName": "Johan Contreras",
+    "link": "/api/v1/people/805130",
+    "nameSlug": "johan-contreras-805130"
+   },
+   "toTeam": {
+    "id": 587,
+    "name": "Tampa Tarpons",
+    "link": "/api/v1/teams/587"
+   },
+   "date": "2026-02-02",
+   "effectiveDate": "2026-02-02",
+   "resolutionDate": "2026-02-02",
+   "typeCode": "REL",
+   "typeDesc": "Released",
+   "description": "Tampa Tarpons released C Johan Contreras."
+  },
+  {
+   "id": 883843,
+   "person": {
+    "id": 800251,
+    "fullName": "Jeffry Rosa",
+    "link": "/api/v1/people/800251",
+    "nameSlug": "jeffry-rosa-800251"
+   },
+   "toTeam": {
+    "id": 468,
+    "name": "FCL Mets",
+    "link": "/api/v1/teams/468"
+   },
+   "date": "2026-02-02",
+   "effectiveDate": "2026-02-02",
+   "resolutionDate": "2026-02-02",
+   "typeCode": "REL",
+   "typeDesc": "Released",
+   "description": "FCL Mets released OF Jeffry Rosa."
+  },
+  {
+   "id": 884403,
+   "person": {
+    "id": 801076,
+    "fullName": "Justin Wishkoski",
+    "link": "/api/v1/people/801076",
+    "nameSlug": "justin-wishkoski-801076"
+   },
+   "toTeam": {
+    "id": 3410,
+    "name": "Richmond Flying Squirrels",
+    "link": "/api/v1/teams/3410"
+   },
+   "date": "2026-02-04",
+   "effectiveDate": "2026-02-04",
+   "resolutionDate": "2026-02-04",
+   "typeCode": "RET",
+   "typeDesc": "Retired",
+   "description": "3B Justin Wishkoski retired."
+  },
+  {
+   "id": 884398,
+   "person": {
+    "id": 814290,
+    "fullName": "Matt Gabbert",
+    "link": "/api/v1/people/814290",
+    "nameSlug": "matt-gabbert-814290"
+   },
+   "toTeam": {
+    "id": 492,
+    "name": "Cedar Rapids Kernels",
+    "link": "/api/v1/teams/492"
+   },
+   "date": "2026-02-04",
+   "effectiveDate": "2026-02-04",
+   "resolutionDate": "2026-02-04",
+   "typeCode": "RET",
+   "typeDesc": "Retired",
+   "description": "RHP Matt Gabbert retired."
+  },
+  {
+   "id": 892391,
+   "person": {
+    "id": 693739,
+    "fullName": "Alexander Alberto",
+    "link": "/api/v1/people/693739",
+    "nameSlug": "alexander-alberto-693739"
+   },
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 139,
+    "name": "Tampa Bay Rays",
+    "link": "/api/v1/teams/139"
+   },
+   "date": "2026-03-19",
+   "effectiveDate": "2026-03-19",
+   "typeCode": "RTN",
+   "typeDesc": "Returned",
+   "description": "RHP Alexander Alberto returned to Tampa Bay Rays from Chicago White Sox."
+  },
+  {
+   "id": 892903,
+   "person": {
+    "id": 685112,
+    "fullName": "Zach McCambley",
+    "link": "/api/v1/people/685112",
+    "nameSlug": "zach-mccambley-685112"
+   },
+   "fromTeam": {
+    "id": 143,
+    "name": "Philadelphia Phillies",
+    "link": "/api/v1/teams/143"
+   },
+   "toTeam": {
+    "id": 146,
+    "name": "Miami Marlins",
+    "link": "/api/v1/teams/146"
+   },
+   "date": "2026-03-22",
+   "effectiveDate": "2026-03-22",
+   "typeCode": "RTN",
+   "typeDesc": "Returned",
+   "description": "RHP Zach McCambley returned to Miami Marlins from Philadelphia Phillies."
+  },
+  {
+   "id": 905199,
+   "person": {
+    "id": 829747,
+    "fullName": "Daniel Hernandez",
+    "link": "/api/v1/people/829747",
+    "nameSlug": "daniel-hernandez-829747"
+   },
+   "toTeam": {
+    "id": 466,
+    "name": "FCL Nationals",
+    "link": "/api/v1/teams/466"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "FCL Nationals activated C Daniel Hernandez."
+  },
+  {
+   "id": 905212,
+   "person": {
+    "id": 829128,
+    "fullName": "Yaiker Torrelles",
+    "link": "/api/v1/people/829128",
+    "nameSlug": "yaiker-torrelles-829128"
+   },
+   "toTeam": {
+    "id": 466,
+    "name": "FCL Nationals",
+    "link": "/api/v1/teams/466"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "FCL Nationals activated RHP Yaiker Torrelles."
+  },
+  {
+   "id": 891333,
+   "person": {
+    "id": 646241,
+    "fullName": "Enmanuel De Jesus",
+    "link": "/api/v1/people/646241",
+    "nameSlug": "enmanuel-de-jesus-646241"
+   },
+   "fromTeam": {
+    "id": 512,
+    "name": "Toledo Mud Hens",
+    "link": "/api/v1/teams/512"
+   },
+   "toTeam": {
+    "id": 116,
+    "name": "Detroit Tigers",
+    "link": "/api/v1/teams/116"
+   },
+   "date": "2026-03-10",
+   "effectiveDate": "2026-03-10",
+   "typeCode": "SE",
+   "typeDesc": "Selected",
+   "description": "Detroit Tigers selected the contract of LHP Enmanuel De Jesus from Toledo Mud Hens."
+  },
+  {
+   "id": 892242,
+   "person": {
+    "id": 669289,
+    "fullName": "Santiago Espinal",
+    "link": "/api/v1/people/669289",
+    "nameSlug": "santiago-espinal-669289"
+   },
+   "fromTeam": {
+    "id": 238,
+    "name": "Oklahoma City Comets",
+    "link": "/api/v1/teams/238"
+   },
+   "toTeam": {
+    "id": 119,
+    "name": "Los Angeles Dodgers",
+    "link": "/api/v1/teams/119"
+   },
+   "date": "2026-03-18",
+   "effectiveDate": "2026-03-18",
+   "typeCode": "SE",
+   "typeDesc": "Selected",
+   "description": "Los Angeles Dodgers selected the contract of 3B Santiago Espinal from Oklahoma City Comets."
+  },
+  {
+   "id": 884408,
+   "person": {
+    "id": 615698,
+    "fullName": "Cal Quantrill",
+    "link": "/api/v1/people/615698",
+    "nameSlug": "cal-quantrill-615698"
+   },
+   "toTeam": {
+    "id": 140,
+    "name": "Texas Rangers",
+    "link": "/api/v1/teams/140"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "resolutionDate": "2026-02-01",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Texas Rangers signed free agent RHP Cal Quantrill to a minor league contract."
+  },
+  {
+   "id": 883708,
+   "person": {
+    "id": 663465,
+    "fullName": "Kolby Allard",
+    "link": "/api/v1/people/663465",
+    "nameSlug": "kolby-allard-663465"
+   },
+   "toTeam": {
+    "id": 114,
+    "name": "Cleveland Guardians",
+    "link": "/api/v1/teams/114"
+   },
+   "date": "2026-02-02",
+   "effectiveDate": "2026-02-02",
+   "resolutionDate": "2026-02-02",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Cleveland Guardians signed free agent LHP Kolby Allard to a minor league contract and invited him to spring training."
+  },
+  {
+   "id": 907579,
+   "person": {
+    "id": 803273,
+    "fullName": "Dominic Castellano",
+    "link": "/api/v1/people/803273",
+    "nameSlug": "dominic-castellano-803273"
+   },
+   "toTeam": {
+    "id": 136,
+    "name": "Seattle Mariners",
+    "link": "/api/v1/teams/136"
+   },
+   "date": "2026-05-07",
+   "effectiveDate": "2026-05-07",
+   "typeCode": "SGN",
+   "typeDesc": "Signed",
+   "description": "Seattle Mariners signed LHP Dominic Castellano."
+  },
+  {
+   "id": 907947,
+   "person": {
+    "id": 687957,
+    "fullName": "Dustin Harris",
+    "link": "/api/v1/people/687957",
+    "nameSlug": "dustin-harris-687957"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-05-12",
+   "effectiveDate": "2026-05-12",
+   "resolutionDate": "2026-05-12",
+   "typeCode": "SGN",
+   "typeDesc": "Signed",
+   "description": "Chicago White Sox signed LF Dustin Harris."
+  },
+  {
+   "id": 897771,
+   "person": {
+    "id": 625643,
+    "fullName": "Reynaldo López",
+    "link": "/api/v1/people/625643",
+    "nameSlug": "reynaldo-lopez-625643"
+   },
+   "toTeam": {
+    "id": 144,
+    "name": "Atlanta Braves",
+    "link": "/api/v1/teams/144"
+   },
+   "date": "2026-04-08",
+   "effectiveDate": "2026-04-08",
+   "resolutionDate": "2026-04-08",
+   "typeCode": "SU",
+   "typeDesc": "Suspension",
+   "description": "RHP Reynaldo López suspended."
+  },
+  {
+   "id": 898259,
+   "person": {
+    "id": 687062,
+    "fullName": "Ramsey David",
+    "link": "/api/v1/people/687062",
+    "nameSlug": "ramsey-david-687062"
+   },
+   "toTeam": {
+    "id": 482,
+    "name": "Corpus Christi Hooks",
+    "link": "/api/v1/teams/482"
+   },
+   "date": "2026-04-09",
+   "effectiveDate": "2026-04-09",
+   "resolutionDate": "2026-04-09",
+   "typeCode": "SU",
+   "typeDesc": "Suspension",
+   "description": "RHP Ramsey David suspended."
+  },
+  {
+   "id": 883694,
+   "person": {
+    "id": 682868,
+    "fullName": "Bryan Ramos",
+    "link": "/api/v1/people/682868",
+    "nameSlug": "bryan-ramos-682868"
+   },
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 110,
+    "name": "Baltimore Orioles",
+    "link": "/api/v1/teams/110"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Chicago White Sox traded 3B Bryan Ramos to Baltimore Orioles for cash."
+  },
+  {
+   "id": 883659,
+   "person": {
+    "id": 695721,
+    "fullName": "Gage Ziehl",
+    "link": "/api/v1/people/695721",
+    "nameSlug": "gage-ziehl-695721"
+   },
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Boston Red Sox traded RHP David Sandlin, RHP Jordan Hicks, Player To Be Named Later, Player To Be Named Later and cash to Chicago White Sox for RHP Gage Ziehl and Player To Be Named Later."
+  },
+  {
+   "id": 897490,
+   "person": {
+    "id": 680718,
+    "fullName": "Addison Barger",
+    "link": "/api/v1/people/680718",
+    "nameSlug": "addison-barger-680718"
+   },
+   "toTeam": {
+    "id": 141,
+    "name": "Toronto Blue Jays",
+    "link": "/api/v1/teams/141"
+   },
+   "date": "2026-03-07",
+   "effectiveDate": "2026-04-06",
+   "resolutionDate": "2026-04-06",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Toronto Blue Jays placed 3B Addison Barger on the 10-day injured list. Left ankle sprain."
+  },
+  {
+   "id": 893397,
+   "person": {
+    "id": 687093,
+    "fullName": "Vaughn Grissom",
+    "link": "/api/v1/people/687093",
+    "nameSlug": "vaughn-grissom-687093"
+   },
+   "toTeam": {
+    "id": 108,
+    "name": "Los Angeles Angels",
+    "link": "/api/v1/teams/108"
+   },
+   "date": "2026-03-23",
+   "effectiveDate": "2026-03-22",
+   "resolutionDate": "2026-03-22",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Los Angeles Angels placed 2B Vaughn Grissom on the 10-day injured list retroactive to March 22, 2026. Left wrist sprain."
+  },
+  {
+   "id": 893391,
+   "person": {
+    "id": 605483,
+    "fullName": "Blake Snell",
+    "link": "/api/v1/people/605483",
+    "nameSlug": "blake-snell-605483"
+   },
+   "toTeam": {
+    "id": 119,
+    "name": "Los Angeles Dodgers",
+    "link": "/api/v1/teams/119"
+   },
+   "date": "2026-03-23",
+   "effectiveDate": "2026-03-22",
+   "resolutionDate": "2026-03-22",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Los Angeles Dodgers placed LHP Blake Snell on the 15-day injured list retroactive to March 22, 2026. Left shoulder fatigue."
+  },
+  {
+   "id": 893390,
+   "person": {
+    "id": 592779,
+    "fullName": "Brock Stewart",
+    "link": "/api/v1/people/592779",
+    "nameSlug": "brock-stewart-592779"
+   },
+   "toTeam": {
+    "id": 119,
+    "name": "Los Angeles Dodgers",
+    "link": "/api/v1/teams/119"
+   },
+   "date": "2026-03-23",
+   "effectiveDate": "2026-03-22",
+   "resolutionDate": "2026-03-22",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Los Angeles Dodgers placed RHP Brock Stewart on the 15-day injured list retroactive to March 22, 2026. Recovery from right shoulder surgery."
+  },
+  {
+   "id": 885804,
+   "person": {
+    "id": 685314,
+    "fullName": "Andrew Saalfrank",
+    "link": "/api/v1/people/685314",
+    "nameSlug": "andrew-saalfrank-685314"
+   },
+   "toTeam": {
+    "id": 109,
+    "name": "Arizona Diamondbacks",
+    "link": "/api/v1/teams/109"
+   },
+   "date": "2026-02-10",
+   "effectiveDate": "2026-02-10",
+   "resolutionDate": "2026-02-10",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Arizona Diamondbacks placed LHP Andrew Saalfrank on the 60-day injured list. Left labrum repair surgery."
+  },
+  {
+   "id": 885918,
+   "person": {
+    "id": 681857,
+    "fullName": "Reese Olson",
+    "link": "/api/v1/people/681857",
+    "nameSlug": "reese-olson-681857"
+   },
+   "toTeam": {
+    "id": 116,
+    "name": "Detroit Tigers",
+    "link": "/api/v1/teams/116"
+   },
+   "date": "2026-02-10",
+   "effectiveDate": "2026-02-10",
+   "resolutionDate": "2026-02-10",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Detroit Tigers placed RHP Reese Olson on the 60-day injured list. Right Shoulder Labral Repair."
+  },
+  {
+   "id": 903890,
+   "person": {
+    "id": 689017,
+    "fullName": "Landon Knack",
+    "link": "/api/v1/people/689017",
+    "nameSlug": "landon-knack-689017"
+   },
+   "toTeam": {
+    "id": 119,
+    "name": "Los Angeles Dodgers",
+    "link": "/api/v1/teams/119"
+   },
+   "date": "2026-03-22",
+   "effectiveDate": "2026-04-28",
+   "resolutionDate": "2026-04-28",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Los Angeles Dodgers transferred RHP Landon Knack from the 15-day injured list to the 60-day injured list."
+  },
+  {
+   "id": 897590,
+   "person": {
+    "id": 672841,
+    "fullName": "Carlos Vargas",
+    "link": "/api/v1/people/672841",
+    "nameSlug": "carlos-vargas-672841"
+   },
+   "toTeam": {
+    "id": 136,
+    "name": "Seattle Mariners",
+    "link": "/api/v1/teams/136"
+   },
+   "date": "2026-03-24",
+   "effectiveDate": "2026-04-08",
+   "resolutionDate": "2026-04-08",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Seattle Mariners transferred RHP Carlos Vargas from the 15-day injured list to the 60-day injured list."
+  },
+  {
+   "id": 911402,
+   "person": {
+    "id": 668731,
+    "fullName": "Akil Baddoo",
+    "link": "/api/v1/people/668731",
+    "nameSlug": "akil-baddoo-668731"
+   },
+   "toTeam": {
+    "id": 158,
+    "name": "Milwaukee Brewers",
+    "link": "/api/v1/teams/158"
+   },
+   "date": "2026-05-24",
+   "effectiveDate": "2026-05-24",
+   "resolutionDate": "2026-05-24",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Milwaukee Brewers activated LF Akil Baddoo from the 60-day injured list."
+  },
+  {
+   "id": 911380,
+   "person": {
+    "id": 675512,
+    "fullName": "Troy Melton",
+    "link": "/api/v1/people/675512",
+    "nameSlug": "troy-melton-675512"
+   },
+   "toTeam": {
+    "id": 116,
+    "name": "Detroit Tigers",
+    "link": "/api/v1/teams/116"
+   },
+   "date": "2026-05-24",
+   "effectiveDate": "2026-05-24",
+   "resolutionDate": "2026-05-24",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Detroit Tigers activated RHP Troy Melton from the 60-day injured list."
+  },
+  {
+   "id": 895746,
+   "person": {
+    "id": 671289,
+    "fullName": "Tyler Freeman",
+    "link": "/api/v1/people/671289",
+    "nameSlug": "tyler-freeman-671289"
+   },
+   "toTeam": {
+    "id": 115,
+    "name": "Colorado Rockies",
+    "link": "/api/v1/teams/115"
+   },
+   "date": "2026-04-01",
+   "effectiveDate": "2026-04-01",
+   "resolutionDate": "2026-04-01",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Colorado Rockies activated RF Tyler Freeman from the 10-day injured list."
+  },
+  {
+   "id": 896611,
+   "person": {
+    "id": 641487,
+    "fullName": "J.P. Crawford",
+    "link": "/api/v1/people/641487",
+    "nameSlug": "j-p-crawford-641487"
+   },
+   "toTeam": {
+    "id": 136,
+    "name": "Seattle Mariners",
+    "link": "/api/v1/teams/136"
+   },
+   "date": "2026-04-02",
+   "effectiveDate": "2026-04-02",
+   "resolutionDate": "2026-04-02",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Seattle Mariners activated SS J.P. Crawford from the 10-day injured list."
+  },
+  {
+   "id": 898397,
+   "person": {
+    "id": 641933,
+    "fullName": "Tyler O'Neill",
+    "link": "/api/v1/people/641933",
+    "nameSlug": "tyler-o-neill-641933"
+   },
+   "toTeam": {
+    "id": 110,
+    "name": "Baltimore Orioles",
+    "link": "/api/v1/teams/110"
+   },
+   "date": "2026-04-12",
+   "effectiveDate": "2026-04-09",
+   "resolutionDate": "2026-04-09",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Baltimore Orioles placed RF Tyler O'Neill on the 7-day injured list retroactive to April 9, 2026. Concussion."
+  },
+  {
+   "id": 905992,
+   "person": {
+    "id": 630105,
+    "fullName": "Jake Cronenworth",
+    "link": "/api/v1/people/630105",
+    "nameSlug": "jake-cronenworth-630105"
+   },
+   "toTeam": {
+    "id": 135,
+    "name": "San Diego Padres",
+    "link": "/api/v1/teams/135"
+   },
+   "date": "2026-05-05",
+   "effectiveDate": "2026-05-05",
+   "resolutionDate": "2026-05-05",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "San Diego Padres placed 2B Jake Cronenworth on the 7-day injured list. Concussion symptoms."
+  },
+  {
+   "id": 910266,
+   "person": {
+    "id": 676724,
+    "fullName": "Jared Young",
+    "link": "/api/v1/people/676724",
+    "nameSlug": "jared-young-676724"
+   },
+   "fromTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "toTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "date": "2026-05-19",
+   "effectiveDate": "2026-05-19",
+   "resolutionDate": "2026-05-19",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "New York Mets sent 1B Jared Young on a rehab assignment to New York Mets."
+  },
+  {
+   "id": 893230,
+   "person": {
+    "id": 700668,
+    "fullName": "Cam Hassert",
+    "link": "/api/v1/people/700668",
+    "nameSlug": "cam-hassert-700668"
+   },
+   "toTeam": {
+    "id": 115,
+    "name": "Colorado Rockies",
+    "link": "/api/v1/teams/115"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "resolutionDate": "2026-02-03",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "SS Cam Hassert roster status changed by Colorado Rockies."
+  },
+  {
+   "id": 893229,
+   "person": {
+    "id": 700668,
+    "fullName": "Cam Hassert",
+    "link": "/api/v1/people/700668",
+    "nameSlug": "cam-hassert-700668"
+   },
+   "toTeam": {
+    "id": 115,
+    "name": "Colorado Rockies",
+    "link": "/api/v1/teams/115"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "resolutionDate": "2026-02-03",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "SS Cam Hassert roster status changed by Colorado Rockies."
+  },
+  {
+   "id": 896880,
+   "person": {
+    "id": 676477,
+    "fullName": "Garrett Whitlock",
+    "link": "/api/v1/people/676477",
+    "nameSlug": "garrett-whitlock-676477"
+   },
+   "toTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "date": "2026-04-03",
+   "effectiveDate": "2026-04-03",
+   "resolutionDate": "2026-04-03",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Boston Red Sox placed RHP Garrett Whitlock on the paternity list."
+  },
+  {
+   "id": 897297,
+   "person": {
+    "id": 664126,
+    "fullName": "Pete Fairbanks",
+    "link": "/api/v1/people/664126",
+    "nameSlug": "pete-fairbanks-664126"
+   },
+   "toTeam": {
+    "id": 146,
+    "name": "Miami Marlins",
+    "link": "/api/v1/teams/146"
+   },
+   "date": "2026-04-06",
+   "effectiveDate": "2026-04-06",
+   "resolutionDate": "2026-04-06",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Miami Marlins placed RHP Pete Fairbanks on the paternity list."
+  },
+  {
+   "id": 883705,
+   "person": {
+    "id": 660162,
+    "fullName": "Yoán Moncada",
+    "link": "/api/v1/people/660162",
+    "nameSlug": "yoan-moncada-660162"
+   },
+   "toTeam": {
+    "id": 108,
+    "name": "Los Angeles Angels",
+    "link": "/api/v1/teams/108"
+   },
+   "date": "2026-02-02",
+   "effectiveDate": "2026-02-02",
+   "resolutionDate": "2026-02-02",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Los Angeles Angels signed free agent 3B Yoán Moncada."
+  },
+  {
+   "id": 883769,
+   "person": {
+    "id": 553993,
+    "fullName": "Eugenio Suárez",
+    "link": "/api/v1/people/553993",
+    "nameSlug": "eugenio-suarez-553993"
+   },
+   "toTeam": {
+    "id": 113,
+    "name": "Cincinnati Reds",
+    "link": "/api/v1/teams/113"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "resolutionDate": "2026-02-03",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Cincinnati Reds signed free agent 3B Eugenio Suárez."
+  },
+  {
+   "id": 902906,
+   "person": {
+    "id": 669087,
+    "fullName": "Sam Huff",
+    "link": "/api/v1/people/669087",
+    "nameSlug": "sam-huff-669087"
+   },
+   "toTeam": {
+    "id": 110,
+    "name": "Baltimore Orioles",
+    "link": "/api/v1/teams/110"
+   },
+   "date": "2026-04-23",
+   "effectiveDate": "2026-04-23",
+   "resolutionDate": "2026-04-23",
+   "typeCode": "DFA",
+   "typeDesc": "Declared Free Agency",
+   "description": "C Sam Huff elected free agency."
+  },
+  {
+   "id": 903418,
+   "person": {
+    "id": 624512,
+    "fullName": "Reese McGuire",
+    "link": "/api/v1/people/624512",
+    "nameSlug": "reese-mcguire-624512"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-04-27",
+   "effectiveDate": "2026-04-27",
+   "resolutionDate": "2026-04-27",
+   "typeCode": "DFA",
+   "typeDesc": "Declared Free Agency",
+   "description": "C Reese McGuire elected free agency."
+  },
+  {
+   "id": 883719,
+   "person": {
+    "id": 675961,
+    "fullName": "Alika Williams",
+    "link": "/api/v1/people/675961",
+    "nameSlug": "alika-williams-675961"
+   },
+   "toTeam": {
+    "id": 134,
+    "name": "Pittsburgh Pirates",
+    "link": "/api/v1/teams/134"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "resolutionDate": "2026-02-03",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "Pittsburgh Pirates invited non-roster 2B Alika Williams to spring training."
+  },
+  {
+   "id": 883718,
+   "person": {
+    "id": 694991,
+    "fullName": "Mitch Jebb",
+    "link": "/api/v1/people/694991",
+    "nameSlug": "mitch-jebb-694991"
+   },
+   "toTeam": {
+    "id": 134,
+    "name": "Pittsburgh Pirates",
+    "link": "/api/v1/teams/134"
+   },
+   "date": "2026-02-03",
+   "effectiveDate": "2026-02-03",
+   "resolutionDate": "2026-02-03",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "Pittsburgh Pirates invited non-roster LF Mitch Jebb to spring training."
+  },
+  {
+   "id": 923390,
+   "person": {
+    "id": 842076,
+    "fullName": "Hank Gomric",
+    "link": "/api/v1/people/842076",
+    "nameSlug": "hank-gomric-842076"
+   },
+   "toTeam": {
+    "id": 6475,
+    "name": "Appalachian League All-Stars",
+    "link": "/api/v1/teams/6475"
+   },
+   "date": "2026-06-26",
+   "effectiveDate": "2026-06-26",
+   "resolutionDate": "2026-06-26",
+   "typeCode": "SC",
+   "typeDesc": "Status Change",
+   "description": "Appalachian League All-Stars activated OF Hank Gomric."
+  },
+  {
+   "id": 922821,
+   "person": {
+    "id": 841586,
+    "fullName": "Jameson Napper",
+    "link": "/api/v1/people/841586",
+    "nameSlug": "jameson-napper-841586"
+   },
+   "toTeam": {
+    "id": 6475,
+    "name": "Appalachian League All-Stars",
+    "link": "/api/v1/teams/6475"
+   },
+   "date": "2026-06-26",
+   "effectiveDate": "2026-06-26",
+   "resolutionDate": "2026-06-26",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "LHP Jameson Napper assigned to Appalachian League All-Stars."
+  },
+  {
+   "id": 893868,
+   "person": {
+    "id": 702474,
+    "fullName": "Mike Paredes",
+    "link": "/api/v1/people/702474",
+    "nameSlug": "mike-paredes-702474"
+   },
+   "fromTeam": {
+    "id": 1960,
+    "name": "St. Paul Saints",
+    "link": "/api/v1/teams/1960"
+   },
+   "toTeam": {
+    "id": 3898,
+    "name": "Wichita Wind Surge",
+    "link": "/api/v1/teams/3898"
+   },
+   "date": "2026-02-18",
+   "effectiveDate": "2026-02-18",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "RHP Mike Paredes assigned to Wichita Wind Surge from St. Paul Saints."
+  },
+  {
+   "id": 883659,
+   "person": {
+    "id": 663855,
+    "fullName": "Jordan Hicks",
+    "link": "/api/v1/people/663855",
+    "nameSlug": "jordan-hicks-663855"
+   },
+   "fromTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Boston Red Sox traded RHP David Sandlin, RHP Jordan Hicks, Player To Be Named Later, Player To Be Named Later and cash to Chicago White Sox for RHP Gage Ziehl and Player To Be Named Later."
+  },
+  {
+   "id": 883659,
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Boston Red Sox traded RHP David Sandlin, RHP Jordan Hicks, Player To Be Named Later, Player To Be Named Later and cash to Chicago White Sox for RHP Gage Ziehl and Player To Be Named Later."
+  },
+  {
+   "id": 883659,
+   "fromTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Boston Red Sox traded RHP David Sandlin, RHP Jordan Hicks, Player To Be Named Later, Player To Be Named Later and cash to Chicago White Sox for RHP Gage Ziehl and Player To Be Named Later."
+  },
+  {
+   "id": 883659,
+   "person": {
+    "id": 689818,
+    "fullName": "David Sandlin",
+    "link": "/api/v1/people/689818",
+    "nameSlug": "david-sandlin-689818"
+   },
+   "fromTeam": {
+    "id": 111,
+    "name": "Boston Red Sox",
+    "link": "/api/v1/teams/111"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-02-01",
+   "effectiveDate": "2026-02-01",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "Boston Red Sox traded RHP David Sandlin, RHP Jordan Hicks, Player To Be Named Later, Player To Be Named Later and cash to Chicago White Sox for RHP Gage Ziehl and Player To Be Named Later."
+  },
+  {
+   "id": 934237,
+   "person": {
+    "id": 702103,
+    "fullName": "Zach Franklin",
+    "link": "/api/v1/people/702103",
+    "nameSlug": "zach-franklin-702103"
+   },
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "date": "2026-08-03",
+   "effectiveDate": "2026-08-03",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "New York Mets traded RHP Huascar Brazobán to Chicago White Sox for RHP Gabe Davis and RHP Zach Franklin."
+  },
+  {
+   "id": 934237,
+   "person": {
+    "id": 805031,
+    "fullName": "Gabe Davis",
+    "link": "/api/v1/people/805031",
+    "nameSlug": "gabe-davis-805031"
+   },
+   "fromTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "toTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "date": "2026-08-03",
+   "effectiveDate": "2026-08-03",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "New York Mets traded RHP Huascar Brazobán to Chicago White Sox for RHP Gabe Davis and RHP Zach Franklin."
+  },
+  {
+   "id": 934237,
+   "person": {
+    "id": 623211,
+    "fullName": "Huascar Brazobán",
+    "link": "/api/v1/people/623211",
+    "nameSlug": "huascar-brazoban-623211"
+   },
+   "fromTeam": {
+    "id": 121,
+    "name": "New York Mets",
+    "link": "/api/v1/teams/121"
+   },
+   "toTeam": {
+    "id": 145,
+    "name": "Chicago White Sox",
+    "link": "/api/v1/teams/145"
+   },
+   "date": "2026-08-03",
+   "effectiveDate": "2026-08-03",
+   "typeCode": "TR",
+   "typeDesc": "Trade",
+   "description": "New York Mets traded RHP Huascar Brazobán to Chicago White Sox for RHP Gabe Davis and RHP Zach Franklin."
+  },
+  {
+   "id": 951116,
+   "person": {
+    "id": 845258,
+    "fullName": "Kleiwer Rodriguez",
+    "link": "/api/v1/people/845258",
+    "nameSlug": "kleiwer-rodriguez-845258"
+   },
+   "toTeam": {
+    "id": 113,
+    "name": "Cincinnati Reds",
+    "link": "/api/v1/teams/113"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Cincinnati Reds signed free agent RHP Kleiwer Rodriguez to a minor league contract."
+  },
+  {
+   "id": 950738,
+   "person": {
+    "id": 661531,
+    "fullName": "Brian Serven",
+    "link": "/api/v1/people/661531",
+    "nameSlug": "brian-serven-661531"
+   },
+   "toTeam": {
+    "id": 400,
+    "name": "Las Vegas Aviators",
+    "link": "/api/v1/teams/400"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "C Brian Serven assigned to Las Vegas Aviators."
+  },
+  {
+   "id": 950740,
+   "person": {
+    "id": 694395,
+    "fullName": "Dylan MacLean",
+    "link": "/api/v1/people/694395",
+    "nameSlug": "dylan-maclean-694395"
+   },
+   "toTeam": {
+    "id": 564,
+    "name": "Jacksonville Jumbo Shrimp",
+    "link": "/api/v1/teams/564"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "LHP Dylan MacLean assigned to Jacksonville Jumbo Shrimp."
+  },
+  {
+   "id": 950743,
+   "person": {
+    "id": 692044,
+    "fullName": "Luis Suisbel",
+    "link": "/api/v1/people/692044",
+    "nameSlug": "luis-suisbel-692044"
+   },
+   "toTeam": {
+    "id": 4904,
+    "name": "El Paso Chihuahuas",
+    "link": "/api/v1/teams/4904"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "3B Luis Suisbel assigned to El Paso Chihuahuas."
+  },
+  {
+   "id": 950745,
+   "person": {
+    "id": 682897,
+    "fullName": "Steven Pérez",
+    "link": "/api/v1/people/682897",
+    "nameSlug": "steven-perez-682897"
+   },
+   "toTeam": {
+    "id": 235,
+    "name": "Memphis Redbirds",
+    "link": "/api/v1/teams/235"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "LHP Steven Pérez assigned to Memphis Redbirds."
+  },
+  {
+   "id": 950747,
+   "person": {
+    "id": 676249,
+    "fullName": "Adisyn Coffey",
+    "link": "/api/v1/people/676249",
+    "nameSlug": "adisyn-coffey-676249"
+   },
+   "toTeam": {
+    "id": 234,
+    "name": "Durham Bulls",
+    "link": "/api/v1/teams/234"
+   },
+   "date": "2026-11-20",
+   "effectiveDate": "2026-11-20",
+   "resolutionDate": "2026-11-20",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "RHP Adisyn Coffey assigned to Durham Bulls."
+  },
+  {
+   "id": 951858,
+   "person": {
+    "id": 845279,
+    "fullName": "Heilin Flores",
+    "link": "/api/v1/people/845279",
+    "nameSlug": "heilin-flores-845279"
+   },
+   "toTeam": {
+    "id": 109,
+    "name": "Arizona Diamondbacks",
+    "link": "/api/v1/teams/109"
+   },
+   "date": "2026-12-02",
+   "effectiveDate": "2026-12-02",
+   "resolutionDate": "2026-12-02",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Arizona Diamondbacks signed free agent LHP Heilin Flores to a minor league contract."
+  },
+  {
+   "id": 951857,
+   "person": {
+    "id": 845278,
+    "fullName": "Jackson Miller",
+    "link": "/api/v1/people/845278",
+    "nameSlug": "jackson-miller-845278"
+   },
+   "toTeam": {
+    "id": 141,
+    "name": "Toronto Blue Jays",
+    "link": "/api/v1/teams/141"
+   },
+   "date": "2026-12-02",
+   "effectiveDate": "2026-12-02",
+   "resolutionDate": "2026-12-02",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Toronto Blue Jays signed free agent RHP Jackson Miller to a minor league contract."
+  },
+  {
+   "id": 951980,
+   "person": {
+    "id": 622780,
+    "fullName": "Angel Perdomo",
+    "link": "/api/v1/people/622780",
+    "nameSlug": "angel-perdomo-622780"
+   },
+   "toTeam": {
+    "id": 110,
+    "name": "Baltimore Orioles",
+    "link": "/api/v1/teams/110"
+   },
+   "date": "2026-12-02",
+   "effectiveDate": "2026-12-02",
+   "resolutionDate": "2026-12-02",
+   "typeCode": "SFA",
+   "typeDesc": "Signed as Free Agent",
+   "description": "Baltimore Orioles signed free agent LHP Angel Perdomo to a minor league contract."
+  },
+  {
+   "id": 951981,
+   "person": {
+    "id": 622780,
+    "fullName": "Angel Perdomo",
+    "link": "/api/v1/people/622780",
+    "nameSlug": "angel-perdomo-622780"
+   },
+   "toTeam": {
+    "id": 568,
+    "name": "Norfolk Tides",
+    "link": "/api/v1/teams/568"
+   },
+   "date": "2026-12-02",
+   "effectiveDate": "2026-12-02",
+   "resolutionDate": "2026-12-02",
+   "typeCode": "ASG",
+   "typeDesc": "Assigned",
+   "description": "LHP Angel Perdomo assigned to Norfolk Tides."
+  }
+ ]
+}

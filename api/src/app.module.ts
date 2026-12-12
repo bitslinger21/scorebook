@@ -16,6 +16,11 @@ import { IqModule } from './iq/iq.module';
 import { SeasonPulseModule } from './season-pulse/season-pulse.module';
 import { HomeModule } from './home/home.module';
 import { ClipsModule } from './clips/clips.module';
+import { LeagueModule, LeagueRealtimeModule } from './league/league.module';
+import {
+  TransactionsIngestModule,
+  TransactionsModule,
+} from './transactions/transactions.module';
 
 const isSpecGen = process.env.SPEC_GEN === '1';
 
@@ -33,6 +38,8 @@ const apiModules = [
   IqModule,
   HomeModule,
   ClipsModule,
+  LeagueModule,
+  TransactionsModule,
 ];
 
 // Modules that cause “side effects” you might want to skip in spec-gen
@@ -42,6 +49,8 @@ const runtimeOnlyModules = [
   RealtimeModule,
   StatcastModule,
   SeasonPulseModule,
+  LeagueRealtimeModule,
+  TransactionsIngestModule,
 ];
 
 @Module({

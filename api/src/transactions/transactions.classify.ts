@@ -1,0 +1,508 @@
+import { createHash } from 'node:crypto';
+import {
+  IlType,
+  Level,
+  MlbPersonWithRoster,
+  MlbRosterEntry,
+  MlbTransaction,
+  TeamInfo,
+  TxType,
+} from './transactions.types';
+
+// Classifies one MLB transaction once, at ingest (§3). Requests never
+// re-classify: everything the endpoints need is a stored field.
+
+// ── Type-code mapping ─────────────────────────────────────────────────────
+// Built from every typeCode MLB returned for 2026-02-01 → 2026-12-04 (§1).
+// 'by-description': one code covering several buckets, split on fixed
+// phrases (MLB gives no structured sub-type). null: known code, no bucket.
+type CodeRule = TxType | 'by-description' | null;
+
+export const TYPE_CODE_MAP: Readonly<Record<string, CodeRule>> = {
+  TR: 'trade', // Trade
+  ACQ: 'trade', // Acquired (from an independent league)
+  OBT: 'trade', // Obtained (from an independent league)
+  PUR: 'trade', // Purchase (from an independent league)
+  CP: 'trade', // Contract Purchased (from an independent league)
+  SFA: 'signing', // Signed as Free Agent
+  SGN: 'signing', // Signed
+  CLW: 'roster', // Claimed Off Waivers
+  DES: 'roster', // Designated for Assignment
+  REL: 'roster', // Released
+  DFA: 'roster', // "Declared Free Agency" = elected free agency
+  RET: 'roster', // Retired
+  RTN: 'roster', // Returned (Rule 5 return)
+  OPT: 'updown', // Optioned
+  CU: 'updown', // Recalled
+  OUT: 'updown', // Outrighted
+  SE: 'updown', // Selected (contract selected from the minors)
+  SC: 'by-description', // Status Change: injured list, or no bucket
+  ASG: 'by-description', // Assigned: rehab assignment, or no bucket
+  NUM: null, // Number Change
+  SU: null, // Suspension
+  LON: null, // Loan (between foreign-league clubs)
+};
+
+// Codes whose fromTeam/toTeam name the parent club even when the player
+// plays in the minors: their levels come from the player's roster history.
+const ORG_LEVEL_CODES = new Set([
+  'TR',
+  'ACQ',
+  'OBT',
+  'PUR',
+  'CP',
+  'SFA',
+  'SGN',
+  'CLW',
+  'RTN',
+]);
+
+// ── Fixed description phrases (listed in the PR report) ───────────────────
+const RE_INJURED_LIST = /injured list/i;
+const RE_REHAB = /rehab assignment/i;
+const RE_MINOR_LEAGUE_CONTRACT = /minor league contract/i;
+const RE_PLACED = /\bplaced\b/i;
+const RE_TRANSFERRED = /\btransferred\b/i;
+const RE_ACTIVATED = /\bactivated\b/i;
+const RE_IL_ON = /\bon the (\d+)-day injured list/i;
+const RE_IL_TO = /\bto the (\d+)-day injured list/i;
+const RE_IL_FROM = /\bfrom the (\d+)-day injured list/i;
+const RE_RETRO = /retroactive to ([A-Z][a-z]+) (\d{1,2}), (\d{4})/;
+const RE_IL_SENTENCE_END =
+  /injured list(?: retroactive to [A-Z][a-z]+ \d{1,2}, \d{4})?\.+\s*/i;
+
+// The phrase the UI bolds, per type: the first that matches, returned
+// exactly as it appears in MLB's sentence.
+const EMPHASIS: Readonly<Record<TxType, readonly RegExp[]>> = {
+  trade: [/\btraded\b/i, /\bacquired\b/i, /\bobtain\b/i, /\bpurchased\b/i],
+  signing: [/\bsigned free agent\b/i, /\bsigned\b/i],
+  roster: [
+    /\bclaimed\b/i,
+    /\bdesignated\b/i,
+    /\breleased\b/i,
+    /\belected free agency\b/i,
+    /\bretired\b/i,
+    /\breturned\b/i,
+  ],
+  updown: [
+    /\brecalled\b/i,
+    /\boptioned\b/i,
+    /\boutright\b/i,
+    /\bselected the contract\b/i,
+  ],
+  injury: [
+    /\b(?:on|from|to) the \d+-day injured list\b/i,
+    /\brehab assignment\b/i,
+    /\binjured list\b/i,
+  ],
+};
+
+const POSITIONS = 'RHP|LHP|SHP|TWP|C|1B|2B|3B|SS|OF|LF|CF|RF|DH|IF|INF|UT|P';
+
+const MONTHS: Readonly<Record<string, string>> = {
+  January: '01',
+  February: '02',
+  March: '03',
+  April: '04',
+  May: '05',
+  June: '06',
+  July: '07',
+  August: '08',
+  September: '09',
+  October: '10',
+  November: '11',
+  December: '12',
+};
+
+export type StatusAction = 'placed' | 'transferred' | 'activated';
+
+/** Everything stored for one row (one player in one transaction). */
+export type ClassifiedTransaction = {
+  id: string;
+  providerId: number;
+  personId: number;
+  personName: string;
+  date: string;
+  effectiveDate: string | null;
+  resolutionDate: string | null;
+  moveDate: string;
+  typeCode: string;
+  typeDesc: string | null;
+  description: string;
+  providerFromTeamId: number | null;
+  providerToTeamId: number | null;
+  type: TxType | null;
+  fromTeamId: number | null;
+  toTeamId: number | null;
+  fromTeamAbbr: string | null;
+  toTeamAbbr: string | null;
+  fromLevel: Level | null;
+  toLevel: Level | null;
+  onFortyMan: boolean;
+  mlbRelevant: boolean;
+  emphasis: string | null;
+  pos: string | null;
+  number: string | null;
+  statusAction: StatusAction | null;
+  ilType: IlType | null;
+  ilSince: string | null;
+  injury: string | null;
+  raw: MlbTransaction;
+  rawHash: string;
+};
+
+export type ClassifyContext = {
+  teams: ReadonlyMap<number, TeamInfo>;
+  people: ReadonlyMap<number, MlbPersonWithRoster>;
+  /** Called once per row whose typeCode isn't in TYPE_CODE_MAP. */
+  onUnmapped?: (typeCode: string, typeDesc: string | null) => void;
+};
+
+/** Row key: MLB reuses one transaction id for every player in a trade. */
+export function transactionKey(t: MlbTransaction): string | null {
+  return t.person?.id != null ? `${t.id}-${t.person.id}` : null;
+}
+
+export function rawHash(t: MlbTransaction): string {
+  return createHash('sha1').update(JSON.stringify(t)).digest('hex');
+}
+
+/** A row is kept when it names a player and touches an MLB organization. */
+export function isIngestible(
+  t: MlbTransaction,
+  teams: ReadonlyMap<number, TeamInfo>,
+): boolean {
+  if (t.person?.id == null) return false;
+  return (
+    (t.fromTeam?.id != null && teams.has(t.fromTeam.id)) ||
+    (t.toTeam?.id != null && teams.has(t.toTeam.id))
+  );
+}
+
+function addDays(ymd: string, days: number): string {
+  const d = new Date(`${ymd}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+function covers(e: MlbRosterEntry, ymd: string): boolean {
+  return (
+    e.startDate != null &&
+    e.startDate <= ymd &&
+    (e.endDate == null || ymd <= e.endDate)
+  );
+}
+
+function entryOrg(
+  e: MlbRosterEntry,
+  teams: ReadonlyMap<number, TeamInfo>,
+): number | null {
+  if (e.team?.id == null) return null;
+  return teams.get(e.team.id)?.orgId ?? e.team.parentOrgId ?? e.team.id;
+}
+
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function ilTypeOf(days: string | undefined): IlType | null {
+  if (days === '60') return '60-day';
+  if (days === '15') return '15-day';
+  if (days === '10') return '10-day';
+  if (days === '7') return '7-day';
+  return null; // "full-season" (minors) or absent
+}
+
+function parseRetro(description: string): string | null {
+  const m = RE_RETRO.exec(description);
+  const mm = m != null ? MONTHS[m[1]] : undefined;
+  if (m == null || mm == null) return null;
+  return `${m[3]}-${mm}-${m[2].padStart(2, '0')}`;
+}
+
+/** The injury MLB appends after the IL sentence, verbatim; null if none. */
+function parseInjury(description: string): string | null {
+  const m = RE_IL_SENTENCE_END.exec(description);
+  if (m == null) return null;
+  const rest = description
+    .slice(m.index + m[0].length)
+    .trim()
+    .replace(/\.+$/, '')
+    .trim();
+  return rest.length > 0 ? rest : null;
+}
+
+function emphasisOf(type: TxType | null, description: string): string | null {
+  if (type == null) return null;
+  for (const re of EMPHASIS[type]) {
+    const m = re.exec(description);
+    if (m != null) return m[0];
+  }
+  return null;
+}
+
+function positionOf(
+  description: string,
+  name: string,
+  person: MlbPersonWithRoster | undefined,
+): string | null {
+  if (name !== '') {
+    const m = new RegExp(`\\b(${POSITIONS})\\s+${escapeRe(name)}`).exec(
+      description,
+    );
+    if (m != null) return m[1];
+  }
+  const p = person?.primaryPosition?.abbreviation;
+  return p != null && p !== '' ? p : null;
+}
+
+export function classifyTransaction(
+  t: MlbTransaction,
+  ctx: ClassifyContext,
+): ClassifiedTransaction | null {
+  const id = transactionKey(t);
+  if (id == null || t.person == null) return null;
+  const description = t.description ?? '';
+  const moveDate = t.effectiveDate ?? t.date;
+  const person = ctx.people.get(t.person.id);
+  const name = t.person.fullName ?? person?.fullName ?? '';
+
+  // Type
+  let rule: CodeRule | undefined = TYPE_CODE_MAP[t.typeCode];
+  if (rule === undefined) {
+    ctx.onUnmapped?.(t.typeCode, t.typeDesc ?? null);
+    rule = null;
+  }
+  let type: TxType | null = null;
+  let statusAction: StatusAction | null = null;
+  let ilType: IlType | null = null;
+  let ilSince: string | null = null;
+  let injury: string | null = null;
+  const rehab = t.typeCode === 'ASG' && RE_REHAB.test(description);
+  if (rule === 'by-description') {
+    if (t.typeCode === 'SC') {
+      if (RE_ACTIVATED.test(description)) statusAction = 'activated';
+      else if (RE_TRANSFERRED.test(description)) statusAction = 'transferred';
+      else if (RE_PLACED.test(description)) statusAction = 'placed';
+      if (RE_INJURED_LIST.test(description)) {
+        type = 'injury';
+        const days =
+          statusAction === 'placed'
+            ? RE_IL_ON.exec(description)?.[1]
+            : statusAction === 'transferred'
+              ? RE_IL_TO.exec(description)?.[1]
+              : RE_IL_FROM.exec(description)?.[1];
+        ilType = ilTypeOf(days);
+        if (statusAction === 'placed') {
+          ilSince = parseRetro(description) ?? moveDate;
+        }
+        injury = parseInjury(description);
+      } else if (statusAction !== 'activated') {
+        // restricted / paternity / bereavement lists, "roster status changed"
+        statusAction = null;
+      }
+    } else if (rehab) {
+      type = 'injury';
+    }
+  } else {
+    type = rule;
+  }
+
+  // Clubs: the MLB parent club of each side.
+  const from =
+    t.fromTeam?.id != null ? ctx.teams.get(t.fromTeam.id) : undefined;
+  const to = t.toTeam?.id != null ? ctx.teams.get(t.toTeam.id) : undefined;
+
+  // 40-man on the move date (the day before counts: a traded player's entry
+  // with his old club ends the day before the trade).
+  const entries = person?.rosterEntries ?? [];
+  const prevDay = addDays(moveDate, -1);
+  const onFortyMan = entries.some(
+    (e) =>
+      e.isActiveFortyMan === true &&
+      (covers(e, moveDate) || covers(e, prevDay)),
+  );
+
+  // Levels
+  let fromLevel: Level | null = from?.level ?? null;
+  let toLevel: Level | null = to?.level ?? null;
+  if (ORG_LEVEL_CODES.has(t.typeCode)) {
+    const levelOf = (e: MlbRosterEntry | undefined): Level | null =>
+      e?.team?.id != null ? (ctx.teams.get(e.team.id)?.level ?? null) : null;
+    const fallback = (side: TeamInfo | undefined): Level | null =>
+      side?.level === 'MLB' && onFortyMan ? 'MLB' : null;
+    // MLB files a minor leaguer under the parent club while he changes
+    // organizations (status "Traded", off the 40-man). Such an entry says
+    // nothing about his level, so only a 40-man entry counts as MLB.
+    const placesHim = (e: MlbRosterEntry): boolean =>
+      levelOf(e) !== 'MLB' || e.isActiveFortyMan === true;
+    if (from != null) {
+      const before = entries.find(
+        (e) =>
+          entryOrg(e, ctx.teams) === from.orgId &&
+          covers(e, prevDay) &&
+          placesHim(e),
+      );
+      fromLevel = before != null ? levelOf(before) : fallback(from);
+    }
+    if (to != null) {
+      const after = entries
+        .filter(
+          (e) =>
+            entryOrg(e, ctx.teams) === to.orgId &&
+            e.startDate != null &&
+            placesHim(e) &&
+            (covers(e, moveDate) ||
+              (e.startDate >= moveDate && e.startDate <= addDays(moveDate, 7))),
+        )
+        .sort((a, b) => (a.startDate ?? '').localeCompare(b.startDate ?? ''));
+      toLevel = after.length > 0 ? levelOf(after[0]) : fallback(to);
+    }
+  }
+
+  // MLB relevance (§3)
+  let mlbRelevant: boolean;
+  if (rehab) mlbRelevant = false;
+  else if (t.typeCode === 'SFA') {
+    mlbRelevant = !RE_MINOR_LEAGUE_CONTRACT.test(description);
+    if (!mlbRelevant) toLevel = toLevel === 'MLB' ? null : toLevel;
+  } else {
+    mlbRelevant = fromLevel === 'MLB' || toLevel === 'MLB' || onFortyMan;
+  }
+
+  // Jersey number at the time, from the roster entry covering the move.
+  const club = to?.orgId ?? from?.orgId ?? null;
+  const entryNow =
+    entries.find(
+      (e) => covers(e, moveDate) && entryOrg(e, ctx.teams) === club,
+    ) ?? entries.find((e) => covers(e, moveDate));
+  const number =
+    entryNow?.jerseyNumber != null && entryNow.jerseyNumber !== ''
+      ? entryNow.jerseyNumber
+      : null;
+
+  return {
+    id,
+    providerId: t.id,
+    personId: t.person.id,
+    personName: name,
+    date: t.date,
+    effectiveDate: t.effectiveDate ?? null,
+    resolutionDate: t.resolutionDate ?? null,
+    moveDate,
+    typeCode: t.typeCode,
+    typeDesc: t.typeDesc ?? null,
+    description,
+    providerFromTeamId: t.fromTeam?.id ?? null,
+    providerToTeamId: t.toTeam?.id ?? null,
+    type,
+    fromTeamId: from?.orgId ?? null,
+    toTeamId: to?.orgId ?? null,
+    fromTeamAbbr: from?.orgAbbr ?? null,
+    toTeamAbbr: to?.orgAbbr ?? null,
+    fromLevel,
+    toLevel,
+    onFortyMan,
+    mlbRelevant,
+    emphasis: emphasisOf(type, description),
+    pos: positionOf(description, name, person),
+    number,
+    statusAction,
+    ilType,
+    ilSince,
+    injury,
+    raw: t,
+    rawHash: rawHash(t),
+  };
+}
+
+/** Teams list (sportIds=1,11,12,13,14,16) → id → parent club + level. */
+export function buildTeamIndex(
+  teams: readonly {
+    id: number;
+    abbreviation?: string;
+    parentOrgId?: number;
+    sport?: { id: number };
+  }[],
+): Map<number, TeamInfo> {
+  const LEVEL: Record<number, Level> = {
+    1: 'MLB',
+    11: 'AAA',
+    12: 'AA',
+    13: 'A+',
+    14: 'A',
+    16: 'ROK',
+  };
+  const abbrById = new Map<number, string>();
+  for (const t of teams) {
+    if (t.sport?.id === 1) abbrById.set(t.id, t.abbreviation ?? '');
+  }
+  const out = new Map<number, TeamInfo>();
+  for (const t of teams) {
+    const level = t.sport?.id != null ? (LEVEL[t.sport.id] ?? null) : null;
+    const orgId = level === 'MLB' ? t.id : t.parentOrgId;
+    if (orgId == null || !abbrById.has(orgId)) continue;
+    out.set(t.id, {
+      id: t.id,
+      orgId,
+      orgAbbr: abbrById.get(orgId) ?? '',
+      level,
+    });
+  }
+  return out;
+}
+
+export type Direction = 'in' | 'out' | 'none';
+
+/** The stored fields `direction` needs. */
+export type DirectionInput = Pick<
+  ClassifiedTransaction,
+  | 'type'
+  | 'typeCode'
+  | 'fromTeamId'
+  | 'toTeamId'
+  | 'fromLevel'
+  | 'toLevel'
+  | 'mlbRelevant'
+  | 'statusAction'
+>;
+
+/**
+ * Relative to one club (§4): `in` adds the player to its major-league roster,
+ * `out` removes him, `none` otherwise. From stored fields only.
+ */
+export function direction(r: DirectionInput, teamId: number): Direction {
+  const isTo = r.toTeamId === teamId;
+  const isFrom = r.fromTeamId === teamId;
+  if (!isTo && !isFrom) return 'none';
+  switch (r.type) {
+    case 'trade':
+      if (isTo && !isFrom) return 'in';
+      if (isFrom && !isTo) return 'out';
+      return 'none';
+    case 'signing':
+      return isTo && r.mlbRelevant ? 'in' : 'none';
+    case 'updown':
+      if (r.typeCode === 'CU' || r.typeCode === 'SE') return 'in';
+      if (r.typeCode === 'OPT' || r.typeCode === 'OUT') return 'out';
+      return 'none';
+    case 'roster':
+      if (r.typeCode === 'CLW' || r.typeCode === 'RTN') {
+        if (isTo && !isFrom) return 'in';
+        if (isFrom && !isTo) return 'out';
+        return 'none';
+      }
+      // Released, DFA'd, elected free agency, retired: only a move off the
+      // major-league side of the club counts as `out`.
+      return r.toLevel === 'MLB' || r.fromLevel === 'MLB' ? 'out' : 'none';
+    case 'injury': {
+      const mlb = r.toLevel === 'MLB' || r.fromLevel === 'MLB';
+      if (!mlb) return 'none';
+      if (r.statusAction === 'placed') return 'out';
+      if (r.statusAction === 'activated') return 'in';
+      return 'none';
+    }
+    default:
+      return 'none';
+  }
+}

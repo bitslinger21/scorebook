@@ -1444,12 +1444,244 @@
           "clips"
         ]
       }
+    },
+    "/league/status": {
+      "get": {
+        "operationId": "League_getStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/lockout": {
+      "put": {
+        "operationId": "League_setLockout",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLockoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/transactions": {
+      "get": {
+        "operationId": "Transactions_getLeague",
+        "parameters": [
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "description": "YYYY-MM-DD",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "description": "YYYY-MM-DD",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "types",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated: trade, signing, roster, updown, injury",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "mlbOnly",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/team/{teamId}/transactions": {
+      "get": {
+        "operationId": "Transactions_getTeam",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "types",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated: trade, signing, roster, updown, injury",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "cursor",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TransactionListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One club's moves at every level, injury moves included, with direction relative to the club.",
+        "tags": [
+          "Transactions"
+        ]
+      }
+    },
+    "/team/{teamId}/injured-list": {
+      "get": {
+        "operationId": "Transactions_getInjuredList",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InjuredListDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "One club's current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.",
+        "tags": [
+          "Transactions"
+        ]
+      }
     }
   },
   "info": {
     "title": "Baseball Realtime API",
     "description": "API for baseball-realtime",
-    "version": "1.0.54",
+    "version": "1.0.55",
     "contact": {}
   },
   "tags": [],
@@ -5290,6 +5522,28 @@
           "games"
         ]
       },
+      "PostseasonMvpDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Jeremy Peña"
+          },
+          "mlbId": {
+            "type": "number",
+            "example": 665161
+          },
+          "pos": {
+            "type": "string",
+            "nullable": true,
+            "example": "SS"
+          }
+        },
+        "required": [
+          "name",
+          "mlbId"
+        ]
+      },
       "PostseasonBracketDto": {
         "type": "object",
         "properties": {
@@ -5340,6 +5594,15 @@
             "items": {
               "$ref": "#/components/schemas/PostseasonSeriesDto"
             }
+          },
+          "wsMvp": {
+            "nullable": true,
+            "description": "null until MLB names one.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/PostseasonMvpDto"
+              }
+            ]
           }
         },
         "required": [
@@ -5727,6 +5990,377 @@
           "home",
           "state",
           "clips"
+        ]
+      },
+      "LeaguePhase": {
+        "type": "string",
+        "enum": [
+          "preseason",
+          "regular",
+          "postseason",
+          "offseason"
+        ]
+      },
+      "LeagueDatesDto": {
+        "type": "object",
+        "properties": {
+          "openingDay": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-03-25"
+          },
+          "tradeDeadline": {
+            "type": "string",
+            "nullable": true,
+            "description": "ISO datetime with time zone",
+            "example": "2026-08-03T18:00:00-04:00"
+          },
+          "postseasonStart": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-09-28"
+          },
+          "worldSeriesEnd": {
+            "type": "string",
+            "nullable": true,
+            "description": "null until the World Series ends",
+            "example": "2026-10-28"
+          }
+        },
+        "required": [
+          "openingDay",
+          "tradeDeadline",
+          "postseasonStart",
+          "worldSeriesEnd"
+        ]
+      },
+      "LockoutDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-02"
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "active",
+          "since",
+          "endedAt"
+        ]
+      },
+      "LeagueCalendarEventDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-11-20"
+          },
+          "label": {
+            "type": "string",
+            "example": "Non-tender deadline · Nov 20"
+          }
+        },
+        "required": [
+          "date",
+          "label"
+        ]
+      },
+      "LeagueStatusDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "number",
+            "example": 2026
+          },
+          "phase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LeaguePhase"
+              }
+            ]
+          },
+          "dates": {
+            "$ref": "#/components/schemas/LeagueDatesDto"
+          },
+          "tradeDeadlineWindow": {
+            "type": "boolean",
+            "description": "true from 14 days before to 3 days after tradeDeadline"
+          },
+          "lockout": {
+            "$ref": "#/components/schemas/LockoutDto"
+          },
+          "calendar": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeagueCalendarEventDto"
+            }
+          }
+        },
+        "required": [
+          "season",
+          "phase",
+          "dates",
+          "tradeDeadlineWindow",
+          "lockout",
+          "calendar"
+        ]
+      },
+      "UpdateLockoutDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "nullable": true
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "TransactionType": {
+        "type": "string",
+        "enum": [
+          "trade",
+          "signing",
+          "roster",
+          "updown",
+          "injury"
+        ]
+      },
+      "TransactionPlayerDto": {
+        "type": "object",
+        "properties": {
+          "mlbId": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "string",
+            "nullable": true,
+            "example": "RHP"
+          },
+          "number": {
+            "type": "string",
+            "nullable": true,
+            "example": "58"
+          }
+        },
+        "required": [
+          "mlbId",
+          "name",
+          "pos",
+          "number"
+        ]
+      },
+      "Level": {
+        "type": "string",
+        "enum": [
+          "MLB",
+          "AAA",
+          "AA",
+          "A+",
+          "A",
+          "ROK"
+        ],
+        "description": "the level the player moved from / to; null if unknown"
+      },
+      "TransactionTeamDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "MLB parent club id"
+          },
+          "abbr": {
+            "type": "string",
+            "example": "NYM"
+          },
+          "level": {
+            "nullable": true,
+            "description": "the level the player moved from / to; null if unknown",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/Level"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "abbr",
+          "level"
+        ]
+      },
+      "TransactionDirection": {
+        "type": "string",
+        "enum": [
+          "in",
+          "out",
+          "none"
+        ],
+        "description": "Team endpoint only, relative to :teamId"
+      },
+      "TransactionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "934237-623211"
+          },
+          "date": {
+            "type": "string",
+            "description": "ISO date: MLB's effectiveDate (its `date` when absent)",
+            "example": "2026-08-03"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionType"
+              }
+            ]
+          },
+          "player": {
+            "$ref": "#/components/schemas/TransactionPlayerDto"
+          },
+          "fromTeam": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionTeamDto"
+              }
+            ]
+          },
+          "toTeam": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionTeamDto"
+              }
+            ]
+          },
+          "direction": {
+            "description": "Team endpoint only, relative to :teamId",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TransactionDirection"
+              }
+            ]
+          },
+          "description": {
+            "type": "string",
+            "description": "MLB's sentence, verbatim"
+          },
+          "emphasis": {
+            "type": "string",
+            "nullable": true,
+            "description": "a substring of description for the UI to bold"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "type",
+          "player",
+          "fromTeam",
+          "toTeam",
+          "description",
+          "emphasis"
+        ]
+      },
+      "TransactionListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TransactionDto"
+            }
+          },
+          "nextCursor": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "items",
+          "nextCursor"
+        ]
+      },
+      "IlType": {
+        "type": "string",
+        "enum": [
+          "60-day",
+          "15-day",
+          "10-day",
+          "7-day",
+          "day-to-day"
+        ]
+      },
+      "InjuredListEntryDto": {
+        "type": "object",
+        "properties": {
+          "player": {
+            "$ref": "#/components/schemas/TransactionPlayerDto"
+          },
+          "ilType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/IlType"
+              }
+            ]
+          },
+          "since": {
+            "type": "string",
+            "description": "ISO date the stint began (retroactive date when MLB gives one)"
+          },
+          "injury": {
+            "type": "string",
+            "nullable": true,
+            "example": "Right elbow inflammation"
+          },
+          "expectedReturn": {
+            "type": "string",
+            "nullable": true,
+            "description": "null: MLB does not publish it"
+          }
+        },
+        "required": [
+          "player",
+          "ilType",
+          "since",
+          "injury",
+          "expectedReturn"
+        ]
+      },
+      "InjuredListDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InjuredListEntryDto"
+            }
+          }
+        },
+        "required": [
+          "items"
         ]
       }
     }

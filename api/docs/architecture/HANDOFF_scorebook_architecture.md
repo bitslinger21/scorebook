@@ -29,7 +29,8 @@ an explicit request from the user.
 ## 2. API — `api/`
 
 - NestJS + TypeScript. One module per feature: Games, Players, Teams, Standings, Leaders,
-  Home, Clips, BoxScore, IQ, Alerts, Statcast, SeasonPulse, plus Realtime (Socket.IO gateway).
+  Home, Clips, BoxScore, IQ, Alerts, Statcast, SeasonPulse, League, Transactions, plus
+  Realtime (Socket.IO gateway).
 - **Storage:** MySQL via TypeORM (`docker exec baseball-db …`; password in `api/.env`
   `DB_PASSWORD`). **Redis** backs the BullMQ queues `game-poller` and `daily-poller`.
 - **SDK workflow** after any REST surface change: bump `api/package.json` version →
@@ -78,6 +79,21 @@ an explicit request from the user.
 - **Daily jobs** — `statcast/statcast.scheduler.ts` (Baseball Savant CSV) and
   `season-pulse/season-pulse.scheduler.ts`, each every 24 h.
 - **ESPN** team metadata — `teams/teams-meta.service.ts`, at startup / refresh.
+- **Transactions ingest** (Dec 2026, `PROMPT_api_transactions.md`) — `transactions/`,
+  BullMQ queue `transactions-ingest`, a tick every 15 min. It runs every tick at busy times
+  (8 AM–midnight ET from the World Series end to Dec 31, in the trade-deadline window, and in
+  Opening Day week) and otherwise hourly. Each run makes one `/v1/transactions` call (last
+  7 days, ~0.2–2 MB), plus `/v1/people?hydrate=rosterEntries` (100 per call) for new or
+  changed rows only. The first run backfills from 2026-02-01: 42k rows, ~95 calls,
+  ~1.5 min. Rows go to the `transaction` table and are served by `GET /api/transactions`,
+  `/api/team/:id/transactions` and `/api/team/:id/injured-list`. Those endpoints never call MLB.
+- **League status** — `league/league-status.service.ts`, a 5 min timer: MLB seasons
+  (cached 6 h) and the World Series schedule (cached 10 min), plus config
+  (`league-calendar.config.ts`) and the `league.lockout` row in `app_setting`.
+  `GET /api/league/status` serves it. A change to phase, the deadline window or the lockout
+  goes out as the `league:status` socket event on `/realtime`. Editing the lockout:
+  `PUT /api/league/lockout` with header `x-admin-key: $ADMIN_KEY`; this is disabled while
+  `ADMIN_KEY` is unset.
 
 ## 3. External APIs
 

@@ -7,6 +7,8 @@ import { StatcastBatterSummary } from './entities/statcast-batter-summary.entity
 import { GameInsight } from './entities/game-insight.entity';
 import { SeasonPulseSnapshot } from './entities/season-pulse-snapshot.entity';
 import { Clip } from './entities/clip.entity';
+import { Transaction } from './entities/transaction.entity';
+import { AppSetting } from './entities/app-setting.entity';
 
 function createTypeOrmOptions(): TypeOrmModuleOptions {
   const engine: string = process.env.DB_ENGINE ?? 'mysql';
@@ -23,6 +25,8 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
         GameInsight,
         SeasonPulseSnapshot,
         Clip,
+        Transaction,
+        AppSetting,
       ],
       synchronize: false,
     };
@@ -43,6 +47,8 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
       GameInsight,
       SeasonPulseSnapshot,
       Clip,
+      Transaction,
+      AppSetting,
     ],
     synchronize: false,
   };
@@ -60,6 +66,8 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
       GameInsight,
       SeasonPulseSnapshot,
       Clip,
+      Transaction,
+      AppSetting,
     ]),
   ],
   exports: [TypeOrmModule],

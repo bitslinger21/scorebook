@@ -2795,6 +2795,73 @@ export interface HotEventsResponseDto {
 /**
  * 
  * @export
+ * @enum {string}
+ */
+
+export const IlType = {
+    _60Day: '60-day',
+    _15Day: '15-day',
+    _10Day: '10-day',
+    _7Day: '7-day',
+    DayToDay: 'day-to-day'
+} as const;
+
+export type IlType = typeof IlType[keyof typeof IlType];
+
+
+/**
+ * 
+ * @export
+ * @interface InjuredListDto
+ */
+export interface InjuredListDto {
+    /**
+     * 
+     * @type {Array<InjuredListEntryDto>}
+     * @memberof InjuredListDto
+     */
+    'items': Array<InjuredListEntryDto>;
+}
+/**
+ * 
+ * @export
+ * @interface InjuredListEntryDto
+ */
+export interface InjuredListEntryDto {
+    /**
+     * 
+     * @type {TransactionPlayerDto}
+     * @memberof InjuredListEntryDto
+     */
+    'player': TransactionPlayerDto;
+    /**
+     * 
+     * @type {IlType}
+     * @memberof InjuredListEntryDto
+     */
+    'ilType': IlType;
+    /**
+     * ISO date the stint began (retroactive date when MLB gives one)
+     * @type {string}
+     * @memberof InjuredListEntryDto
+     */
+    'since': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof InjuredListEntryDto
+     */
+    'injury': string | null;
+    /**
+     * null: MLB does not publish it
+     * @type {string}
+     * @memberof InjuredListEntryDto
+     */
+    'expectedReturn': string | null;
+}
+/**
+ * 
+ * @export
  * @interface IqAskRequestDto
  */
 export interface IqAskRequestDto {
@@ -3030,6 +3097,56 @@ export interface LeaderEntryDto {
 /**
  * 
  * @export
+ * @interface LeagueCalendarEventDto
+ */
+export interface LeagueCalendarEventDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof LeagueCalendarEventDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LeagueCalendarEventDto
+     */
+    'label': string;
+}
+/**
+ * 
+ * @export
+ * @interface LeagueDatesDto
+ */
+export interface LeagueDatesDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof LeagueDatesDto
+     */
+    'openingDay': string | null;
+    /**
+     * ISO datetime with time zone
+     * @type {string}
+     * @memberof LeagueDatesDto
+     */
+    'tradeDeadline': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof LeagueDatesDto
+     */
+    'postseasonStart': string | null;
+    /**
+     * null until the World Series ends
+     * @type {string}
+     * @memberof LeagueDatesDto
+     */
+    'worldSeriesEnd': string | null;
+}
+/**
+ * 
+ * @export
  * @interface LeagueLeadersDto
  */
 export interface LeagueLeadersDto {
@@ -3058,6 +3175,83 @@ export interface LeagueLeadersDto {
      */
     'pitching': Array<LeaderCategoryDto>;
 }
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const LeaguePhase = {
+    Preseason: 'preseason',
+    Regular: 'regular',
+    Postseason: 'postseason',
+    Offseason: 'offseason'
+} as const;
+
+export type LeaguePhase = typeof LeaguePhase[keyof typeof LeaguePhase];
+
+
+/**
+ * 
+ * @export
+ * @interface LeagueStatusDto
+ */
+export interface LeagueStatusDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof LeagueStatusDto
+     */
+    'season': number;
+    /**
+     * 
+     * @type {LeaguePhase}
+     * @memberof LeagueStatusDto
+     */
+    'phase': LeaguePhase;
+    /**
+     * 
+     * @type {LeagueDatesDto}
+     * @memberof LeagueStatusDto
+     */
+    'dates': LeagueDatesDto;
+    /**
+     * true from 14 days before to 3 days after tradeDeadline
+     * @type {boolean}
+     * @memberof LeagueStatusDto
+     */
+    'tradeDeadlineWindow': boolean;
+    /**
+     * 
+     * @type {LockoutDto}
+     * @memberof LeagueStatusDto
+     */
+    'lockout': LockoutDto;
+    /**
+     * 
+     * @type {Array<LeagueCalendarEventDto>}
+     * @memberof LeagueStatusDto
+     */
+    'calendar': Array<LeagueCalendarEventDto>;
+}
+/**
+ * the level the player moved from / to; null if unknown
+ * @export
+ * @enum {string}
+ */
+
+export const Level = {
+    Mlb: 'MLB',
+    Aaa: 'AAA',
+    Aa: 'AA',
+    A: 'A+',
+    A: 'A',
+    Rok: 'ROK'
+} as const;
+
+export type Level = typeof Level[keyof typeof Level];
+
+
 /**
  * 
  * @export
@@ -3534,6 +3728,31 @@ export interface LiveStripSideDto {
      * @memberof LiveStripSideDto
      */
     'runs': number;
+}
+/**
+ * 
+ * @export
+ * @interface LockoutDto
+ */
+export interface LockoutDto {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof LockoutDto
+     */
+    'active': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof LockoutDto
+     */
+    'since': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof LockoutDto
+     */
+    'endedAt': string | null;
 }
 /**
  * 
@@ -4089,6 +4308,12 @@ export interface PostseasonBracketDto {
      * @memberof PostseasonBracketDto
      */
     'nlwc': Array<PostseasonSeriesDto>;
+    /**
+     * 
+     * @type {PostseasonBracketDtoWsMvp}
+     * @memberof PostseasonBracketDto
+     */
+    'wsMvp'?: PostseasonBracketDtoWsMvp | null;
 }
 /**
  * 
@@ -4192,6 +4417,31 @@ export const PostseasonBracketDtoAlcsStateEnum = {
 
 export type PostseasonBracketDtoAlcsStateEnum = typeof PostseasonBracketDtoAlcsStateEnum[keyof typeof PostseasonBracketDtoAlcsStateEnum];
 
+/**
+ * null until MLB names one.
+ * @export
+ * @interface PostseasonBracketDtoWsMvp
+ */
+export interface PostseasonBracketDtoWsMvp {
+    /**
+     * 
+     * @type {string}
+     * @memberof PostseasonBracketDtoWsMvp
+     */
+    'name': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof PostseasonBracketDtoWsMvp
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof PostseasonBracketDtoWsMvp
+     */
+    'pos'?: string | null;
+}
 /**
  * 
  * @export
@@ -4377,6 +4627,31 @@ export interface PostseasonGameSideDto {
 /**
  * 
  * @export
+ * @interface PostseasonMvpDto
+ */
+export interface PostseasonMvpDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof PostseasonMvpDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof PostseasonMvpDto
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof PostseasonMvpDto
+     */
+    'pos'?: string | null;
+}
+/**
+ * 
+ * @export
  * @interface PostseasonProbablesDto
  */
 export interface PostseasonProbablesDto {
@@ -4491,6 +4766,12 @@ export interface PostseasonResponseDtoBracket {
      * @memberof PostseasonResponseDtoBracket
      */
     'nlwc': Array<PostseasonSeriesDto>;
+    /**
+     * 
+     * @type {PostseasonBracketDtoWsMvp}
+     * @memberof PostseasonResponseDtoBracket
+     */
+    'wsMvp'?: PostseasonBracketDtoWsMvp | null;
 }
 /**
  * 
@@ -5583,6 +5864,107 @@ export interface TeamTransactionsDto {
     'totalMoves': number;
 }
 /**
+ * Team endpoint only, relative to :teamId
+ * @export
+ * @enum {string}
+ */
+
+export const TransactionDirection = {
+    In: 'in',
+    Out: 'out',
+    None: 'none'
+} as const;
+
+export type TransactionDirection = typeof TransactionDirection[keyof typeof TransactionDirection];
+
+
+/**
+ * 
+ * @export
+ * @interface TransactionDto
+ */
+export interface TransactionDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionDto
+     */
+    'id': string;
+    /**
+     * ISO date: MLB\'s effectiveDate (its `date` when absent)
+     * @type {string}
+     * @memberof TransactionDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {TransactionType}
+     * @memberof TransactionDto
+     */
+    'type': TransactionType;
+    /**
+     * 
+     * @type {TransactionPlayerDto}
+     * @memberof TransactionDto
+     */
+    'player': TransactionPlayerDto;
+    /**
+     * 
+     * @type {TransactionDtoFromTeam}
+     * @memberof TransactionDto
+     */
+    'fromTeam': TransactionDtoFromTeam | null;
+    /**
+     * 
+     * @type {TransactionDtoFromTeam}
+     * @memberof TransactionDto
+     */
+    'toTeam': TransactionDtoFromTeam | null;
+    /**
+     * Team endpoint only, relative to :teamId
+     * @type {TransactionDirection}
+     * @memberof TransactionDto
+     */
+    'direction'?: TransactionDirection;
+    /**
+     * MLB\'s sentence, verbatim
+     * @type {string}
+     * @memberof TransactionDto
+     */
+    'description': string;
+    /**
+     * a substring of description for the UI to bold
+     * @type {string}
+     * @memberof TransactionDto
+     */
+    'emphasis': string | null;
+}
+/**
+ * 
+ * @export
+ * @interface TransactionDtoFromTeam
+ */
+export interface TransactionDtoFromTeam {
+    /**
+     * MLB parent club id
+     * @type {number}
+     * @memberof TransactionDtoFromTeam
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionDtoFromTeam
+     */
+    'abbr': string;
+    /**
+     * the level the player moved from / to; null if unknown
+     * @type {Level}
+     * @memberof TransactionDtoFromTeam
+     */
+    'level': Level | null;
+}
+/**
  * 
  * @export
  * @interface TransactionEntryDto
@@ -5652,6 +6034,98 @@ export const TransactionEntryDtoDirectionEnum = {
 } as const;
 
 export type TransactionEntryDtoDirectionEnum = typeof TransactionEntryDtoDirectionEnum[keyof typeof TransactionEntryDtoDirectionEnum];
+
+/**
+ * 
+ * @export
+ * @interface TransactionListDto
+ */
+export interface TransactionListDto {
+    /**
+     * 
+     * @type {Array<TransactionDto>}
+     * @memberof TransactionListDto
+     */
+    'items': Array<TransactionDto>;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionListDto
+     */
+    'nextCursor': string | null;
+}
+/**
+ * 
+ * @export
+ * @interface TransactionPlayerDto
+ */
+export interface TransactionPlayerDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof TransactionPlayerDto
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionPlayerDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionPlayerDto
+     */
+    'pos': string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionPlayerDto
+     */
+    'number': string | null;
+}
+/**
+ * 
+ * @export
+ * @interface TransactionTeamDto
+ */
+export interface TransactionTeamDto {
+    /**
+     * MLB parent club id
+     * @type {number}
+     * @memberof TransactionTeamDto
+     */
+    'id': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof TransactionTeamDto
+     */
+    'abbr': string;
+    /**
+     * the level the player moved from / to; null if unknown
+     * @type {Level}
+     * @memberof TransactionTeamDto
+     */
+    'level': Level | null;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const TransactionType = {
+    Trade: 'trade',
+    Signing: 'signing',
+    Roster: 'roster',
+    Updown: 'updown',
+    Injury: 'injury'
+} as const;
+
+export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
+
 
 /**
  * 
@@ -5785,6 +6259,31 @@ export const UpcomingStatusDtoLinkEnum = {
 
 export type UpcomingStatusDtoLinkEnum = typeof UpcomingStatusDtoLinkEnum[keyof typeof UpcomingStatusDtoLinkEnum];
 
+/**
+ * 
+ * @export
+ * @interface UpdateLockoutDto
+ */
+export interface UpdateLockoutDto {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof UpdateLockoutDto
+     */
+    'active': boolean;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateLockoutDto
+     */
+    'since'?: string | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpdateLockoutDto
+     */
+    'endedAt'?: string | null;
+}
 /**
  * 
  * @export
@@ -6683,13 +7182,14 @@ export const GamesApiAxiosParamCreator = function (configuration?: Configuration
         },
         /**
          * 
-         * @summary Full regular-season schedule for a team
+         * @summary Full regular-season schedule for a team (plus its postseason games with postseason=true)
          * @param {string} teamId 
          * @param {string} [season] 
+         * @param {string} [postseason] true &#x3D; the team\&#39;s postseason games too, in date order (for last-N windows)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        gamesSeasonSchedule: async (teamId: string, season?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+        gamesSeasonSchedule: async (teamId: string, season?: string, postseason?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
             // verify required parameter 'teamId' is not null or undefined
             assertParamExists('gamesSeasonSchedule', 'teamId', teamId)
             const localVarPath = `/games/season`;
@@ -6710,6 +7210,10 @@ export const GamesApiAxiosParamCreator = function (configuration?: Configuration
 
             if (season !== undefined) {
                 localVarQueryParameter['season'] = season;
+            }
+
+            if (postseason !== undefined) {
+                localVarQueryParameter['postseason'] = postseason;
             }
 
 
@@ -6873,14 +7377,15 @@ export const GamesApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
-         * @summary Full regular-season schedule for a team
+         * @summary Full regular-season schedule for a team (plus its postseason games with postseason=true)
          * @param {string} teamId 
          * @param {string} [season] 
+         * @param {string} [postseason] true &#x3D; the team\&#39;s postseason games too, in date order (for last-N windows)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        async gamesSeasonSchedule(teamId: string, season?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SeasonGameDto>>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.gamesSeasonSchedule(teamId, season, options);
+        async gamesSeasonSchedule(teamId: string, season?: string, postseason?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<SeasonGameDto>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.gamesSeasonSchedule(teamId, season, postseason, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -6977,14 +7482,15 @@ export const GamesApiFactory = function (configuration?: Configuration, basePath
         },
         /**
          * 
-         * @summary Full regular-season schedule for a team
+         * @summary Full regular-season schedule for a team (plus its postseason games with postseason=true)
          * @param {string} teamId 
          * @param {string} [season] 
+         * @param {string} [postseason] true &#x3D; the team\&#39;s postseason games too, in date order (for last-N windows)
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
-        gamesSeasonSchedule(teamId: string, season?: string, options?: any): AxiosPromise<Array<SeasonGameDto>> {
-            return localVarFp.gamesSeasonSchedule(teamId, season, options).then((request) => request(axios, basePath));
+        gamesSeasonSchedule(teamId: string, season?: string, postseason?: string, options?: any): AxiosPromise<Array<SeasonGameDto>> {
+            return localVarFp.gamesSeasonSchedule(teamId, season, postseason, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -7090,15 +7596,16 @@ export class GamesApi extends BaseAPI {
 
     /**
      * 
-     * @summary Full regular-season schedule for a team
+     * @summary Full regular-season schedule for a team (plus its postseason games with postseason=true)
      * @param {string} teamId 
      * @param {string} [season] 
+     * @param {string} [postseason] true &#x3D; the team\&#39;s postseason games too, in date order (for last-N windows)
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
      * @memberof GamesApi
      */
-    public gamesSeasonSchedule(teamId: string, season?: string, options?: AxiosRequestConfig) {
-        return GamesApiFp(this.configuration).gamesSeasonSchedule(teamId, season, options).then((request) => request(this.axios, this.basePath));
+    public gamesSeasonSchedule(teamId: string, season?: string, postseason?: string, options?: AxiosRequestConfig) {
+        return GamesApiFp(this.configuration).gamesSeasonSchedule(teamId, season, postseason, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -7948,6 +8455,183 @@ export class LeadersApi extends BaseAPI {
      */
     public leadersGetLeagueLeaders(season?: string, league?: string, teamId?: string, options?: AxiosRequestConfig) {
         return LeadersApiFp(this.configuration).leadersGetLeagueLeaders(season, league, teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+/**
+ * LeagueApi - axios parameter creator
+ * @export
+ */
+export const LeagueApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueGetStatus: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/league/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.
+         * @param {string} xAdminKey 
+         * @param {UpdateLockoutDto} updateLockoutDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueSetLockout: async (xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('leagueSetLockout', 'xAdminKey', xAdminKey)
+            // verify required parameter 'updateLockoutDto' is not null or undefined
+            assertParamExists('leagueSetLockout', 'updateLockoutDto', updateLockoutDto)
+            const localVarPath = `/league/lockout`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(updateLockoutDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * LeagueApi - functional programming interface
+ * @export
+ */
+export const LeagueApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = LeagueApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async leagueGetStatus(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeagueStatusDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.leagueGetStatus(options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.
+         * @param {string} xAdminKey 
+         * @param {UpdateLockoutDto} updateLockoutDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeagueStatusDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.leagueSetLockout(xAdminKey, updateLockoutDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+    }
+};
+
+/**
+ * LeagueApi - factory interface
+ * @export
+ */
+export const LeagueApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = LeagueApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueGetStatus(options?: any): AxiosPromise<LeagueStatusDto> {
+            return localVarFp.leagueGetStatus(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.
+         * @param {string} xAdminKey 
+         * @param {UpdateLockoutDto} updateLockoutDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: any): AxiosPromise<LeagueStatusDto> {
+            return localVarFp.leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * LeagueApi - object-oriented interface
+ * @export
+ * @class LeagueApi
+ * @extends {BaseAPI}
+ */
+export class LeagueApi extends BaseAPI {
+    /**
+     * 
+     * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public leagueGetStatus(options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).leagueGetStatus(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.
+     * @param {string} xAdminKey 
+     * @param {UpdateLockoutDto} updateLockoutDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 
@@ -8966,6 +9650,318 @@ export class TeamsApi extends BaseAPI {
      */
     public teamsGetTransactions(teamId: number, options?: AxiosRequestConfig) {
         return TeamsApiFp(this.configuration).teamsGetTransactions(teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+}
+
+
+/**
+ * TransactionsApi - axios parameter creator
+ * @export
+ */
+export const TransactionsApiAxiosParamCreator = function (configuration?: Configuration) {
+    return {
+        /**
+         * 
+         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetInjuredList: async (teamId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('transactionsGetInjuredList', 'teamId', teamId)
+            const localVarPath = `/team/{teamId}/injured-list`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
+         * @param {string} [from] YYYY-MM-DD
+         * @param {string} [to] YYYY-MM-DD
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {boolean} [mlbOnly] 
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetLeague: async (from?: string, to?: string, types?: string, mlbOnly?: boolean, limit?: number, cursor?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/transactions`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (from !== undefined) {
+                localVarQueryParameter['from'] = from;
+            }
+
+            if (to !== undefined) {
+                localVarQueryParameter['to'] = to;
+            }
+
+            if (types !== undefined) {
+                localVarQueryParameter['types'] = types;
+            }
+
+            if (mlbOnly !== undefined) {
+                localVarQueryParameter['mlbOnly'] = mlbOnly;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
+         * @param {number} teamId 
+         * @param {number} [season] 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetTeam: async (teamId: number, season?: number, types?: string, limit?: number, cursor?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('transactionsGetTeam', 'teamId', teamId)
+            const localVarPath = `/team/{teamId}/transactions`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (season !== undefined) {
+                localVarQueryParameter['season'] = season;
+            }
+
+            if (types !== undefined) {
+                localVarQueryParameter['types'] = types;
+            }
+
+            if (limit !== undefined) {
+                localVarQueryParameter['limit'] = limit;
+            }
+
+            if (cursor !== undefined) {
+                localVarQueryParameter['cursor'] = cursor;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+    }
+};
+
+/**
+ * TransactionsApi - functional programming interface
+ * @export
+ */
+export const TransactionsApiFp = function(configuration?: Configuration) {
+    const localVarAxiosParamCreator = TransactionsApiAxiosParamCreator(configuration)
+    return {
+        /**
+         * 
+         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetInjuredList(teamId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InjuredListDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetInjuredList(teamId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
+         * @param {string} [from] YYYY-MM-DD
+         * @param {string} [to] YYYY-MM-DD
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {boolean} [mlbOnly] 
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetLeague(from?: string, to?: string, types?: string, mlbOnly?: boolean, limit?: number, cursor?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransactionListDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetLeague(from, to, types, mlbOnly, limit, cursor, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
+         * @param {number} teamId 
+         * @param {number} [season] 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetTeam(teamId: number, season?: number, types?: string, limit?: number, cursor?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransactionListDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetTeam(teamId, season, types, limit, cursor, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+    }
+};
+
+/**
+ * TransactionsApi - factory interface
+ * @export
+ */
+export const TransactionsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
+    const localVarFp = TransactionsApiFp(configuration)
+    return {
+        /**
+         * 
+         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetInjuredList(teamId: number, options?: any): AxiosPromise<InjuredListDto> {
+            return localVarFp.transactionsGetInjuredList(teamId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
+         * @param {string} [from] YYYY-MM-DD
+         * @param {string} [to] YYYY-MM-DD
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {boolean} [mlbOnly] 
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetLeague(from?: string, to?: string, types?: string, mlbOnly?: boolean, limit?: number, cursor?: string, options?: any): AxiosPromise<TransactionListDto> {
+            return localVarFp.transactionsGetLeague(from, to, types, mlbOnly, limit, cursor, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
+         * @param {number} teamId 
+         * @param {number} [season] 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {number} [limit] 
+         * @param {string} [cursor] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetTeam(teamId: number, season?: number, types?: string, limit?: number, cursor?: string, options?: any): AxiosPromise<TransactionListDto> {
+            return localVarFp.transactionsGetTeam(teamId, season, types, limit, cursor, options).then((request) => request(axios, basePath));
+        },
+    };
+};
+
+/**
+ * TransactionsApi - object-oriented interface
+ * @export
+ * @class TransactionsApi
+ * @extends {BaseAPI}
+ */
+export class TransactionsApi extends BaseAPI {
+    /**
+     * 
+     * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+     * @param {number} teamId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetInjuredList(teamId: number, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetInjuredList(teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
+     * @param {string} [from] YYYY-MM-DD
+     * @param {string} [to] YYYY-MM-DD
+     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+     * @param {boolean} [mlbOnly] 
+     * @param {number} [limit] 
+     * @param {string} [cursor] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetLeague(from?: string, to?: string, types?: string, mlbOnly?: boolean, limit?: number, cursor?: string, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetLeague(from, to, types, mlbOnly, limit, cursor, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
+     * @param {number} teamId 
+     * @param {number} [season] 
+     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+     * @param {number} [limit] 
+     * @param {string} [cursor] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetTeam(teamId: number, season?: number, types?: string, limit?: number, cursor?: string, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetTeam(teamId, season, types, limit, cursor, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

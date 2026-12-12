@@ -1,0 +1,6113 @@
+{
+ "people": [
+  {
+   "id": 553993,
+   "fullName": "Eugenio Suárez",
+   "primaryNumber": "28",
+   "primaryPosition": {
+    "code": "10",
+    "name": "Designated Hitter",
+    "type": "Hitter",
+    "abbreviation": "DH"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 113,
+      "name": "Cincinnati Reds",
+      "abbreviation": "CIN",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-02-03",
+     "endDate": "2026-10-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "17",
+     "team": {
+      "id": 416,
+      "name": "Louisville Bats",
+      "abbreviation": "LOU",
+      "parentOrgId": 113
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-20",
+     "endDate": "2026-05-21",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 136,
+      "name": "Seattle Mariners",
+      "abbreviation": "SEA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-07-31",
+     "endDate": "2025-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 109,
+      "name": "Arizona Diamondbacks",
+      "abbreviation": "AZ",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2023-11-22",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 592779,
+   "fullName": "Brock Stewart",
+   "primaryNumber": "41",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 119,
+      "name": "Los Angeles Dodgers",
+      "abbreviation": "LAD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-07-31",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 6482,
+      "name": "Ontario Tower Buzzers",
+      "abbreviation": "ONT",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-12",
+     "endDate": "2026-06-21",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 238,
+      "name": "Oklahoma City Comets",
+      "abbreviation": "OKC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-04-21",
+     "endDate": "2026-05-05",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "61",
+     "team": {
+      "id": 142,
+      "name": "Minnesota Twins",
+      "abbreviation": "MIN",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2023-04-25",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 605452,
+   "fullName": "Joe Ross",
+   "primaryNumber": "41",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 102,
+      "name": "Round Rock Express",
+      "abbreviation": "RR",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-07-03",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 2310,
+      "name": "Reno Aces",
+      "abbreviation": "RNO",
+      "parentOrgId": 109
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-04-07",
+     "endDate": "2026-05-18",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "20",
+     "team": {
+      "id": 451,
+      "name": "Iowa Cubs",
+      "abbreviation": "IOW",
+      "parentOrgId": 112
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-09-02",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 143,
+      "name": "Philadelphia Phillies",
+      "abbreviation": "PHI",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2024-12-23",
+     "endDate": "2025-08-26",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 1410,
+      "name": "Lehigh Valley IronPigs",
+      "abbreviation": "LHV",
+      "parentOrgId": 143
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-08-01",
+     "endDate": "2025-08-04",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 605483,
+   "fullName": "Blake Snell",
+   "primaryNumber": "7",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 119,
+      "name": "Los Angeles Dodgers",
+      "abbreviation": "LAD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2024-11-30",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "24",
+     "team": {
+      "id": 238,
+      "name": "Oklahoma City Comets",
+      "abbreviation": "OKC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-04",
+     "endDate": "2026-08-10",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 6482,
+      "name": "Ontario Tower Buzzers",
+      "abbreviation": "ONT",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-29",
+     "endDate": "2026-08-03",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 5427,
+      "name": "ACL Dodgers",
+      "abbreviation": "A-DOD",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-15",
+     "endDate": "2025-07-19",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 526,
+      "name": "Rancho Cucamonga Quakes",
+      "abbreviation": "RC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-10",
+     "endDate": "2025-07-14",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 615698,
+   "fullName": "Cal Quantrill",
+   "primaryNumber": "44",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 140,
+      "name": "Texas Rangers",
+      "abbreviation": "TEX",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-04-15",
+     "endDate": "2026-09-22",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 102,
+      "name": "Round Rock Express",
+      "abbreviation": "RR",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-02-01",
+     "endDate": "2026-04-14",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 411,
+      "name": "ACL Rangers",
+      "abbreviation": "A-RAN",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-09-07",
+     "endDate": "2025-09-09",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 144,
+      "name": "Atlanta Braves",
+      "abbreviation": "ATL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2025-08-21",
+     "endDate": "2025-09-04",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 146,
+      "name": "Miami Marlins",
+      "abbreviation": "MIA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-02-12",
+     "endDate": "2025-08-19",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 622780,
+   "fullName": "Angel Perdomo",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-12-02",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "45",
+     "team": {
+      "id": 673,
+      "name": "Aguilas de Mexicali",
+      "abbreviation": "MXC",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-06",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "26",
+     "team": {
+      "id": 447,
+      "name": "Algodoneros Union Laguna",
+      "abbreviation": "LAG",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-07-18",
+     "endDate": "2026-12-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 496,
+      "name": "Leones de Yucatan",
+      "abbreviation": "YUC",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-05-15",
+     "endDate": "2026-07-16",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "54",
+     "team": {
+      "id": 561,
+      "name": "Salt Lake Bees",
+      "abbreviation": "SL",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2025-11-29",
+     "endDate": "2026-05-04",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "59",
+     "team": {
+      "id": 672,
+      "name": "Tigres del Licey",
+      "abbreviation": "LIC",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-11-26",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "52",
+     "team": {
+      "id": 400,
+      "name": "Las Vegas Aviators",
+      "abbreviation": "LV",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-04-14",
+     "endDate": "2025-10-06",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 623211,
+   "fullName": "Huascar Brazobán",
+   "primaryNumber": "50",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "50",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-03",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-09-02",
+     "endDate": "2026-09-19",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 121,
+      "name": "New York Mets",
+      "abbreviation": "NYM",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-07-30",
+     "endDate": "2026-08-01",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 670,
+      "name": "Gigantes del Cibao",
+      "abbreviation": "GIG",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-11-24",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 552,
+      "name": "Syracuse Mets",
+      "abbreviation": "SYR",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-09-13",
+     "endDate": "2025-09-17",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 624512,
+   "fullName": "Reese McGuire",
+   "primaryNumber": "30",
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "30",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-03-22",
+     "endDate": "2026-04-27",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-04-27",
+     "endDate": "2026-04-27",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 556,
+      "name": "Nashville Sounds",
+      "abbreviation": "NAS",
+      "parentOrgId": 158
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-01-28",
+     "endDate": "2026-03-21",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "20",
+     "team": {
+      "id": 112,
+      "name": "Chicago Cubs",
+      "abbreviation": "CHC",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-05-25",
+     "endDate": "2025-11-21",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 624645,
+   "fullName": "Julian Leon",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "64",
+     "team": {
+      "id": 5482,
+      "name": "Algodoneros de Guasave",
+      "abbreviation": "GSV",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-22",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 4444,
+      "name": "Caliente de Durango",
+      "abbreviation": "DUR",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-26",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "74",
+     "team": {
+      "id": 496,
+      "name": "Leones de Yucatan",
+      "abbreviation": "YUC",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-04-22",
+     "endDate": "2026-05-24",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "74",
+     "team": {
+      "id": 6304,
+      "name": "Charros de Jalisco",
+      "abbreviation": "JAL",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-04-21",
+     "endDate": "2026-04-21",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "74",
+     "team": {
+      "id": 502,
+      "name": "Saraperos de Saltillo",
+      "abbreviation": "SLW",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-04-17",
+     "endDate": "2026-04-16",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "74",
+     "team": {
+      "id": 673,
+      "name": "Aguilas de Mexicali",
+      "abbreviation": "MXC",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-10-15",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 625643,
+   "fullName": "Reynaldo López",
+   "primaryNumber": "40",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 144,
+      "name": "Atlanta Braves",
+      "abbreviation": "ATL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2023-11-20",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 431,
+      "name": "Gwinnett Stripers",
+      "abbreviation": "GWN",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-23",
+     "endDate": "2026-09-08",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 630105,
+   "fullName": "Jake Cronenworth",
+   "primaryNumber": "9",
+   "primaryPosition": {
+    "code": "4",
+    "name": "Second Base",
+    "type": "Infielder",
+    "abbreviation": "2B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 135,
+      "name": "San Diego Padres",
+      "abbreviation": "SD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2019-12-06",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "2",
+     "team": {
+      "id": 4904,
+      "name": "El Paso Chihuahuas",
+      "abbreviation": "ELP",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-25",
+     "endDate": "2026-06-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 641487,
+   "fullName": "J.P. Crawford",
+   "primaryNumber": "3",
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "3",
+     "team": {
+      "id": 136,
+      "name": "Seattle Mariners",
+      "abbreviation": "SEA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2018-12-04",
+     "endDate": "2026-10-29",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "2",
+     "team": {
+      "id": 529,
+      "name": "Tacoma Rainiers",
+      "abbreviation": "TAC",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-20",
+     "endDate": "2026-08-24",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 641933,
+   "fullName": "Tyler O'Neill",
+   "primaryNumber": "9",
+   "primaryPosition": {
+    "code": "9",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "RF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 110,
+      "name": "Baltimore Orioles",
+      "abbreviation": "BAL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2024-12-10",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "13",
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-09-09",
+     "endDate": "2025-09-11",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 418,
+      "name": "Chesapeake Baysox",
+      "abbreviation": "CHE",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-09-07",
+     "endDate": "2025-09-08",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "55",
+     "team": {
+      "id": 488,
+      "name": "Aberdeen IronBirds",
+      "abbreviation": "ABD",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-22",
+     "endDate": "2025-06-23",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 642215,
+   "fullName": "Weston Wilson",
+   "primaryNumber": "31",
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 529,
+      "name": "Tacoma Rainiers",
+      "abbreviation": "TAC",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-11-02",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-06-12",
+     "endDate": "2026-06-12",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 143,
+      "name": "Philadelphia Phillies",
+      "abbreviation": "PHI",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2023-08-06",
+     "endDate": "2026-01-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 1410,
+      "name": "Lehigh Valley IronPigs",
+      "abbreviation": "LHV",
+      "parentOrgId": 143
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-19",
+     "endDate": "2025-07-18",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 646241,
+   "fullName": "Enmanuel De Jesus",
+   "primaryNumber": "37",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 116,
+      "name": "Detroit Tigers",
+      "abbreviation": "DET",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-03-10",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "45",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-09-05",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "45",
+     "team": {
+      "id": 696,
+      "name": "Navegantes del Magallanes",
+      "abbreviation": "MAG",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-01-07",
+     "endDate": "2026-02-04",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 660162,
+   "fullName": "Yoán Moncada",
+   "primaryNumber": "10",
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 451,
+      "name": "Iowa Cubs",
+      "abbreviation": "IOW",
+      "parentOrgId": 112
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-12-01",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "10",
+     "team": {
+      "id": 108,
+      "name": "Los Angeles Angels",
+      "abbreviation": "LAA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-02-02",
+     "endDate": "2026-10-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 404,
+      "name": "ACL Angels",
+      "abbreviation": "A-ANG",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-04",
+     "endDate": "2025-07-07",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 661531,
+   "fullName": "Brian Serven",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 400,
+      "name": "Las Vegas Aviators",
+      "abbreviation": "LV",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-20",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "11",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2024-12-13",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 663455,
+   "fullName": "Konnor Pilkington",
+   "primaryNumber": "92",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "46",
+     "team": {
+      "id": 534,
+      "name": "Rochester Red Wings",
+      "abbreviation": "ROC",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-07-02",
+     "endDate": "2026-08-05",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-02-07",
+     "endDate": "2026-06-24",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 663465,
+   "fullName": "Kolby Allard",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1410,
+      "name": "Lehigh Valley IronPigs",
+      "abbreviation": "LHV",
+      "parentOrgId": 143
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-06-18",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 445,
+      "name": "Columbus Clippers",
+      "abbreviation": "COL",
+      "parentOrgId": 114
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-05-20",
+     "endDate": "2026-06-15",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 663855,
+   "fullName": "Jordan Hicks",
+   "primaryNumber": "44",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "14",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-13",
+     "endDate": "2026-06-20",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "46",
+     "team": {
+      "id": 111,
+      "name": "Boston Red Sox",
+      "abbreviation": "BOS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-06-15",
+     "endDate": "2026-01-30",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "13",
+     "team": {
+      "id": 533,
+      "name": "Worcester Red Sox",
+      "abbreviation": "WOR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-22",
+     "endDate": "2025-06-29",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 137,
+      "name": "San Francisco Giants",
+      "abbreviation": "SF",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-01-18",
+     "endDate": "2025-06-13",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 664126,
+   "fullName": "Pete Fairbanks",
+   "primaryNumber": "28",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 138,
+      "name": "St. Louis Cardinals",
+      "abbreviation": "STL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-12-01",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 146,
+      "name": "Miami Marlins",
+      "abbreviation": "MIA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-12-28",
+     "endDate": "2026-10-29",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 139,
+      "name": "Tampa Bay Rays",
+      "abbreviation": "TB",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2019-07-13",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 668731,
+   "fullName": "Akil Baddoo",
+   "primaryNumber": "60",
+   "primaryPosition": {
+    "code": "7",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "LF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 134,
+      "name": "Pittsburgh Pirates",
+      "abbreviation": "PIT",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-02",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "25",
+     "team": {
+      "id": 158,
+      "name": "Milwaukee Brewers",
+      "abbreviation": "MIL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-12-11",
+     "endDate": "2026-10-31",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "58",
+     "team": {
+      "id": 556,
+      "name": "Nashville Sounds",
+      "abbreviation": "NAS",
+      "parentOrgId": 158
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-24",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 406,
+      "name": "ACL Brewers",
+      "abbreviation": "A-BRW",
+      "parentOrgId": 158
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-22",
+     "endDate": "2026-07-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "3",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-06-10",
+     "endDate": "2025-10-14",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 669087,
+   "fullName": "Sam Huff",
+   "primaryNumber": "31",
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "35",
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-08-01",
+     "endDate": "2026-09-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 105,
+      "name": "Sacramento River Cats",
+      "abbreviation": "SAC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-06-07",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 476,
+      "name": "San Jose Giants",
+      "abbreviation": "SJ",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-18",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 408,
+      "name": "ACL Giants",
+      "abbreviation": "A-GIA",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-05",
+     "endDate": "2025-07-17",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 669289,
+   "fullName": "Santiago Espinal",
+   "primaryNumber": "5",
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 667,
+      "name": "Aguilas Cibaenas",
+      "abbreviation": "AGU",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-17",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "16",
+     "team": {
+      "id": 2310,
+      "name": "Reno Aces",
+      "abbreviation": "RNO",
+      "parentOrgId": 109
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-08-20",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "72",
+     "team": {
+      "id": 102,
+      "name": "Round Rock Express",
+      "abbreviation": "RR",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-07-02",
+     "endDate": "2026-07-28",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 238,
+      "name": "Oklahoma City Comets",
+      "abbreviation": "OKC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-06-18",
+     "endDate": "2026-06-18",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 416,
+      "name": "Louisville Bats",
+      "abbreviation": "LOU",
+      "parentOrgId": 113
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-10-31",
+     "endDate": "2025-11-01",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 669372,
+   "fullName": "J.T. Ginn",
+   "primaryNumber": "35",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "35",
+     "team": {
+      "id": 133,
+      "name": "Athletics",
+      "abbreviation": "ATH",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2024-08-20",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 400,
+      "name": "Las Vegas Aviators",
+      "abbreviation": "LV",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-05",
+     "endDate": "2025-06-15",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 670183,
+   "fullName": "Garrett Acton",
+   "primaryNumber": "50",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "50",
+     "team": {
+      "id": 142,
+      "name": "Minnesota Twins",
+      "abbreviation": "MIN",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-04-02",
+     "endDate": "2026-12-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "26",
+     "team": {
+      "id": 1960,
+      "name": "St. Paul Saints",
+      "abbreviation": "STP",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-09-07",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 509,
+      "name": "Fort Myers Mighty Mussels",
+      "abbreviation": "FTM",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-18",
+     "endDate": "2026-07-21",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "78",
+     "team": {
+      "id": 474,
+      "name": "FCL Twins",
+      "abbreviation": "F-TWI",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-14",
+     "endDate": "2026-07-17",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 146,
+      "name": "Miami Marlins",
+      "abbreviation": "MIA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-02-03",
+     "endDate": "2026-03-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "18",
+     "team": {
+      "id": 564,
+      "name": "Jacksonville Jumbo Shrimp",
+      "abbreviation": "JAX",
+      "parentOrgId": 146
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-03-16",
+     "endDate": "2026-03-29",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "52",
+     "team": {
+      "id": 115,
+      "name": "Colorado Rockies",
+      "abbreviation": "COL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-11-06",
+     "endDate": "2026-02-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "54",
+     "team": {
+      "id": 139,
+      "name": "Tampa Bay Rays",
+      "abbreviation": "TB",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-09-13",
+     "endDate": "2025-11-04",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "66",
+     "team": {
+      "id": 234,
+      "name": "Durham Bulls",
+      "abbreviation": "DUR",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-09-15",
+     "endDate": "2025-09-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 671289,
+   "fullName": "Tyler Freeman",
+   "primaryNumber": "68",
+   "primaryPosition": {
+    "code": "9",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "RF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 431,
+      "name": "Gwinnett Stripers",
+      "abbreviation": "GWN",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-13",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "20",
+     "team": {
+      "id": 342,
+      "name": "Albuquerque Isotopes",
+      "abbreviation": "ABQ",
+      "parentOrgId": 115
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-09-05",
+     "endDate": "2026-10-15",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 672279,
+   "fullName": "Michael Siani",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "8",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "CF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "14",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-08-14",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "19",
+     "team": {
+      "id": 493,
+      "name": "Frederick Keys",
+      "abbreviation": "FRE",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-07-31",
+     "endDate": "2026-08-03",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-06-25",
+     "endDate": "2026-07-30",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 418,
+      "name": "Chesapeake Baysox",
+      "abbreviation": "CHE",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-24",
+     "endDate": "2026-05-26",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "27",
+     "team": {
+      "id": 119,
+      "name": "Los Angeles Dodgers",
+      "abbreviation": "LAD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2026-02-03",
+     "endDate": "2026-05-16",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "8",
+     "team": {
+      "id": 238,
+      "name": "Oklahoma City Comets",
+      "abbreviation": "OKC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-03-16",
+     "endDate": "2026-05-11",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 147,
+      "name": "New York Yankees",
+      "abbreviation": "NYY",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2026-01-23",
+     "endDate": "2026-02-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 144,
+      "name": "Atlanta Braves",
+      "abbreviation": "ATL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-11-06",
+     "endDate": "2025-12-10",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 138,
+      "name": "St. Louis Cardinals",
+      "abbreviation": "STL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2023-09-02",
+     "endDate": "2025-11-04",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "11",
+     "team": {
+      "id": 235,
+      "name": "Memphis Redbirds",
+      "abbreviation": "MEM",
+      "parentOrgId": 138
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-14",
+     "endDate": "2025-09-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 672841,
+   "fullName": "Carlos Vargas",
+   "primaryNumber": "54",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "98",
+     "team": {
+      "id": 672,
+      "name": "Tigres del Licey",
+      "abbreviation": "LIC",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-04",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "54",
+     "team": {
+      "id": 136,
+      "name": "Seattle Mariners",
+      "abbreviation": "SEA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2023-11-22",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "34",
+     "team": {
+      "id": 529,
+      "name": "Tacoma Rainiers",
+      "abbreviation": "TAC",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-11",
+     "endDate": "2026-08-20",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "34",
+     "team": {
+      "id": 403,
+      "name": "Everett AquaSox",
+      "abbreviation": "EVE",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-08",
+     "endDate": "2026-08-10",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 675512,
+   "fullName": "Troy Melton",
+   "primaryNumber": "52",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "52",
+     "team": {
+      "id": 116,
+      "name": "Detroit Tigers",
+      "abbreviation": "DET",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-07-23",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "52",
+     "team": {
+      "id": 570,
+      "name": "Lakeland Flying Tigers",
+      "abbreviation": "LAK",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-19",
+     "endDate": "2026-05-23",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "50",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-13",
+     "endDate": "2026-05-18",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "21",
+     "team": {
+      "id": 106,
+      "name": "Erie SeaWolves",
+      "abbreviation": "ERI",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-03-30",
+     "endDate": "2025-06-04",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 675961,
+   "fullName": "Alika Williams",
+   "primaryNumber": "12",
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 133,
+      "name": "Athletics",
+      "abbreviation": "ATH",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-16",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 400,
+      "name": "Las Vegas Aviators",
+      "abbreviation": "LV",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-06-21",
+     "endDate": "2026-06-24",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "4",
+     "team": {
+      "id": 484,
+      "name": "Indianapolis Indians",
+      "abbreviation": "IND",
+      "parentOrgId": 134
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-18",
+     "endDate": "2026-05-15",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 134,
+      "name": "Pittsburgh Pirates",
+      "abbreviation": "PIT",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-02-03",
+     "endDate": "2026-05-14",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 676249,
+   "fullName": "Adisyn Coffey",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 234,
+      "name": "Durham Bulls",
+      "abbreviation": "DUR",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-20",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "33",
+     "team": {
+      "id": 698,
+      "name": "Tiburones de La Guaira",
+      "abbreviation": "LAG",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-17",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "15",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-03-27",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 247,
+      "name": "Birmingham Barons",
+      "abbreviation": "BIR",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-08-05",
+     "endDate": "2026-03-26",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 670,
+      "name": "Gigantes del Cibao",
+      "abbreviation": "GIG",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-12-30",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 580,
+      "name": "Winston-Salem Dash",
+      "abbreviation": "WS",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-07-03",
+     "endDate": "2025-07-05",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 676477,
+   "fullName": "Garrett Whitlock",
+   "primaryNumber": "22",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 111,
+      "name": "Boston Red Sox",
+      "abbreviation": "BOS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2020-12-10",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 533,
+      "name": "Worcester Red Sox",
+      "abbreviation": "WOR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-06",
+     "endDate": "2026-06-08",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 676724,
+   "fullName": "Jared Young",
+   "primaryNumber": "33",
+   "primaryPosition": {
+    "code": "3",
+    "name": "First Base",
+    "type": "Infielder",
+    "abbreviation": "1B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "33",
+     "team": {
+      "id": 121,
+      "name": "New York Mets",
+      "abbreviation": "NYM",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2024-12-17",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 552,
+      "name": "Syracuse Mets",
+      "abbreviation": "SYR",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-19",
+     "endDate": "2026-05-25",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 507,
+      "name": "St. Lucie Mets",
+      "abbreviation": "SLU",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-15",
+     "endDate": "2026-05-18",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 680686,
+   "fullName": "Josiah Gray",
+   "primaryNumber": "40",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 120,
+      "name": "Washington Nationals",
+      "abbreviation": "WSH",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2021-07-30",
+     "endDate": "2026-11-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "39",
+     "team": {
+      "id": 534,
+      "name": "Rochester Red Wings",
+      "abbreviation": "ROC",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-09-09",
+     "endDate": "2026-09-16",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "17",
+     "team": {
+      "id": 547,
+      "name": "Harrisburg Senators",
+      "abbreviation": "HBG",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-09-02",
+     "endDate": "2026-09-08",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 426,
+      "name": "Wilmington Blue Rocks",
+      "abbreviation": "WIL",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-25",
+     "endDate": "2026-09-01",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "25",
+     "team": {
+      "id": 436,
+      "name": "Fredericksburg Nationals",
+      "abbreviation": "FBG",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-18",
+     "endDate": "2026-08-24",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 680718,
+   "fullName": "Addison Barger",
+   "primaryNumber": "47",
+   "primaryPosition": {
+    "code": "9",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "RF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 141,
+      "name": "Toronto Blue Jays",
+      "abbreviation": "TOR",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2022-11-15",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "13",
+     "team": {
+      "id": 424,
+      "name": "Dunedin Blue Jays",
+      "abbreviation": "DUN",
+      "parentOrgId": 141
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-05-03",
+     "endDate": "2026-05-08",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 681857,
+   "fullName": "Reese Olson",
+   "primaryNumber": "45",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "45",
+     "team": {
+      "id": 116,
+      "name": "Detroit Tigers",
+      "abbreviation": "DET",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2022-11-15",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 512,
+      "name": "Toledo Mud Hens",
+      "abbreviation": "TOL",
+      "parentOrgId": 116
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-14",
+     "endDate": "2025-07-03",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 682064,
+   "fullName": "Steffon Moore",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "19",
+     "team": {
+      "id": 498,
+      "name": "Chattanooga Lookouts",
+      "abbreviation": "CHA",
+      "parentOrgId": 113
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-06-09",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 6483,
+      "name": "Jaguares de Nayarit",
+      "abbreviation": "NAY",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "RES",
+      "description": "Reserve List (Minors)"
+     },
+     "startDate": "2025-10-14",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "13",
+     "team": {
+      "id": 4068,
+      "name": "Perth Heat",
+      "abbreviation": "PER",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-01-02",
+     "endDate": "2025-11-07",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 682617,
+   "fullName": "Marco Luciano",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 147,
+      "name": "New York Yankees",
+      "abbreviation": "NYY",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-02",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "39",
+     "team": {
+      "id": 669,
+      "name": "Estrellas Orientales",
+      "abbreviation": "EST",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-16",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 531,
+      "name": "Scranton/Wilkes-Barre RailRiders",
+      "abbreviation": "SWB",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-08",
+     "endDate": "2026-11-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "8",
+     "team": {
+      "id": 1956,
+      "name": "Somerset Patriots",
+      "abbreviation": "SOM",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-23",
+     "endDate": "2026-05-07",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 110,
+      "name": "Baltimore Orioles",
+      "abbreviation": "BAL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2026-01-07",
+     "endDate": "2026-01-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "36",
+     "team": {
+      "id": 134,
+      "name": "Pittsburgh Pirates",
+      "abbreviation": "PIT",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2025-12-05",
+     "endDate": "2026-01-05",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 137,
+      "name": "San Francisco Giants",
+      "abbreviation": "SF",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2022-11-15",
+     "endDate": "2025-12-03",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "35",
+     "team": {
+      "id": 668,
+      "name": "Toros del Este",
+      "abbreviation": "TOR",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-10-15",
+     "endDate": "2025-12-03",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "2",
+     "team": {
+      "id": 105,
+      "name": "Sacramento River Cats",
+      "abbreviation": "SAC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-03-05",
+     "endDate": "2025-09-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 682868,
+   "fullName": "Bryan Ramos",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1410,
+      "name": "Lehigh Valley IronPigs",
+      "abbreviation": "LHV",
+      "parentOrgId": 143
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-13",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "15",
+     "team": {
+      "id": 568,
+      "name": "Norfolk Tides",
+      "abbreviation": "NOR",
+      "parentOrgId": 110
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-03-26",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "67",
+     "team": {
+      "id": 110,
+      "name": "Baltimore Orioles",
+      "abbreviation": "BAL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-20",
+     "endDate": "2026-03-24",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 138,
+      "name": "St. Louis Cardinals",
+      "abbreviation": "STL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2026-02-06",
+     "endDate": "2026-02-18",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-05-04",
+     "endDate": "2026-01-30",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "44",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-09-10",
+     "endDate": "2025-09-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 682897,
+   "fullName": "Steven Pérez",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 235,
+      "name": "Memphis Redbirds",
+      "abbreviation": "MEM",
+      "parentOrgId": 138
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-20",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "88",
+     "team": {
+      "id": 695,
+      "name": "Leones del Caracas",
+      "abbreviation": "CAR",
+      "parentOrgId": 138
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-27",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "16",
+     "team": {
+      "id": 445,
+      "name": "Columbus Clippers",
+      "abbreviation": "COL",
+      "parentOrgId": 114
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-03-27",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "16",
+     "team": {
+      "id": 402,
+      "name": "Akron RubberDucks",
+      "abbreviation": "AKR",
+      "parentOrgId": 114
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-05-24",
+     "endDate": "2026-03-26",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 683568,
+   "fullName": "Jairo Iriarte",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 445,
+      "name": "Columbus Clippers",
+      "abbreviation": "COL",
+      "parentOrgId": 114
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-23",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 114,
+      "name": "Cleveland Guardians",
+      "abbreviation": "CLE",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "NRI",
+      "description": "Non-Roster Invitee"
+     },
+     "startDate": "2026-11-23",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-06-02",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "38",
+     "team": {
+      "id": 247,
+      "name": "Birmingham Barons",
+      "abbreviation": "BIR",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-27",
+     "endDate": "2026-06-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "55",
+     "team": {
+      "id": 698,
+      "name": "Tiburones de La Guaira",
+      "abbreviation": "LAG",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-12-02",
+     "endDate": "2026-02-04",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "8",
+     "team": {
+      "id": 1997,
+      "name": "ACL White Sox",
+      "abbreviation": "A-WSX",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-05-12",
+     "endDate": "2025-06-02",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 685112,
+   "fullName": "Zach McCambley",
+   "primaryNumber": "62",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "62",
+     "team": {
+      "id": 113,
+      "name": "Cincinnati Reds",
+      "abbreviation": "CIN",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-06-02",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "62",
+     "team": {
+      "id": 416,
+      "name": "Louisville Bats",
+      "abbreviation": "LOU",
+      "parentOrgId": 113
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-08-18",
+     "endDate": "2026-09-18",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 564,
+      "name": "Jacksonville Jumbo Shrimp",
+      "abbreviation": "JAX",
+      "parentOrgId": 146
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-03-22",
+     "endDate": "2026-05-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 146,
+      "name": "Miami Marlins",
+      "abbreviation": "MIA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-03-22",
+     "endDate": "2026-05-19",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "39",
+     "team": {
+      "id": 143,
+      "name": "Philadelphia Phillies",
+      "abbreviation": "PHI",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-12-10",
+     "endDate": "2026-03-21",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 685133,
+   "fullName": "Wade Meckler",
+   "primaryNumber": "53",
+   "primaryPosition": {
+    "code": "7",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "LF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "53",
+     "team": {
+      "id": 108,
+      "name": "Los Angeles Angels",
+      "abbreviation": "LAA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-22",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 526,
+      "name": "Rancho Cucamonga Quakes",
+      "abbreviation": "RC",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-08-26",
+     "endDate": "2026-08-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 559,
+      "name": "Rocket City Trash Pandas",
+      "abbreviation": "RCT",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-04-07",
+     "endDate": "2026-05-21",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "1",
+     "team": {
+      "id": 561,
+      "name": "Salt Lake Bees",
+      "abbreviation": "SL",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-02-02",
+     "endDate": "2026-04-06",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "53",
+     "team": {
+      "id": 137,
+      "name": "San Francisco Giants",
+      "abbreviation": "SF",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2023-08-14",
+     "endDate": "2026-01-05",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 105,
+      "name": "Sacramento River Cats",
+      "abbreviation": "SAC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-03-21",
+     "endDate": "2025-09-28",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 685314,
+   "fullName": "Andrew Saalfrank",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 2310,
+      "name": "Reno Aces",
+      "abbreviation": "RNO",
+      "parentOrgId": 109
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-30",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "27",
+     "team": {
+      "id": 109,
+      "name": "Arizona Diamondbacks",
+      "abbreviation": "AZ",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2023-09-04",
+     "endDate": "2026-11-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "53",
+     "team": {
+      "id": 1991,
+      "name": "ACL D-backs",
+      "abbreviation": "A-DBA",
+      "parentOrgId": 109
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-05",
+     "endDate": "2025-06-09",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 687062,
+   "fullName": "Ramsey David",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "20",
+     "team": {
+      "id": 482,
+      "name": "Corpus Christi Hooks",
+      "abbreviation": "CC",
+      "parentOrgId": 117
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-08-19",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 573,
+      "name": "Asheville Tourists",
+      "abbreviation": "ASH",
+      "parentOrgId": 117
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-26",
+     "endDate": "2025-08-18",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "11",
+     "team": {
+      "id": 3712,
+      "name": "Fayetteville Woodpeckers",
+      "abbreviation": "FAY",
+      "parentOrgId": 117
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-08-16",
+     "endDate": "2025-06-25",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 687093,
+   "fullName": "Vaughn Grissom",
+   "primaryNumber": "5",
+   "primaryPosition": {
+    "code": "3",
+    "name": "First Base",
+    "type": "Infielder",
+    "abbreviation": "1B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 108,
+      "name": "Los Angeles Angels",
+      "abbreviation": "LAA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-12-09",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 561,
+      "name": "Salt Lake Bees",
+      "abbreviation": "SL",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-16",
+     "endDate": "2026-06-16",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "17",
+     "team": {
+      "id": 526,
+      "name": "Rancho Cucamonga Quakes",
+      "abbreviation": "RC",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-14",
+     "endDate": "2026-06-15",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 111,
+      "name": "Boston Red Sox",
+      "abbreviation": "BOS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2023-12-30",
+     "endDate": "2025-12-07",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 533,
+      "name": "Worcester Red Sox",
+      "abbreviation": "WOR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-03-19",
+     "endDate": "2025-09-08",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 687148,
+   "fullName": "Adam Fogel",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "O",
+    "name": "Outfield",
+    "type": "Outfielder",
+    "abbreviation": "OF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "38",
+     "team": {
+      "id": 247,
+      "name": "Birmingham Barons",
+      "abbreviation": "BIR",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-04-02",
+     "endDate": "2026-07-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "20",
+     "team": {
+      "id": 1997,
+      "name": "ACL White Sox",
+      "abbreviation": "A-WSX",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-13",
+     "endDate": "2026-07-19",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 687957,
+   "fullName": "Dustin Harris",
+   "primaryNumber": "29",
+   "primaryPosition": {
+    "code": "7",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "LF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 135,
+      "name": "San Diego Padres",
+      "abbreviation": "SD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-24",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 4904,
+      "name": "El Paso Chihuahuas",
+      "abbreviation": "ELP",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-08-07",
+     "endDate": "2026-08-23",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "10",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-05-12",
+     "endDate": "2026-07-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 5434,
+      "name": "Sugar Land Space Cowboys",
+      "abbreviation": "SUG",
+      "parentOrgId": 117
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-05-08",
+     "endDate": "2026-05-08",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "CL",
+      "description": "Claimed"
+     },
+     "startDate": "2026-04-07",
+     "endDate": "2026-04-16",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 102,
+      "name": "Round Rock Express",
+      "abbreviation": "RR",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-11-05",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 689017,
+   "fullName": "Landon Knack",
+   "primaryNumber": "96",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "96",
+     "team": {
+      "id": 119,
+      "name": "Los Angeles Dodgers",
+      "abbreviation": "LAD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2023-11-14",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "31",
+     "team": {
+      "id": 238,
+      "name": "Oklahoma City Comets",
+      "abbreviation": "OKC",
+      "parentOrgId": 119
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-09-18",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 689818,
+   "fullName": "David Sandlin",
+   "primaryNumber": "54",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "54",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "37",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-08-08",
+     "endDate": "2026-09-12",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "23",
+     "team": {
+      "id": 580,
+      "name": "Winston-Salem Dash",
+      "abbreviation": "WS",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-04-21",
+     "endDate": "2026-05-02",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 111,
+      "name": "Boston Red Sox",
+      "abbreviation": "BOS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-11-18",
+     "endDate": "2026-01-30",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "38",
+     "team": {
+      "id": 533,
+      "name": "Worcester Red Sox",
+      "abbreviation": "WOR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-07-29",
+     "endDate": "2025-11-17",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "43",
+     "team": {
+      "id": 546,
+      "name": "Portland Sea Dogs",
+      "abbreviation": "POR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-07-23",
+     "endDate": "2025-07-28",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 692013,
+   "fullName": "Henry Baez",
+   "primaryNumber": "76",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 400,
+      "name": "Las Vegas Aviators",
+      "abbreviation": "LV",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-10-29",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "49",
+     "team": {
+      "id": 237,
+      "name": "Midland RockHounds",
+      "abbreviation": "MID",
+      "parentOrgId": 133
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-02-28",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "10",
+     "team": {
+      "id": 510,
+      "name": "San Antonio Missions",
+      "abbreviation": "SA",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-03-28",
+     "endDate": "2025-07-30",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "36",
+     "team": {
+      "id": 135,
+      "name": "San Diego Padres",
+      "abbreviation": "SD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-11-19",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 692044,
+   "fullName": "Luis Suisbel",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 4904,
+      "name": "El Paso Chihuahuas",
+      "abbreviation": "ELP",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-20",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "82",
+     "team": {
+      "id": 696,
+      "name": "Navegantes del Magallanes",
+      "abbreviation": "MAG",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-18",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "8",
+     "team": {
+      "id": 403,
+      "name": "Everett AquaSox",
+      "abbreviation": "EVE",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-04-01",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 693739,
+   "fullName": "Alexander Alberto",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 139,
+      "name": "Tampa Bay Rays",
+      "abbreviation": "TB",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-02",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "30",
+     "team": {
+      "id": 234,
+      "name": "Durham Bulls",
+      "abbreviation": "DUR",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-06-16",
+     "endDate": "2026-11-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "30",
+     "team": {
+      "id": 421,
+      "name": "Montgomery Biscuits",
+      "abbreviation": "MTG",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-27",
+     "endDate": "2026-06-15",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "62",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-12-10",
+     "endDate": "2026-03-18",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "33",
+     "team": {
+      "id": 2498,
+      "name": "Bowling Green Hot Rods",
+      "abbreviation": "BG",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-05-13",
+     "endDate": "2025-12-09",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 694395,
+   "fullName": "Dylan MacLean",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 564,
+      "name": "Jacksonville Jumbo Shrimp",
+      "abbreviation": "JAX",
+      "parentOrgId": 146
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-20",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 540,
+      "name": "Frisco RoughRiders",
+      "abbreviation": "FRI",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2026-03-31",
+     "endDate": "2026-11-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "28",
+     "team": {
+      "id": 6324,
+      "name": "Hub City Spartanburgers",
+      "abbreviation": "HCS",
+      "parentOrgId": 140
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-03-26",
+     "endDate": "2026-03-30",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 694842,
+   "fullName": "JT Benson",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "O",
+    "name": "Outfield",
+    "type": "Outfielder",
+    "abbreviation": "OF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "6",
+     "team": {
+      "id": 505,
+      "name": "Binghamton Rumble Ponies",
+      "abbreviation": "BNG",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-04",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "25",
+     "team": {
+      "id": 453,
+      "name": "Brooklyn Cyclones",
+      "abbreviation": "BRK",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-19",
+     "endDate": "2026-08-03",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 507,
+      "name": "St. Lucie Mets",
+      "abbreviation": "SLU",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-04-01",
+     "endDate": "2026-05-18",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 468,
+      "name": "FCL Mets",
+      "abbreviation": "F-MET",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-12",
+     "endDate": "2026-03-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 6488,
+      "name": "Lake Country DockHounds",
+      "abbreviation": "LC",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-01-24",
+     "endDate": "2026-03-11",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 694991,
+   "fullName": "Mitch Jebb",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "7",
+    "name": "Outfielder",
+    "type": "Outfielder",
+    "abbreviation": "LF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 134,
+      "name": "Pittsburgh Pirates",
+      "abbreviation": "PIT",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-17",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "11",
+     "team": {
+      "id": 484,
+      "name": "Indianapolis Indians",
+      "abbreviation": "IND",
+      "parentOrgId": 134
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-04-21",
+     "endDate": "2026-11-16",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "54",
+     "team": {
+      "id": 3390,
+      "name": "Bradenton Marauders",
+      "abbreviation": "BRD",
+      "parentOrgId": 134
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-21",
+     "endDate": "2026-07-23",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "60",
+     "team": {
+      "id": 470,
+      "name": "FCL Pirates",
+      "abbreviation": "F-PIR",
+      "parentOrgId": 134
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-07-20",
+     "endDate": "2026-07-20",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "19",
+     "team": {
+      "id": 452,
+      "name": "Altoona Curve",
+      "abbreviation": "ALT",
+      "parentOrgId": 134
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-04-01",
+     "endDate": "2026-04-20",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 695238,
+   "fullName": "Will Wagner",
+   "primaryNumber": "7",
+   "primaryPosition": {
+    "code": "10",
+    "name": "Designated Hitter",
+    "type": "Hitter",
+    "abbreviation": "DH"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 135,
+      "name": "San Diego Padres",
+      "abbreviation": "SD",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-07-31",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "17",
+     "team": {
+      "id": 4904,
+      "name": "El Paso Chihuahuas",
+      "abbreviation": "ELP",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-06-29",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 410,
+      "name": "ACL Padres",
+      "abbreviation": "A-PAD",
+      "parentOrgId": 135
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-09-23",
+     "endDate": "2025-09-26",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 141,
+      "name": "Toronto Blue Jays",
+      "abbreviation": "TOR",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-08-12",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 422,
+      "name": "Buffalo Bisons",
+      "abbreviation": "BUF",
+      "parentOrgId": 141
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-04-29",
+     "endDate": "2025-06-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "46",
+     "team": {
+      "id": 424,
+      "name": "Dunedin Blue Jays",
+      "abbreviation": "DUN",
+      "parentOrgId": 141
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-10",
+     "endDate": "2025-06-12",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "57",
+     "team": {
+      "id": 1390,
+      "name": "FCL Blue Jays",
+      "abbreviation": "F-BLU",
+      "parentOrgId": 141
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-03",
+     "endDate": "2025-06-09",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 695721,
+   "fullName": "Gage Ziehl",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "63",
+     "team": {
+      "id": 533,
+      "name": "Worcester Red Sox",
+      "abbreviation": "WOR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-04",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 546,
+      "name": "Portland Sea Dogs",
+      "abbreviation": "POR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-27",
+     "endDate": "2026-08-03",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 428,
+      "name": "Greenville Drive",
+      "abbreviation": "GVL",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-02-01",
+     "endDate": "2026-03-26",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 580,
+      "name": "Winston-Salem Dash",
+      "abbreviation": "WS",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-07-31",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-07-30",
+     "endDate": "2026-01-30",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "18",
+     "team": {
+      "id": 537,
+      "name": "Hudson Valley Renegades",
+      "abbreviation": "HV",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-07-26",
+     "endDate": "2025-07-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 147,
+      "name": "New York Yankees",
+      "abbreviation": "NYY",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-02-26",
+     "endDate": "2025-07-28",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "13",
+     "team": {
+      "id": 587,
+      "name": "Tampa Tarpons",
+      "abbreviation": "TAM",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-05-05",
+     "endDate": "2025-07-25",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 700246,
+   "fullName": "Carson Williams",
+   "primaryNumber": "7",
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "7",
+     "team": {
+      "id": 139,
+      "name": "Tampa Bay Rays",
+      "abbreviation": "TB",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-08-21",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "65",
+     "team": {
+      "id": 667,
+      "name": "Aguilas Cibaenas",
+      "abbreviation": "AGU",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-20",
+     "endDate": "2026-11-16",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "23",
+     "team": {
+      "id": 234,
+      "name": "Durham Bulls",
+      "abbreviation": "DUR",
+      "parentOrgId": 139
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-08-13",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 700587,
+   "fullName": "Luis Marquez",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 677,
+      "name": "Naranjeros de Hermosillo",
+      "abbreviation": "HER",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-13",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "29",
+     "team": {
+      "id": 5010,
+      "name": "Toros de Tijuana",
+      "abbreviation": "TIJ",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-13",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "16",
+     "team": {
+      "id": 5567,
+      "name": "El Aguila de Veracruz",
+      "abbreviation": "VER",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-07-08",
+     "endDate": "2026-05-12",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "92",
+     "team": {
+      "id": 1192,
+      "name": "Mexico Rojo",
+      "abbreviation": "MXR",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-01-27",
+     "endDate": "2026-02-08",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 700668,
+   "fullName": "Cam Hassert",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "5",
+     "team": {
+      "id": 259,
+      "name": "Fresno Grizzlies",
+      "abbreviation": "FRE",
+      "parentOrgId": 115
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-04-01",
+     "endDate": "2026-08-03",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "8",
+     "team": {
+      "id": 1994,
+      "name": "ACL Rockies",
+      "abbreviation": "A-RCK",
+      "parentOrgId": 115
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2026-06-29",
+     "endDate": "2026-07-03",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 702103,
+   "fullName": "Zach Franklin",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "40",
+     "team": {
+      "id": 552,
+      "name": "Syracuse Mets",
+      "abbreviation": "SYR",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-03",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "36",
+     "team": {
+      "id": 494,
+      "name": "Charlotte Knights",
+      "abbreviation": "CLT",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-08-05",
+     "endDate": "2026-08-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "80",
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-01-29",
+     "endDate": "2026-08-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "12",
+     "team": {
+      "id": 247,
+      "name": "Birmingham Barons",
+      "abbreviation": "BIR",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-08-20",
+     "endDate": "2025-08-04",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 702111,
+   "fullName": "Adam Smith",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "48",
+     "team": {
+      "id": 490,
+      "name": "Peoria Javelinas",
+      "abbreviation": "PEJ",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-09-15",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "19",
+     "team": {
+      "id": 574,
+      "name": "Arkansas Travelers",
+      "abbreviation": "ARK",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-07-11",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "38",
+     "team": {
+      "id": 403,
+      "name": "Everett AquaSox",
+      "abbreviation": "EVE",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-02",
+     "endDate": "2026-07-10",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1889,
+      "name": "Lancaster Stormers",
+      "abbreviation": "LAN",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-03-30",
+     "endDate": "2026-04-30",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "59",
+     "team": {
+      "id": 546,
+      "name": "Portland Sea Dogs",
+      "abbreviation": "POR",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "FA",
+      "description": "Free Agent"
+     },
+     "startDate": "2025-09-09",
+     "endDate": "2025-11-06",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "35",
+     "team": {
+      "id": 428,
+      "name": "Greenville Drive",
+      "abbreviation": "GVL",
+      "parentOrgId": 111
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-04-23",
+     "endDate": "2025-09-08",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 702474,
+   "fullName": "Mike Paredes",
+   "primaryNumber": "53",
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "53",
+     "team": {
+      "id": 142,
+      "name": "Minnesota Twins",
+      "abbreviation": "MIN",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-31",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "66",
+     "team": {
+      "id": 1960,
+      "name": "St. Paul Saints",
+      "abbreviation": "STP",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-04-21",
+     "endDate": "2026-05-30",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 3898,
+      "name": "Wichita Wind Surge",
+      "abbreviation": "WCH",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-02-18",
+     "endDate": "2026-04-20",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 800251,
+   "fullName": "Jeffry Rosa",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "O",
+    "name": "Outfield",
+    "type": "Outfielder",
+    "abbreviation": "OF"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "89",
+     "team": {
+      "id": 468,
+      "name": "FCL Mets",
+      "abbreviation": "F-MET",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2024-07-01",
+     "endDate": "2026-02-02",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 801076,
+   "fullName": "Justin Wishkoski",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "2",
+     "team": {
+      "id": 3410,
+      "name": "Richmond Flying Squirrels",
+      "abbreviation": "RIC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "RET",
+      "description": "Voluntarily Retired List"
+     },
+     "startDate": "2025-06-13",
+     "endDate": "2026-02-04",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "10",
+     "team": {
+      "id": 461,
+      "name": "Eugene Emeralds",
+      "abbreviation": "EUG",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-03",
+     "endDate": "2025-06-12",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 803273,
+   "fullName": "Dominic Castellano",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "35",
+     "team": {
+      "id": 409,
+      "name": "ACL Mariners",
+      "abbreviation": "A-MRN",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-06-04",
+     "endDate": "2026-07-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 401,
+      "name": "Inland Empire 66ers",
+      "abbreviation": "IE",
+      "parentOrgId": 136
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-24",
+     "endDate": "2026-06-03",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 805031,
+   "fullName": "Gabe Davis",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "31",
+     "team": {
+      "id": 505,
+      "name": "Binghamton Rumble Ponies",
+      "abbreviation": "BNG",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-03",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "32",
+     "team": {
+      "id": 247,
+      "name": "Birmingham Barons",
+      "abbreviation": "BIR",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-30",
+     "endDate": "2026-08-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 145,
+      "name": "Chicago White Sox",
+      "abbreviation": "CWS",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-07-23",
+     "endDate": "2026-08-01",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "22",
+     "team": {
+      "id": 580,
+      "name": "Winston-Salem Dash",
+      "abbreviation": "WS",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-03-31",
+     "endDate": "2026-05-29",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1997,
+      "name": "ACL White Sox",
+      "abbreviation": "A-WSX",
+      "parentOrgId": 145
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-07-23",
+     "endDate": "2026-03-30",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 805130,
+   "fullName": "Johan Contreras",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 587,
+      "name": "Tampa Tarpons",
+      "abbreviation": "TAM",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2025-09-03",
+     "endDate": "2026-02-02",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "38",
+     "team": {
+      "id": 475,
+      "name": "FCL Yankees",
+      "abbreviation": "F-YAN",
+      "parentOrgId": 147
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-08-18",
+     "endDate": "2025-09-02",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 805373,
+   "fullName": "Nacho Alvarez Jr.",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 108,
+      "name": "Los Angeles Angels",
+      "abbreviation": "LAA",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-03",
+     "endDate": null,
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 561,
+      "name": "Salt Lake Bees",
+      "abbreviation": "SL",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-08-03",
+     "endDate": "2026-09-27",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "24",
+     "team": {
+      "id": 431,
+      "name": "Gwinnett Stripers",
+      "abbreviation": "GWN",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "D60",
+      "description": "Injured 60-Day"
+     },
+     "startDate": "2026-02-28",
+     "endDate": "2026-08-02",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "24",
+     "team": {
+      "id": 144,
+      "name": "Atlanta Braves",
+      "abbreviation": "ATL",
+      "parentOrgId": null
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2024-07-22",
+     "endDate": "2026-08-01",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "67",
+     "team": {
+      "id": 454,
+      "name": "Glendale Desert Dogs",
+      "abbreviation": "GDD",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2025-09-10",
+     "endDate": "2025-12-31",
+     "isActiveFortyMan": true
+    },
+    {
+     "jerseyNumber": "67",
+     "team": {
+      "id": 464,
+      "name": "FCL Braves",
+      "abbreviation": "F-BRV",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-06-09",
+     "endDate": "2025-06-11",
+     "isActiveFortyMan": true
+    }
+   ]
+  },
+  {
+   "id": 809130,
+   "fullName": "Simon Gregersen",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 516,
+      "name": "Visalia Rawhide",
+      "abbreviation": "VIS",
+      "parentOrgId": 109
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-05-19",
+     "endDate": null,
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 814290,
+   "fullName": "Matt Gabbert",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "47",
+     "team": {
+      "id": 492,
+      "name": "Cedar Rapids Kernels",
+      "abbreviation": "CR",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "RET",
+      "description": "Voluntarily Retired List"
+     },
+     "startDate": "2025-07-29",
+     "endDate": "2026-02-04",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "41",
+     "team": {
+      "id": 509,
+      "name": "Fort Myers Mighty Mussels",
+      "abbreviation": "FTM",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-06-07",
+     "endDate": "2025-07-28",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "15",
+     "team": {
+      "id": 474,
+      "name": "FCL Twins",
+      "abbreviation": "F-TWI",
+      "parentOrgId": 142
+     },
+     "status": {
+      "code": "RA",
+      "description": "Rehab Assignment"
+     },
+     "startDate": "2025-05-09",
+     "endDate": "2025-06-06",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 824714,
+   "fullName": "Spencer Bauer",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "23",
+     "team": {
+      "id": 544,
+      "name": "Scottsdale Scorpions",
+      "abbreviation": "SCO",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-11-04",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 105,
+      "name": "Sacramento River Cats",
+      "abbreviation": "SAC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-27",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "92",
+     "team": {
+      "id": 671,
+      "name": "Leones del Escogido",
+      "abbreviation": "ESC",
+      "parentOrgId": 137
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-10-17",
+     "endDate": "2026-11-03",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1954,
+      "name": "Sioux Falls Canaries",
+      "abbreviation": "SIF",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2026-01-28",
+     "endDate": "2026-10-26",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 829128,
+   "fullName": "Yaiker Torrelles",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "61",
+     "team": {
+      "id": 466,
+      "name": "FCL Nationals",
+      "abbreviation": "F-NAT",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "34",
+     "team": {
+      "id": 1270,
+      "name": "DSL Nationals",
+      "abbreviation": "D-NAT",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2024-09-20",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 829747,
+   "fullName": "Daniel Hernandez",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "2",
+    "name": "Catcher",
+    "type": "Catcher",
+    "abbreviation": "C"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "23",
+     "team": {
+      "id": 466,
+      "name": "FCL Nationals",
+      "abbreviation": "F-NAT",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": "23",
+     "team": {
+      "id": 1270,
+      "name": "DSL Nationals",
+      "abbreviation": "D-NAT",
+      "parentOrgId": 120
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2025-01-15",
+     "endDate": "2026-01-31",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 836598,
+   "fullName": "Jaider Suárez",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "6",
+    "name": "Shortstop",
+    "type": "Infielder",
+    "abbreviation": "SS"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "9",
+     "team": {
+      "id": 2128,
+      "name": "DSL Royals Fortuna",
+      "abbreviation": "D-ROF",
+      "parentOrgId": 118
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 839315,
+   "fullName": "Cole Fowler",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "5",
+    "name": "Third Base",
+    "type": "Infielder",
+    "abbreviation": "3B"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 468,
+      "name": "FCL Mets",
+      "abbreviation": "F-MET",
+      "parentOrgId": 121
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-03-12",
+     "endDate": "2026-03-28",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 1978,
+      "name": "Washington Wild Things",
+      "abbreviation": "WAS",
+      "parentOrgId": 11
+     },
+     "status": {
+      "code": "TR",
+      "description": "Traded"
+     },
+     "startDate": "2025-07-22",
+     "endDate": "2026-03-11",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 841138,
+   "fullName": "Luke Schafer",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "17",
+     "team": {
+      "id": 460,
+      "name": "Tri-City Dust Devils",
+      "abbreviation": "TRI",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "RL",
+      "description": "Released"
+     },
+     "startDate": "2026-05-14",
+     "endDate": "2026-09-22",
+     "isActiveFortyMan": false
+    },
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 404,
+      "name": "ACL Angels",
+      "abbreviation": "A-ANG",
+      "parentOrgId": 108
+     },
+     "status": {
+      "code": "ASG",
+      "description": "Assigned to New Team/Level"
+     },
+     "startDate": "2026-05-11",
+     "endDate": "2026-05-13",
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 841586,
+   "fullName": "Jameson Napper",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": []
+  },
+  {
+   "id": 842076,
+   "fullName": "Hank Gomric",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "O",
+    "name": "Outfield",
+    "type": "Outfielder",
+    "abbreviation": "OF"
+   },
+   "rosterEntries": []
+  },
+  {
+   "id": 842255,
+   "fullName": "Hector Aguilar",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": "55",
+     "team": {
+      "id": 605,
+      "name": "DSL Braves",
+      "abbreviation": "D-BRV",
+      "parentOrgId": 144
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-02-01",
+     "endDate": null,
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 845258,
+   "fullName": "Kleiwer Rodriguez",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": [
+    {
+     "jerseyNumber": null,
+     "team": {
+      "id": 2412,
+      "name": "DSL Rojos",
+      "abbreviation": "D-ROJ",
+      "parentOrgId": 113
+     },
+     "status": {
+      "code": "A",
+      "description": "Active"
+     },
+     "startDate": "2026-12-06",
+     "endDate": null,
+     "isActiveFortyMan": false
+    }
+   ]
+  },
+  {
+   "id": 845278,
+   "fullName": "Jackson Miller",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": []
+  },
+  {
+   "id": 845279,
+   "fullName": "Heilin Flores",
+   "primaryNumber": null,
+   "primaryPosition": {
+    "code": "1",
+    "name": "Pitcher",
+    "type": "Pitcher",
+    "abbreviation": "P"
+   },
+   "rosterEntries": []
+  }
+ ]
+}

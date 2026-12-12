@@ -1,0 +1,50 @@
+import { Module, OnModuleInit } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { BullModule } from '@nestjs/bullmq';
+import { Transaction } from '../persistence/entities/transaction.entity';
+import { AppSetting } from '../persistence/entities/app-setting.entity';
+import { LeagueModule } from '../league/league.module';
+import { TransactionsController } from './transactions.controller';
+import { TransactionsService } from './transactions.service';
+import { TransactionsSource } from './transactions.source';
+import { TransactionsIngestService } from './transactions-ingest.service';
+import {
+  TRANSACTIONS_QUEUE,
+  TransactionsIngestProcessor,
+  TransactionsIngestScheduler,
+} from './transactions-ingest.jobs';
+
+/** The endpoints (§4). */
+@Module({
+  imports: [TypeOrmModule.forFeature([Transaction]), LeagueModule],
+  controllers: [TransactionsController],
+  providers: [TransactionsService],
+  exports: [TransactionsService],
+})
+export class TransactionsModule {}
+
+/** Ingest + schedule (§2); runtime only (not loaded for spec generation). */
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Transaction, AppSetting]),
+    BullModule.registerQueue({ name: TRANSACTIONS_QUEUE }),
+    LeagueModule,
+    TransactionsModule,
+  ],
+  providers: [
+    TransactionsSource,
+    TransactionsIngestService,
+    TransactionsIngestScheduler,
+    TransactionsIngestProcessor,
+  ],
+})
+export class TransactionsIngestModule implements OnModuleInit {
+  constructor(
+    private readonly ingest: TransactionsIngestService,
+    private readonly endpoints: TransactionsService,
+  ) {}
+
+  onModuleInit(): void {
+    this.ingest.onWrite = () => this.endpoints.invalidate();
+  }
+}
