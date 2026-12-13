@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import AppRoutes from "./AppRoutes";
 import { AlertsProvider } from "./components/alerts/AlertsProvider";
+import { SiteFooter } from "./components/layout/SiteFooter";
 import "./App.css";
 
 export default function App(): ReactElement {
@@ -10,6 +11,7 @@ export default function App(): ReactElement {
         <main className="app-main">
           <AppRoutes />
         </main>
+        <SiteFooter />
       </div>
     </AlertsProvider>
   );

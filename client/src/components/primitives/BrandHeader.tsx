@@ -1,5 +1,5 @@
 import type { ReactElement } from "react";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { LogoLockup } from "../LogoLockup";
 import { AlertsBell } from "../alerts/AlertsBell";
@@ -7,6 +7,7 @@ import { BaseballIQButton, type ConversationTurn, type IqAnswer } from "./Baseba
 import { askIQ, type IqScope } from "./iqAsk";
 import { NavDrawer, type NavDrawerActive } from "./NavDrawer";
 import { SearchField } from "./SearchField";
+import { reportPageWidth } from "../layout/pageWidth";
 import "./BrandHeader.css";
 
 interface BrandHeaderProps {
@@ -47,6 +48,8 @@ const NAV_ITEMS: { key: NavDrawerActive; to: string; label: string }[] = [
 // only the inner content aligns to the page's content column, and the active
 // nav item's underline is drawn to land ON that hairline (margin-bottom:-1px).
 export function BrandHeader({ active, maxWidth = 1240, iqContext, iqSuggested, iqScope, onAskIQ }: BrandHeaderProps): ReactElement {
+  // The page column width, for the site footer to line up with.
+  useEffect(() => reportPageWidth(maxWidth), [maxWidth]);
   const [navOpen, setNavOpen] = useState(false);
   const scopeKey = JSON.stringify(iqScope ?? { kind: "league" });
   const askPage = useCallback(
