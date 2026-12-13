@@ -27,7 +27,7 @@ endpoints, §5 league status) were built together in one working tree.
   builds its own club/affiliate index from `/v1/teams?sportIds=1,11,12,13,14,16`.
 - **Existing transactions code:** `teams/teams-transactions.service.ts` serves
   `GET /api/teams/:teamId/transactions` (plural `teams`). It calls MLB live and feeds the
-  current Transactions tab. **Left unchanged** (additive-only rule). The new team endpoint is
+  current Transactions tab. **Left unchanged** (additive-only rule). *(Dec 13, 2026: since retired; the tab's hero counts now come from `GET /api/team/:teamId/roster-counts`.)* The new team endpoint is
   `GET /api/team/:teamId/transactions` (singular), as the spec names it. Both now exist, and
   the client should move to the new one.
 

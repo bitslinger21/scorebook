@@ -435,9 +435,9 @@
         ]
       }
     },
-    "/teams/{teamId}/transactions": {
+    "/team/{teamId}/roster-counts": {
       "get": {
-        "operationId": "Teams_getTransactions",
+        "operationId": "TeamRosterCounts_getRosterCounts",
         "parameters": [
           {
             "name": "teamId",
@@ -454,12 +454,13 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TeamTransactionsDto"
+                  "$ref": "#/components/schemas/TeamRosterCountsDto"
                 }
               }
             }
           }
         },
+        "summary": "MLB's active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.",
         "tags": [
           "Teams"
         ]
@@ -1733,7 +1734,7 @@
   "info": {
     "title": "Baseball Realtime API",
     "description": "API for baseball-realtime",
-    "version": "1.0.58",
+    "version": "1.0.59",
     "contact": {}
   },
   "tags": [],
@@ -2902,110 +2903,24 @@
           "pitchers"
         ]
       },
-      "TransactionEntryDto": {
+      "TeamRosterCountsDto": {
         "type": "object",
         "properties": {
-          "mlbId": {
-            "type": "number"
+          "active": {
+            "type": "number",
+            "nullable": true,
+            "description": "Players on MLB's active roster. null when MLB has no separate active roster: its active list is the 40-man roster itself (World Series → spring), never 40 standing in for 26.",
+            "example": 26
           },
-          "name": {
-            "type": "string"
-          },
-          "position": {
-            "type": "string",
-            "nullable": true
-          },
-          "jerseyNumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "date": {
-            "type": "string"
-          },
-          "type": {
-            "type": "string",
-            "enum": [
-              "injury",
-              "roster",
-              "trade",
-              "signing"
-            ]
-          },
-          "direction": {
-            "type": "string",
-            "enum": [
-              "in",
-              "out"
-            ]
-          },
-          "description": {
-            "type": "string"
+          "fortyMan": {
+            "type": "number",
+            "description": "Players on MLB's 40-man roster, not counting the 60-day injured list (MLB lists them there, but they don't take a 40-man spot).",
+            "example": 39
           }
         },
         "required": [
-          "mlbId",
-          "name",
-          "date",
-          "type",
-          "direction",
-          "description"
-        ]
-      },
-      "TransactionsHeroDto": {
-        "type": "object",
-        "properties": {
-          "activeRosterCount": {
-            "type": "number"
-          },
-          "activeRosterLimit": {
-            "type": "number"
-          },
-          "fortyManCount": {
-            "type": "number"
-          },
-          "fortyManOpen": {
-            "type": "number"
-          },
-          "ilCount": {
-            "type": "number"
-          },
-          "il60Count": {
-            "type": "number"
-          },
-          "movesThisMonth": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "activeRosterCount",
-          "activeRosterLimit",
-          "fortyManCount",
-          "fortyManOpen",
-          "ilCount",
-          "il60Count",
-          "movesThisMonth"
-        ]
-      },
-      "TeamTransactionsDto": {
-        "type": "object",
-        "properties": {
-          "transactions": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/TransactionEntryDto"
-            }
-          },
-          "hero": {
-            "$ref": "#/components/schemas/TransactionsHeroDto"
-          },
-          "totalMoves": {
-            "type": "number"
-          }
-        },
-        "required": [
-          "transactions",
-          "hero",
-          "totalMoves"
+          "active",
+          "fortyMan"
         ]
       },
       "TeamLineScoreDto": {

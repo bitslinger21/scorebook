@@ -16,7 +16,8 @@ import {
 // GET /transactions, /team/:teamId/transactions, /team/:teamId/injured-list
 // (PROMPT_api_transactions.md §4), /player/:mlbId/transactions
 // (PROMPT_api_player_moves.md §4). The older GET /teams/:teamId/transactions
-// (TeamsController, a live MLB call) is unchanged.
+// was retired Dec 13, 2026; the team page hero's counts come from
+// GET /team/:teamId/roster-counts (TeamRosterCountsController).
 
 const TYPES_DOC =
   'Comma-separated: trade, signing, roster, updown, injury, assignment, draft';

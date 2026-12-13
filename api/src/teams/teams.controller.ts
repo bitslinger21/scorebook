@@ -1,12 +1,17 @@
 import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  ApiOkResponse,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+} from '@nestjs/swagger';
 import { TeamsRosterService, RosterPlayerDto } from './teams-roster.service';
 import { TeamsRecentFormService } from './teams-recent-form.service';
 import { TeamsBullpenService } from './teams-bullpen.service';
-import { TeamsTransactionsService } from './teams-transactions.service';
+import { TeamsRosterCountsService } from './teams-roster-counts.service';
 import { TeamRecentFormDto } from './dtos/team-recent-form.dto';
 import { TeamBullpenDto } from './dtos/team-bullpen.dto';
-import { TeamTransactionsDto } from './dtos/team-transactions.dto';
+import { TeamRosterCountsDto } from './dtos/team-roster-counts.dto';
 
 @ApiTags('Teams')
 @Controller('teams')
@@ -15,7 +20,6 @@ export class TeamsController {
     private readonly rosterService: TeamsRosterService,
     private readonly recentFormService: TeamsRecentFormService,
     private readonly bullpenService: TeamsBullpenService,
-    private readonly transactionsService: TeamsTransactionsService,
   ) {}
 
   @Get(':teamId/roster')
@@ -53,12 +57,25 @@ export class TeamsController {
   ): Promise<TeamBullpenDto> {
     return this.bullpenService.getBullpenStatus(teamId);
   }
+}
 
-  @Get(':teamId/transactions')
-  @ApiOkResponse({ type: TeamTransactionsDto })
-  async getTransactions(
+// GET /api/team/:teamId/roster-counts — the newer /team/ family (with the
+// transactions endpoints); replaces the hero block of the retired
+// GET /api/teams/:teamId/transactions.
+@ApiTags('Teams')
+@Controller('team')
+export class TeamRosterCountsController {
+  constructor(private readonly counts: TeamsRosterCountsService) {}
+
+  @Get(':teamId/roster-counts')
+  @ApiOperation({
+    summary:
+      "MLB's active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.",
+  })
+  @ApiOkResponse({ type: TeamRosterCountsDto })
+  getRosterCounts(
     @Param('teamId', ParseIntPipe) teamId: number,
-  ): Promise<TeamTransactionsDto> {
-    return this.transactionsService.getTransactions(teamId);
+  ): Promise<TeamRosterCountsDto> {
+    return this.counts.getCounts(teamId);
   }
 }

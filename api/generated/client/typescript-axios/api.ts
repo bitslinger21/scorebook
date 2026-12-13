@@ -5958,27 +5958,21 @@ export interface TeamRecentFormDto {
 /**
  * 
  * @export
- * @interface TeamTransactionsDto
+ * @interface TeamRosterCountsDto
  */
-export interface TeamTransactionsDto {
+export interface TeamRosterCountsDto {
     /**
-     * 
-     * @type {Array<TransactionEntryDto>}
-     * @memberof TeamTransactionsDto
-     */
-    'transactions': Array<TransactionEntryDto>;
-    /**
-     * 
-     * @type {TransactionsHeroDto}
-     * @memberof TeamTransactionsDto
-     */
-    'hero': TransactionsHeroDto;
-    /**
-     * 
+     * Players on MLB\'s active roster. null when MLB has no separate active roster: its active list is the 40-man roster itself (World Series → spring), never 40 standing in for 26.
      * @type {number}
-     * @memberof TeamTransactionsDto
+     * @memberof TeamRosterCountsDto
      */
-    'totalMoves': number;
+    'active': number | null;
+    /**
+     * Players on MLB\'s 40-man roster, not counting the 60-day injured list (MLB lists them there, but they don\'t take a 40-man spot).
+     * @type {number}
+     * @memberof TeamRosterCountsDto
+     */
+    'fortyMan': number;
 }
 /**
  * Team endpoint only, relative to :teamId
@@ -6081,77 +6075,6 @@ export interface TransactionDtoFromTeam {
      */
     'level': Level | null;
 }
-/**
- * 
- * @export
- * @interface TransactionEntryDto
- */
-export interface TransactionEntryDto {
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionEntryDto
-     */
-    'mlbId': number;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'name': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'position'?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'jerseyNumber'?: string | null;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'date': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'type': TransactionEntryDtoTypeEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'direction': TransactionEntryDtoDirectionEnum;
-    /**
-     * 
-     * @type {string}
-     * @memberof TransactionEntryDto
-     */
-    'description': string;
-}
-
-export const TransactionEntryDtoTypeEnum = {
-    Injury: 'injury',
-    Roster: 'roster',
-    Trade: 'trade',
-    Signing: 'signing'
-} as const;
-
-export type TransactionEntryDtoTypeEnum = typeof TransactionEntryDtoTypeEnum[keyof typeof TransactionEntryDtoTypeEnum];
-export const TransactionEntryDtoDirectionEnum = {
-    In: 'in',
-    Out: 'out'
-} as const;
-
-export type TransactionEntryDtoDirectionEnum = typeof TransactionEntryDtoDirectionEnum[keyof typeof TransactionEntryDtoDirectionEnum];
-
 /**
  * 
  * @export
@@ -6260,55 +6183,6 @@ export const TransactionType = {
 export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
 
 
-/**
- * 
- * @export
- * @interface TransactionsHeroDto
- */
-export interface TransactionsHeroDto {
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'activeRosterCount': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'activeRosterLimit': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'fortyManCount': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'fortyManOpen': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'ilCount': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'il60Count': number;
-    /**
-     * 
-     * @type {number}
-     * @memberof TransactionsHeroDto
-     */
-    'movesThisMonth': number;
-}
 /**
  * 
  * @export
@@ -9489,6 +9363,40 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
     return {
         /**
          * 
+         * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        teamRosterCountsGetRosterCounts: async (teamId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('teamRosterCountsGetRosterCounts', 'teamId', teamId)
+            const localVarPath = `/team/{teamId}/roster-counts`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -9596,39 +9504,6 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
                 options: localVarRequestOptions,
             };
         },
-        /**
-         * 
-         * @param {number} teamId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        teamsGetTransactions: async (teamId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
-            // verify required parameter 'teamId' is not null or undefined
-            assertParamExists('teamsGetTransactions', 'teamId', teamId)
-            const localVarPath = `/teams/{teamId}/transactions`
-                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
-            // use dummy base URL string because the URL constructor only accepts absolute URLs.
-            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
-            let baseOptions;
-            if (configuration) {
-                baseOptions = configuration.baseOptions;
-            }
-
-            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
-            const localVarHeaderParameter = {} as any;
-            const localVarQueryParameter = {} as any;
-
-
-    
-            setSearchParams(localVarUrlObj, localVarQueryParameter);
-            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
-            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
-
-            return {
-                url: toPathString(localVarUrlObj),
-                options: localVarRequestOptions,
-            };
-        },
     }
 };
 
@@ -9639,6 +9514,17 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
 export const TeamsApiFp = function(configuration?: Configuration) {
     const localVarAxiosParamCreator = TeamsApiAxiosParamCreator(configuration)
     return {
+        /**
+         * 
+         * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async teamRosterCountsGetRosterCounts(teamId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamRosterCountsDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.teamRosterCountsGetRosterCounts(teamId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
         /**
          * 
          * @param {number} teamId 
@@ -9671,16 +9557,6 @@ export const TeamsApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.teamsGetRoster(teamId, season, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
-        /**
-         * 
-         * @param {number} teamId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        async teamsGetTransactions(teamId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TeamTransactionsDto>> {
-            const localVarAxiosArgs = await localVarAxiosParamCreator.teamsGetTransactions(teamId, options);
-            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
-        },
     }
 };
 
@@ -9691,6 +9567,16 @@ export const TeamsApiFp = function(configuration?: Configuration) {
 export const TeamsApiFactory = function (configuration?: Configuration, basePath?: string, axios?: AxiosInstance) {
     const localVarFp = TeamsApiFp(configuration)
     return {
+        /**
+         * 
+         * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        teamRosterCountsGetRosterCounts(teamId: number, options?: any): AxiosPromise<TeamRosterCountsDto> {
+            return localVarFp.teamRosterCountsGetRosterCounts(teamId, options).then((request) => request(axios, basePath));
+        },
         /**
          * 
          * @param {number} teamId 
@@ -9720,15 +9606,6 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
         teamsGetRoster(teamId: number, season?: string, options?: any): AxiosPromise<Array<object>> {
             return localVarFp.teamsGetRoster(teamId, season, options).then((request) => request(axios, basePath));
         },
-        /**
-         * 
-         * @param {number} teamId 
-         * @param {*} [options] Override http request option.
-         * @throws {RequiredError}
-         */
-        teamsGetTransactions(teamId: number, options?: any): AxiosPromise<TeamTransactionsDto> {
-            return localVarFp.teamsGetTransactions(teamId, options).then((request) => request(axios, basePath));
-        },
     };
 };
 
@@ -9739,6 +9616,18 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
  * @extends {BaseAPI}
  */
 export class TeamsApi extends BaseAPI {
+    /**
+     * 
+     * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
+     * @param {number} teamId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApi
+     */
+    public teamRosterCountsGetRosterCounts(teamId: number, options?: AxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).teamRosterCountsGetRosterCounts(teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @param {number} teamId 
@@ -9772,17 +9661,6 @@ export class TeamsApi extends BaseAPI {
      */
     public teamsGetRoster(teamId: number, season?: string, options?: AxiosRequestConfig) {
         return TeamsApiFp(this.configuration).teamsGetRoster(teamId, season, options).then((request) => request(this.axios, this.basePath));
-    }
-
-    /**
-     * 
-     * @param {number} teamId 
-     * @param {*} [options] Override http request option.
-     * @throws {RequiredError}
-     * @memberof TeamsApi
-     */
-    public teamsGetTransactions(teamId: number, options?: AxiosRequestConfig) {
-        return TeamsApiFp(this.configuration).teamsGetTransactions(teamId, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

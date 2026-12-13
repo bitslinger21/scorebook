@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useState } from "react";
-import type { InjuredListDto, LeagueStatusDto, Level, TransactionDto } from "@bitslinger21/scorebook-client";
-import { transactionsApi } from "../../api/baseballApiClient";
+import type {
+  InjuredListDto,
+  LeagueStatusDto,
+  Level,
+  TeamRosterCountsDto,
+  TransactionDto,
+} from "@bitslinger21/scorebook-client";
+import { teamsApi, transactionsApi } from "../../api/baseballApiClient";
 import { useTxFeed, type TxFeed, type TxSource } from "../../components/transactions/txPaging";
 
 // Team page · Transactions tab data (PROMPT_team_transactions.md §2–§3).
@@ -105,27 +111,22 @@ export function teamTxMeta(r: TransactionDto, teamId: number): string {
 
 // ── Hero (§3) ───────────────────────────────────────────────────────────────
 
-export interface RosterCounts {
-  activeRosterCount: number;
-  activeRosterLimit: number;
-  fortyManCount: number;
-  fortyManOpen: number;
-}
+export type RosterCounts = TeamRosterCountsDto;
 
 /**
- * Active and 40-man counts. The app's only source for them is the `hero`
- * block of the older GET /api/teams/:teamId/transactions (plural); nothing
- * else from that endpoint is used.
+ * MLB's active and 40-man counts (GET /api/team/:teamId/roster-counts).
+ * `active` is null when MLB has no separate active roster; the hero decides
+ * what to show from the season phase, not from these numbers.
  */
 export function useRosterCounts(teamId: number | null): RosterCounts | null {
   const [counts, setCounts] = useState<{ teamId: number; data: RosterCounts } | null>(null);
   useEffect(() => {
     if (teamId == null) return;
     let cancelled = false;
-    void fetch(`/api/teams/${teamId}/transactions`)
-      .then((res) => (res.ok ? (res.json() as Promise<{ hero?: RosterCounts }>) : null))
-      .then((body) => {
-        if (!cancelled && body?.hero != null) setCounts({ teamId, data: body.hero });
+    void teamsApi
+      .teamRosterCountsGetRosterCounts(teamId)
+      .then((res) => {
+        if (!cancelled) setCounts({ teamId, data: res.data });
       })
       .catch(() => {
         // Leave the counts as dashes.
@@ -135,6 +136,16 @@ export function useRosterCounts(teamId: number | null): RosterCounts | null {
     };
   }, [teamId]);
   return counts != null && counts.teamId === teamId ? counts.data : null;
+}
+
+/** The active-roster limit: 26, or 28 in September (an MLB rule, not a count). */
+export function activeRosterLimit(today = new Date()): number {
+  return today.getMonth() === 8 ? 28 : 26;
+}
+
+/** Open 40-man spots. */
+export function fortyManOpen(fortyMan: number): number {
+  return Math.max(0, 40 - fortyMan);
 }
 
 export interface IlCounts {

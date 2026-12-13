@@ -22,7 +22,9 @@ import {
 } from '../components/transactions/txPaging';
 import { useLeagueStatus } from './home/leagueStatus';
 import {
+  activeRosterLimit,
   applyTeamFilter,
+  fortyManOpen,
   freeAgency,
   isOffseasonHero,
   isTeamTxShown,
@@ -386,14 +388,14 @@ export default function TeamTransactionsPage(): ReactElement {
               {!off && (
                 <div className="tp__hstat">
                   <div className="tp__hstat-l">Active roster</div>
-                  <div className="tp__hstat-v num">{roster?.activeRosterCount ?? '—'}</div>
-                  <div className="tp__hstat-sub num">of {roster?.activeRosterLimit ?? 26}</div>
+                  <div className="tp__hstat-v num">{roster?.active ?? '—'}</div>
+                  <div className="tp__hstat-sub num">of {activeRosterLimit(now)}</div>
                 </div>
               )}
               <div className="tp__hstat">
                 <div className="tp__hstat-l">40-man</div>
-                <div className="tp__hstat-v num">{roster?.fortyManCount ?? '—'}</div>
-                <div className="tp__hstat-sub num">{roster != null ? `${roster.fortyManOpen} open` : '\u00a0'}</div>
+                <div className="tp__hstat-v num">{roster?.fortyMan ?? '—'}</div>
+                <div className="tp__hstat-sub num">{roster != null ? `${fortyManOpen(roster.fortyMan)} open` : '\u00a0'}</div>
               </div>
               {!off && (
                 <div className="tp__hstat">
