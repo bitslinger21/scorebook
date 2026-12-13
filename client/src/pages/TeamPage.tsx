@@ -17,6 +17,19 @@ import { TEAM_NICKNAMES } from '../utils/teamNicknames';
 import { TEAMS } from '../utils/teams';
 import { teamLogo } from '../utils/mlbAssets';
 import { teamForm } from '../utils/teamForm';
+import { Headshot } from '../components/primitives/Headshot';
+import { StatusPill } from '../components/primitives/StatusPill';
+import { initials as nameInitials } from '../components/transactions/txPaging';
+import { useLeagueStatus } from './home/leagueStatus';
+import {
+  entryMeta,
+  entryPill,
+  isAwayList,
+  localToday,
+  returnText,
+  useTeamUnavailable,
+} from '../utils/availability';
+import type { UnavailableEntryDto } from '@bitslinger21/scorebook-client';
 
 const CURRENT_SEASON = String(new Date().getFullYear());
 
@@ -1016,6 +1029,77 @@ function BullpenCard({ teamId }: { teamId: number | null }): ReactElement {
   );
 }
 
+// ── UnavailableCard ───────────────────────────────────────────────────────────
+// Who's off the active roster and why (PROMPT_unavailable.md §2): the injured
+// list, then players away on the paternity / bereavement / restricted lists.
+
+function UnavailableRow({ e, teamColor, today }: { e: UnavailableEntryDto; teamColor: string; today: string }): ReactElement {
+  return (
+    <div className="inj">
+      <Headshot
+        mlbId={e.player.mlbId}
+        initials={nameInitials(e.player.name)}
+        teamColor={teamColor}
+        size={30}
+        ratio={38 / 30}
+        genericFallback={false}
+      />
+      <div className="inj-b">
+        <div className="inj-n">
+          <Link to={`/player/${e.player.mlbId}`}>{e.player.name}</Link>{' '}
+          <StatusPill s={entryPill(e)} size="sm" />
+        </div>
+        <div className="inj-m">{entryMeta(e)}</div>
+      </div>
+      <span className="inj-d">{returnText(e, today)}</span>
+    </div>
+  );
+}
+
+function UnavailableCard({ teamId, abbr }: { teamId: number; abbr: string }): ReactElement {
+  const { status, items } = useTeamUnavailable(teamId);
+  const league = useLeagueStatus();
+  const offSeason = league != null && (league.phase === 'offseason' || league.phase === 'preseason');
+  const today = localToday();
+  const teamColor = TEAMS[abbr]?.primary ?? 'var(--color-border-strong)';
+  const il = items.filter((e) => !isAwayList(e.list));
+  const away = items.filter((e) => isAwayList(e.list));
+  return (
+    <div className="tp__card">
+      <div className="tp__card-hd">
+        <span className="tp__card-t">Unavailable</span>
+        <Link to={`/team/${abbr}/transactions`} className="tp__card-a">All transactions →</Link>
+      </div>
+      <div className="tp__card-b tp__card-b--col">
+        {status === 'loading' ? (
+          <div className="inj-e">Loading…</div>
+        ) : status === 'error' ? (
+          <div className="inj-e">Couldn't load the injured list.</div>
+        ) : items.length === 0 ? (
+          <div className="inj-e">
+            {offSeason ? 'No one is on the injured list — clubs clear it after the season.' : "Everyone's available."}
+          </div>
+        ) : (
+          <>
+            {il.length > 0 && (
+              <>
+                <div className="inj-hd"><span>Injured list</span><span>Return</span></div>
+                {il.map((e) => <UnavailableRow key={`${e.player.mlbId}-${e.list}`} e={e} teamColor={teamColor} today={today} />)}
+              </>
+            )}
+            {away.length > 0 && (
+              <>
+                <div className={`inj-hd${il.length > 0 ? ' inj-hd2' : ''}`}><span>Away from the team</span><span>Back by</span></div>
+                {away.map((e) => <UnavailableRow key={`${e.player.mlbId}-${e.list}`} e={e} teamColor={teamColor} today={today} />)}
+              </>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // ── RosterCard ────────────────────────────────────────────────────────────────
 
 function RosterCard({ teamId }: { teamId: number }): ReactElement {
@@ -1559,6 +1643,8 @@ export default function TeamPage(): ReactElement {
             )}
 
             <BullpenCard teamId={TEAMS[abbr]?.id ?? null} />
+
+            {TEAMS[abbr]?.id != null && <UnavailableCard teamId={TEAMS[abbr].id} abbr={abbr} />}
           </div>
         </div>
       </div>

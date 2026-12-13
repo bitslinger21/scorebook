@@ -1,0 +1,48 @@
+/* Status pill (PROMPT_unavailable.md §1). */
+
+.status-pill {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.status-pill--md {
+  padding: 4px 9px;
+  font-size: 11.5px;
+}
+
+.status-pill--sm {
+  padding: 3px 7px;
+  font-size: 10.5px;
+}
+
+.status-pill--il {
+  background: #fbf3df;
+  border-color: #e6d3a1;
+  color: #7a5c0e;
+}
+
+.status-pill--away {
+  background: #e9edf5;
+  border-color: #bcc8dd;
+  color: #2c4a78;
+}
+
+.status-pill--minors {
+  background: transparent;
+  border: 1px dashed var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
+.status-pill__detail {
+  font-weight: 500;
+  letter-spacing: 0;
+}

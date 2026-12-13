@@ -17,6 +17,9 @@ import { Headshot } from '../components/primitives/Headshot';
 import { Pill, LivePill } from '../components/primitives/Pill';
 import { ResultChip } from '../components/primitives/ResultChip';
 import { FollowButton } from '../components/primitives/FollowButton';
+import { StatusPill } from '../components/primitives/StatusPill';
+import { playerStatusLine, usePlayerStatus } from '../utils/availability';
+import { useFollowing } from '../utils/following';
 import { Stat, StatBlock } from '../components/primitives/Stat';
 import { Segmented } from '../components/primitives/Segmented';
 import { StatInfo } from '../components/primitives/StatInfo';
@@ -340,7 +343,17 @@ function PlayerHero(props: HeroProps): ReactElement {
     ['Bats / Throws', bats && throws ? `${bats} / ${throws}` : '—'],
   ];
 
-  const isOffDay = todayGameId == null;
+  // Off the active roster (PROMPT_unavailable.md §3): a status line under the
+  // name, and Today / Watch live fall back to their no-game state — he isn't
+  // playing. Day-to-day keeps the normal behaviour.
+  const status = usePlayerStatus(mlbIdNum);
+  const following = useFollowing();
+  const followed = following.some((f) => f.kind === 'player' && f.id === mlbId);
+  const statusLine = playerStatusLine(status, followed);
+  const sidelined =
+    status?.kind === 'minors' ||
+    (status?.kind === 'unavailable' && status.entry != null && status.entry.list !== 'day-to-day');
+  const isOffDay = todayGameId == null || sidelined;
   const todayLabel = today?.label ?? 'Today';
   const todayOpp = today?.opponent ? ` · vs ${today.opponent}` : '';
   const todayLine = today != null && today.hits != null && today.atBats != null
@@ -393,6 +406,12 @@ function PlayerHero(props: HeroProps): ReactElement {
             </div>
             <h1 className="ph__name">{name}</h1>
             <FollowButton kind="player" id={mlbId} name={name} />
+            {statusLine != null && (
+              <div className="ph__status">
+                <StatusPill s={statusLine.pill} />
+                <span className="ph__status-facts">{statusLine.facts}</span>
+              </div>
+            )}
             <div className="ph__slash-row">
               <span className="ph__slash num">{slashLine}</span>
               {ops && <span className="ph__ops">{ops} OPS</span>}
@@ -459,7 +478,7 @@ function PlayerHero(props: HeroProps): ReactElement {
               type="button"
               className="ph__bio-btn"
               disabled={isOffDay}
-              title={isOffDay ? 'No game today' : undefined}
+              title={isOffDay ? (sidelined ? "He isn't playing" : 'No game today') : undefined}
               onClick={() => !isOffDay && todayGameId && navigate(`/game/${todayGameId}`, { state: { from: location.pathname } })}
             >
               <svg width="10" height="11" viewBox="0 0 10 11" fill="currentColor" aria-hidden="true">

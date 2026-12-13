@@ -1268,3 +1268,92 @@ a.tp__nextup-row:hover {
   text-wrap: pretty;
 }
 
+
+/* ── Unavailable card (PROMPT_unavailable.md §2) ─────────────────────────── */
+
+.inj-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--color-text-faint);
+}
+
+.inj-hd2 {
+  margin-top: 14px;
+}
+
+.inj {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 -10px;
+  padding: 9px 10px;
+  border-bottom: 1px solid #e0dccd;
+  border-radius: 5px;
+}
+
+.inj:hover {
+  background: var(--color-surface-alt);
+}
+
+.inj:last-child,
+.inj:has(+ .inj-hd) {
+  border-bottom: 0;
+}
+
+.inj-b {
+  flex: 1;
+  min-width: 0;
+}
+
+.inj-n {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.inj-n a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.inj-n a:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.inj-n .status-pill {
+  margin-left: 2px;
+  vertical-align: 1px;
+}
+
+.inj-m {
+  margin-top: 2px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.inj-d {
+  flex-shrink: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-faint);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inj-e {
+  padding: 4px 0 2px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}

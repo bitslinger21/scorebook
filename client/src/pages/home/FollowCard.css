@@ -150,3 +150,10 @@
 .fcard__edge-hit {
   display: contents;
 }
+
+/* Availability pill after the name (PROMPT_unavailable.md §4). */
+.fcard__status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-self: center;
+}

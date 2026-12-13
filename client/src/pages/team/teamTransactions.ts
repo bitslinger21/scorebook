@@ -162,7 +162,9 @@ export function useInjuredList(teamId: number | null, pollMs: number): IlCounts 
       void transactionsApi
         .transactionsGetInjuredList(teamId)
         .then((res) => {
-          const items = (res.data as InjuredListDto).items;
+          // Injured lists only: the endpoint also returns the away lists
+          // (paternity, bereavement, restricted), which aren't "On the IL".
+          const items = (res.data as InjuredListDto).items.filter((i) => i.ilType != null);
           if (!cancelled)
             setIl({ teamId, data: { total: items.length, sixty: items.filter((i) => i.ilType === "60-day").length } });
         })

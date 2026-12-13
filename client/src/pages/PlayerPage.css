@@ -1568,3 +1568,18 @@
   font-size: 14px;
   color: var(--color-danger);
 }
+
+/* Status line under the name (PROMPT_unavailable.md §3). */
+.ph__status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.ph__status-facts {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}

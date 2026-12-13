@@ -28,6 +28,8 @@ import { clipKey, playClips, useFollowClips, type FollowRowWire } from "./home/f
 import { useLeagueStatus } from "./home/leagueStatus";
 import { localToday, offseasonCardKeys, offseasonSummary, showOffseason, useOffseason } from "./home/offseason";
 import { OffseasonBody } from "./home/OffseasonSection";
+import { followStatus, usePlayerStatuses, useTeamIlCounts } from "../utils/availability";
+import type { StatusPillModel } from "../components/primitives/StatusPill";
 import { followIds, txSummary, txWindow, useTransactions, useTxList, type TxFilter } from "./home/transactions";
 import { TransactionsBody } from "./home/TransactionsSection";
 import "./HomePage.css";
@@ -425,6 +427,28 @@ export default function HomePage(): ReactElement {
   const offShown = showOffseason(leagueStatus);
   const offFeed = useOffseason(offShown);
   const today = localToday();
+  // Availability pills on Following rows (PROMPT_unavailable.md §4): not in
+  // the off-season, when the IL is cleared and the away lists don't apply.
+  const availOn = leagueStatus != null && leagueStatus.phase !== "offseason";
+  const followedPlayerIds = useMemo(
+    () => following.filter((f) => f.kind === "player").map((f) => Number(f.id)).filter((n) => Number.isFinite(n)),
+    [following],
+  );
+  const followedTeamIds = useMemo(
+    () => following.filter((f) => f.kind === "team").map((f) => TEAMS[f.id]?.id).filter((n): n is number => n != null),
+    [following],
+  );
+  const playerStatuses = usePlayerStatuses(followedPlayerIds, availOn);
+  const teamIlCounts = useTeamIlCounts(followedTeamIds, availOn);
+  const rowStatus = (row: FollowRowWire): { pill: StatusPillModel; facts: string | null } | null => {
+    if (!availOn) return null;
+    if (row.kind === "player" && row.mlbId != null) return followStatus(playerStatuses[row.mlbId]);
+    const teamId = row.kind === "team" ? TEAMS[row.id]?.id : undefined;
+    const n = teamId != null ? (teamIlCounts[teamId] ?? 0) : 0;
+    return n > 0
+      ? { pill: { tone: "il", label: `${n} on IL`, title: `${n} on the injured list` }, facts: null }
+      : null;
+  };
   // Hidden when no card has data; held (with "Loading…") until the data says.
   const offHasCards = offFeed.status !== "ok" || (offFeed.data != null && offseasonCardKeys(offFeed.data, leagueStatus, today).length > 0);
 
@@ -557,6 +581,7 @@ export default function HomePage(): ReactElement {
                       row={row}
                       clips={playClips(key != null ? followClips[key] : undefined)}
                       onPlayClip={(id) => setPlaying({ row, clipId: id })}
+                      status={rowStatus(row)}
                     />
                   );
                 })}

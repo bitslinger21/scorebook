@@ -5,6 +5,7 @@ import { TeamDot } from "../../components/primitives/TeamDot";
 import { Headshot } from "../../components/primitives/Headshot";
 import { EdgeButton } from "../../components/primitives/EdgeButton";
 import { TEAMS } from "../../utils/teams";
+import { StatusPill, type StatusPillModel } from "../../components/primitives/StatusPill";
 import type { ClipWire } from "../game/clipTypes";
 import { buildLayers, clipLine3, type FollowRowWire } from "./following";
 import "./FollowCard.css";
@@ -21,10 +22,14 @@ export function FollowCard({
   row,
   clips,
   onPlayClip,
+  status,
 }: {
   row: FollowRowWire;
   clips: readonly ClipWire[];
   onPlayClip: (clipId: string) => void;
+  /** Off the active roster (PROMPT_unavailable.md §4): a pill after the name;
+   *  `facts`, when set, replaces the first line of the first view. */
+  status?: { pill: StatusPillModel; facts: string | null } | null;
 }): ReactElement {
   const navigate = useNavigate();
   const [step, setStep] = useState(0);
@@ -32,7 +37,11 @@ export function FollowCard({
   const n = layers.length;
   const many = n > 1;
   const at = ((step % n) + n) % n;
-  const layer = layers[at];
+  const raw = layers[at];
+  const layer =
+    status?.facts != null && at === 0 && raw?.kind === "face"
+      ? { ...raw, lines: [status.facts, raw.lines[1]] as [string, string] }
+      : raw;
   const team = row.teamAbbr != null ? TEAMS[row.teamAbbr] : undefined;
 
   // Clicking the card anywhere but a button opens the player/team page.
@@ -65,6 +74,11 @@ export function FollowCard({
       <div className="fcard__main">
         <div className="fcard__head">
           <span className="fcard__name">{row.name}</span>
+          {status != null && (
+            <span className="fcard__status">
+              <StatusPill s={status.pill} size="sm" />
+            </span>
+          )}
           <span className={`fcard__label${layer?.kind === "clip" ? " fcard__label--video" : ""}`}>
             · {layer?.kind === "clip" ? "VIDEO" : layer?.label}
           </span>
