@@ -16,13 +16,39 @@ export function generateSpec(app: INestApplication) {
     .build();
 
   logger.log('Generating OpenAPI spec');
-  return SwaggerModule.createDocument(app, config, {
+  const doc = SwaggerModule.createDocument(app, config, {
     operationIdFactory(controllerKey: string, methodKey: string) {
       // Remove 'Controller' from the generated operation id.
       // The result is something like `Resource_method` and works well for client sdk generation.
       return `${controllerKey.replace('Controller', '')}_${methodKey}`;
     },
   });
+  nameEnumMembers(doc);
+  return doc;
+}
+
+// The client generator names enum members from their values and drops
+// symbols, so Level's 'A+' and 'A' both became `A` (a duplicate key the
+// client can't compile). Name those members explicitly; the wire values
+// are unchanged.
+const ENUM_VARNAMES: Record<string, Record<string, string>> = {
+  Level: {
+    MLB: 'Mlb',
+    AAA: 'Aaa',
+    AA: 'Aa',
+    'A+': 'APlus',
+    A: 'A',
+    ROK: 'Rok',
+  },
+};
+
+function nameEnumMembers(doc: OpenAPIObject): void {
+  const schemas = doc.components?.schemas ?? {};
+  for (const [name, names] of Object.entries(ENUM_VARNAMES)) {
+    const schema = schemas[name] as { enum?: unknown[] } | undefined;
+    if (schema?.enum == null) continue;
+    schema['x-enum-varnames'] = schema.enum.map((v) => names[String(v)]);
+  }
 }
 
 function readExistingSpec(): string {

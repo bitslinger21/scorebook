@@ -3143,6 +3143,12 @@ export interface LeagueDatesDto {
      * @memberof LeagueDatesDto
      */
     'worldSeriesEnd': string | null;
+    /**
+     * The end of the most recent World Series already played: this season\'s once it\'s over, else last season\'s (so it carries through the preseason, when worldSeriesEnd is still null). The off-season began the day after.
+     * @type {string}
+     * @memberof LeagueDatesDto
+     */
+    'lastWorldSeriesEnd': string | null;
 }
 /**
  * 
@@ -3244,7 +3250,7 @@ export const Level = {
     Mlb: 'MLB',
     Aaa: 'AAA',
     Aa: 'AA',
-    A: 'A+',
+    APlus: 'A+',
     A: 'A',
     Rok: 'ROK'
 } as const;

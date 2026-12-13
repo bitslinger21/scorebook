@@ -242,6 +242,13 @@ returns `active: false` when an MLB call fails.
   `MLB_RELAY_KEY: ${MLB_RELAY_KEY}`.
 - `/opt/scorebook/.env` — `MLB_RELAY_KEY=<64 hex chars>`, no quotes, nothing after it. It must
   equal the Worker's `RELAY_KEY` secret. The user keeps the key.
+- `/opt/scorebook/docker-compose.yml`, `api` service `environment:` — `ADMIN_KEY: ${ADMIN_KEY}`;
+  `/opt/scorebook/.env` — `ADMIN_KEY=<key>` (e.g. `openssl rand -hex 32`), no quotes. Unset, the
+  admin endpoint `PUT /api/league/lockout` answers 403. Apply with
+  `cd /opt/scorebook && docker compose --env-file .env --env-file deploy.env up -d --no-deps api`.
+  End a lockout with `curl -X PUT https://<host>/api/league/lockout -H "x-admin-key: <key>"
+  -H "content-type: application/json" -d '{"active":false,"endedAt":"YYYY-MM-DD"}'`; the reply
+  is the new league status, and connected clients get it as `league:status`. The user keeps the key.
 
 **Diagnosing MLB failures in production** (on the droplet):
 - `docker compose logs api --since 10m | grep -E "406|403|failed"`.

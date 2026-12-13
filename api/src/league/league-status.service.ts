@@ -184,12 +184,20 @@ export class LeagueStatusService implements OnModuleInit, OnModuleDestroy {
     const season = pickSeason(today, seasons);
     const dates = seasons.get(season);
     if (dates == null) throw new Error(`no MLB season data for ${season}`);
+    const wsEnd = await this.worldSeriesEnd(season);
+    // Until this season's World Series is played (preseason, season), the
+    // off-season that's running or just ended began after last season's.
+    const previousWorldSeriesEnd =
+      wsEnd != null && wsEnd <= today
+        ? null
+        : await this.worldSeriesEnd(season - 1).catch(() => null);
     return computeLeagueStatus({
       now,
       today,
       season,
       dates,
-      worldSeriesEnd: await this.worldSeriesEnd(season),
+      worldSeriesEnd: wsEnd,
+      previousWorldSeriesEnd,
       config: LEAGUE_CALENDAR[season],
       lockout: await this.getLockout(),
     });

@@ -45,9 +45,12 @@ describe('league status', () => {
           : url.includes('/seasons/')
             ? { seasons: [] }
             : { dates: [] };
-      return Promise.resolve(
-        new Response(JSON.stringify(body), { status: 200 }),
-      );
+      // last season's World Series: the 2026 fixture moved back a year
+      const text =
+        url.includes('gameType=W') && url.includes('season=2025')
+          ? JSON.stringify(fixtureWsSchedule2026()).replaceAll('2026-', '2025-')
+          : JSON.stringify(body);
+      return Promise.resolve(new Response(text, { status: 200 }));
     }) as typeof fetch;
     svc = new LeagueStatusService(ds.getRepository(AppSetting));
   });
@@ -71,6 +74,7 @@ describe('league status', () => {
       tradeDeadline: DEADLINE,
       postseasonStart: '2026-09-28',
       worldSeriesEnd: '2026-10-28',
+      lastWorldSeriesEnd: '2026-10-28',
     });
     expect(s.tradeDeadlineWindow).toBe(false);
     expect(s.calendar.map((e) => e.label)).toEqual([
@@ -92,6 +96,31 @@ describe('league status', () => {
     expect(await at('2026-06-01T17:00:00Z')).toBe('regular');
     expect(await at('2026-10-28T17:00:00Z')).toBe('postseason');
     expect(await at('2026-10-29T17:00:00Z')).toBe('offseason');
+  });
+
+  it("lastWorldSeriesEnd carries last season's through the preseason and season", async () => {
+    const last = async (
+      iso: string,
+    ): Promise<[string, string | null, string | null]> => {
+      const fresh = new LeagueStatusService(ds.getRepository(AppSetting));
+      const s = await fresh.getStatus(new Date(iso));
+      return [s.phase, s.dates.worldSeriesEnd, s.dates.lastWorldSeriesEnd];
+    };
+    expect(await last('2026-03-01T17:00:00Z')).toEqual([
+      'preseason',
+      '2026-10-28',
+      '2025-10-28',
+    ]);
+    expect(await last('2026-06-01T17:00:00Z')).toEqual([
+      'regular',
+      '2026-10-28',
+      '2025-10-28',
+    ]);
+    expect(await last('2026-10-29T17:00:00Z')).toEqual([
+      'offseason',
+      '2026-10-28',
+      '2026-10-28',
+    ]);
   });
 
   it('World Series end is the clinching game, null while undecided', () => {

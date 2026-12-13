@@ -31,6 +31,15 @@ export class LeagueDatesDto {
     example: '2026-10-28',
   })
   worldSeriesEnd: string | null = null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      "The end of the most recent World Series already played: this season's once it's over, else last season's (so it carries through the preseason, when worldSeriesEnd is still null). The off-season began the day after.",
+    example: '2026-10-28',
+  })
+  lastWorldSeriesEnd: string | null = null;
 }
 
 export class LockoutDto {

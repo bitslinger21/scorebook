@@ -475,11 +475,19 @@ export function direction(r: DirectionInput, teamId: number): Direction {
   const isTo = r.toTeamId === teamId;
   const isFrom = r.fromTeamId === teamId;
   if (!isTo && !isFrom) return 'none';
+  // Between two clubs (trades, claims, Rule 5 returns), a sign only when this
+  // club's side is the majors: a minor leaguer dealt to or from it doesn't
+  // join or leave its active roster. An unknown level keeps the sign.
+  const between = (): Direction => {
+    if (isTo && !isFrom)
+      return r.toLevel == null || r.toLevel === 'MLB' ? 'in' : 'none';
+    if (isFrom && !isTo)
+      return r.fromLevel == null || r.fromLevel === 'MLB' ? 'out' : 'none';
+    return 'none';
+  };
   switch (r.type) {
     case 'trade':
-      if (isTo && !isFrom) return 'in';
-      if (isFrom && !isTo) return 'out';
-      return 'none';
+      return between();
     case 'signing':
       return isTo && r.mlbRelevant ? 'in' : 'none';
     case 'updown':
@@ -487,11 +495,7 @@ export function direction(r: DirectionInput, teamId: number): Direction {
       if (r.typeCode === 'OPT' || r.typeCode === 'OUT') return 'out';
       return 'none';
     case 'roster':
-      if (r.typeCode === 'CLW' || r.typeCode === 'RTN') {
-        if (isTo && !isFrom) return 'in';
-        if (isFrom && !isTo) return 'out';
-        return 'none';
-      }
+      if (r.typeCode === 'CLW' || r.typeCode === 'RTN') return between();
       // Released, DFA'd, elected free agency, retired: only a move off the
       // major-league side of the club counts as `out`.
       return r.toLevel === 'MLB' || r.fromLevel === 'MLB' ? 'out' : 'none';

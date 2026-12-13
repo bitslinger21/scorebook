@@ -127,6 +127,8 @@ export function computeLeagueStatus(input: {
   season: number;
   dates: SeasonDates;
   worldSeriesEnd: string | null;
+  /** Last season's World Series end; used until this season's is played. */
+  previousWorldSeriesEnd: string | null;
   config: SeasonCalendarConfig | undefined;
   lockout: LockoutDto;
 }): LeagueStatusDto {
@@ -139,6 +141,10 @@ export function computeLeagueStatus(input: {
       tradeDeadline,
       postseasonStart: input.dates.postSeasonStartDate ?? null,
       worldSeriesEnd: input.worldSeriesEnd,
+      lastWorldSeriesEnd:
+        input.worldSeriesEnd != null && input.worldSeriesEnd <= input.today
+          ? input.worldSeriesEnd
+          : input.previousWorldSeriesEnd,
     },
     tradeDeadlineWindow: inTradeDeadlineWindow(input.now, tradeDeadline),
     lockout: { ...input.lockout },

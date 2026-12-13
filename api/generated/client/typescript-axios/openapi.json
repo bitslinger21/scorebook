@@ -1681,7 +1681,7 @@
   "info": {
     "title": "Baseball Realtime API",
     "description": "API for baseball-realtime",
-    "version": "1.0.55",
+    "version": "1.0.57",
     "contact": {}
   },
   "tags": [],
@@ -6025,13 +6025,20 @@
             "nullable": true,
             "description": "null until the World Series ends",
             "example": "2026-10-28"
+          },
+          "lastWorldSeriesEnd": {
+            "type": "string",
+            "nullable": true,
+            "description": "The end of the most recent World Series already played: this season's once it's over, else last season's (so it carries through the preseason, when worldSeriesEnd is still null). The off-season began the day after.",
+            "example": "2026-10-28"
           }
         },
         "required": [
           "openingDay",
           "tradeDeadline",
           "postseasonStart",
-          "worldSeriesEnd"
+          "worldSeriesEnd",
+          "lastWorldSeriesEnd"
         ]
       },
       "LockoutDto": {
@@ -6179,7 +6186,15 @@
           "A",
           "ROK"
         ],
-        "description": "the level the player moved from / to; null if unknown"
+        "description": "the level the player moved from / to; null if unknown",
+        "x-enum-varnames": [
+          "Mlb",
+          "Aaa",
+          "Aa",
+          "APlus",
+          "A",
+          "Rok"
+        ]
       },
       "TransactionTeamDto": {
         "type": "object",

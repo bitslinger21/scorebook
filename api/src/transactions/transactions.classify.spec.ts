@@ -178,6 +178,36 @@ describe('transactions classification', () => {
     expect(direction(c, 111)).toBe('none');
   });
 
+  it('direction: a minor leaguer in a trade gets no sign; an unknown level keeps it', () => {
+    const t = {
+      type: 'trade' as const,
+      typeCode: 'TR',
+      fromTeamId: 117,
+      toTeamId: 114,
+      mlbRelevant: false,
+      statusAction: null,
+    };
+    // Knorr: Astros' Triple-A to Cleveland's Triple-A
+    expect(direction({ ...t, fromLevel: 'AAA', toLevel: 'AAA' }, 117)).toBe(
+      'none',
+    );
+    expect(direction({ ...t, fromLevel: 'AAA', toLevel: 'AAA' }, 114)).toBe(
+      'none',
+    );
+    // a prospect for a major leaguer: only the major-league side moves
+    expect(direction({ ...t, fromLevel: 'AA', toLevel: 'MLB' }, 117)).toBe(
+      'none',
+    );
+    expect(direction({ ...t, fromLevel: 'AA', toLevel: 'MLB' }, 114)).toBe(
+      'in',
+    );
+    // levels unknown (MLB filed none): keep the sign
+    expect(direction({ ...t, fromLevel: null, toLevel: null }, 117)).toBe(
+      'out',
+    );
+    expect(direction({ ...t, fromLevel: null, toLevel: null }, 114)).toBe('in');
+  });
+
   it('direction: IL placement out, activation in, optioned out, recalled in', () => {
     expect(direction(classify(row(893397)), 108)).toBe('out');
     expect(direction(classify(row(895746)), 115)).toBe('in');
