@@ -209,10 +209,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@bitslinger21/scorebook-client@npm:1.0.59":
-  version: 1.0.59
-  resolution: "@bitslinger21/scorebook-client@npm:1.0.59::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40bitslinger21%2Fscorebook-client%2F1.0.59%2F7e87ba5da90b6d6e24b336966ab2e6ae310ff971"
-  checksum: 10c0/14d1bf7d9d229ec4633fa17fed4c534a0fb5abd7e4485dfcbf965ea56a96e9949ed5d420146656cdd41af87d2ba17386d71aaab203dd9919c2c01f47bfddf472
+"@bitslinger21/scorebook-client@npm:1.0.60":
+  version: 1.0.60
+  resolution: "@bitslinger21/scorebook-client@npm:1.0.60::__archiveUrl=https%3A%2F%2Fnpm.pkg.github.com%2Fdownload%2F%40bitslinger21%2Fscorebook-client%2F1.0.60%2F0adab8deb27a60e5f925b13cbc36aa16f5d09a49"
+  checksum: 10c0/e3c0aaf1defc19bd7ce39198c54992e4077ed99e495f28f27f9c23c4bfab7701a317eb16fdd3a052e496bf2e434d19835708d627cb3d7a43d6dad58094e310e4
   languageName: node
   linkType: hard
 
@@ -1220,7 +1220,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "client@workspace:."
   dependencies:
-    "@bitslinger21/scorebook-client": "npm:1.0.59"
+    "@bitslinger21/scorebook-client": "npm:1.0.60"
     "@eslint/js": "npm:^9.36.0"
     "@fontsource/dm-sans": "npm:^5.2.8"
     "@fontsource/jetbrains-mono": "npm:^5.2.8"

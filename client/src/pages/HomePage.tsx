@@ -26,6 +26,8 @@ import { todayGamesPhoto, type NewsStory } from "./home/newsPhotos";
 import { slateSentence, todayIso, useTodaySlate } from "./home/todaySlate";
 import { clipKey, playClips, useFollowClips, type FollowRowWire } from "./home/following";
 import { useLeagueStatus } from "./home/leagueStatus";
+import { localToday, offseasonCardKeys, offseasonSummary, showOffseason, useOffseason } from "./home/offseason";
+import { OffseasonBody } from "./home/OffseasonSection";
 import { followIds, txSummary, txWindow, useTransactions, useTxList, type TxFilter } from "./home/transactions";
 import { TransactionsBody } from "./home/TransactionsSection";
 import "./HomePage.css";
@@ -364,7 +366,7 @@ const NEWS_STORIES: readonly NewsStory[] = [];
 
 // Every load starts the same way: In the news open, the rest closed (§2).
 // Nothing is remembered between visits.
-const ACC_OPEN = { news: true, tx: false, following: false, races: false, chases: false };
+const ACC_OPEN = { news: true, offs: false, tx: false, following: false, races: false, chases: false };
 
 // Trades & signings first, and selected on every load (§3).
 const TX_FILTERS: { key: TxFilter; label: string }[] = [
@@ -419,6 +421,12 @@ export default function HomePage(): ReactElement {
   const txFollows = useMemo(() => followIds(following), [following]);
   const [txFilter, setTxFilter] = useState<TxFilter>("deals");
   const txList = useTxList(txFeed, txFilter, txFollows);
+  // Off-season (World Series → Opening Day), from league status (PROMPT_home_offseason.md §1).
+  const offShown = showOffseason(leagueStatus);
+  const offFeed = useOffseason(offShown);
+  const today = localToday();
+  // Hidden when no card has data; held (with "Loading…") until the data says.
+  const offHasCards = offFeed.status !== "ok" || (offFeed.data != null && offseasonCardKeys(offFeed.data, leagueStatus, today).length > 0);
 
   const news: NewsItem[] = [];
   if (champ != null && bracket != null) {
@@ -481,6 +489,18 @@ export default function HomePage(): ReactElement {
                 in-season is the one Today's games card. */}
             <NewsDeck items={news} pending={newsPending ? 2 : undefined} />
           </AccSection>
+
+          {offShown && offHasCards && (
+            <AccSection
+              id="offs"
+              label="Off-season"
+              summary={offseasonSummary(offFeed, leagueStatus, today)}
+              open={open.offs}
+              onToggle={toggle("offs")}
+            >
+              <OffseasonBody feed={offFeed} status={leagueStatus} today={today} />
+            </AccSection>
+          )}
 
           {leagueStatus != null && txWin != null && (
             <AccSection

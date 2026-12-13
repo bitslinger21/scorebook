@@ -1,0 +1,313 @@
+/* Home · Off-season (PROMPT_home_offseason.md §2–§3). Values ported from
+   holistic/home-accordion.jsx (HS scale: xs 11 · sm 12 · base 13 · lg 18). */
+
+.offs {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
+  gap: 16px;
+  align-items: start;
+  padding-bottom: 16px;
+}
+
+.offs__msg {
+  padding: 10px 0 16px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.offs__link {
+  padding: 0;
+  background: none;
+  border: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.offs__link:hover {
+  text-decoration: underline;
+}
+
+/* ── Card ── */
+.offs__card {
+  min-width: 0;
+  padding: 16px 18px 18px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.offs__card--alert {
+  background: #fbf3df;
+  border-color: #e6d3a1;
+}
+
+/* Awards spans two columns where there are two (§2). */
+.offs__card--wide {
+  grid-column: span 2;
+}
+
+@container (max-width: 735px) {
+  .offs__card--wide {
+    grid-column: auto;
+  }
+}
+
+.offs__head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.offs__spacer {
+  flex: 1;
+}
+
+.offs__eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.offs__card--alert .offs__head .offs__eyebrow {
+  color: #7a5c0e;
+}
+
+.offs__title {
+  margin: 6px 0 12px;
+  font-family: var(--font-sans);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.offs__num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.offs__note {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.offs__note--alert {
+  font-weight: 600;
+  color: #7a5c0e;
+}
+
+.offs__small {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+/* ── Labor talks ── */
+.offs__updates {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offs__updates li {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 10px;
+  align-items: baseline;
+}
+
+.offs__update-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: #7a5c0e;
+}
+
+.offs__update-text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text);
+}
+
+a.offs__update-text:hover {
+  text-decoration: underline;
+}
+
+.offs__risk {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #e6d3a1;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.offs__risk b {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* ── Awards ── */
+.offs__award-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 16px;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.offs__award-row--head {
+  padding: 0 0 6px;
+}
+
+.offs__award {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.offs__unanimous {
+  margin-left: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.offs__winner {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.offs__dot {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.offs__winner-name {
+  overflow: hidden;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-decoration: none;
+}
+
+a.offs__winner-name:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.offs__tba {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ── Hall of Fame ── */
+.offs__hof-line {
+  margin-bottom: 10px;
+}
+
+.offs__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offs__list--watch {
+  margin-top: 6px;
+}
+
+.offs__list li {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.offs__list-name {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.offs__pct {
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+/* ── Spring training ── */
+.offs__milestones {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offs__milestones li {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.offs__ms-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.offs__ms-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text);
+}
+
+.offs__milestone--next .offs__ms-date {
+  color: var(--color-accent);
+}
+
+.offs__milestone--next .offs__ms-label {
+  font-weight: 700;
+}
+
+.offs__spring-foot {
+  margin-top: 10px;
+}
+
+/* Narrow screens: the awards table's label column shrinks. */
+@container (max-width: 420px) {
+  .offs__award-row {
+    grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 10px;
+  }
+}
