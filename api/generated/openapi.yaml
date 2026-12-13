@@ -938,6 +938,180 @@ paths:
       summary: "Admin: set the lockout flag. Requires the x-admin-key header to match
         ADMIN_KEY; disabled when ADMIN_KEY is unset."
       tags: *a10
+  /league/offseason:
+    get:
+      operationId: Offseason_get
+      parameters: []
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Home's Off-season section: the season's award winners and spring dates
+        (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15
+        min."
+      tags: &a11
+        - League
+  /league/offseason/hall-of-fame:
+    put:
+      operationId: Offseason_setHallOfFame
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/HallOfFameDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: replace the Hall of Fame record."
+      tags: *a11
+    delete:
+      operationId: Offseason_clearHallOfFame
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: clear the Hall of Fame record."
+      tags: *a11
+  /league/offseason/labor-updates:
+    post:
+      operationId: Offseason_addLaborUpdate
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AddLaborUpdateDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: add a labor update (text ≤ 140 chars)."
+      tags: *a11
+  /league/offseason/labor-updates/{id}:
+    delete:
+      operationId: Offseason_deleteLaborUpdate
+      parameters:
+        - name: id
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: remove a labor update."
+      tags: *a11
+  /league/offseason/pitchers-catchers:
+    put:
+      operationId: Offseason_setPitchersCatchers
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetDateDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: set the approximate league-wide pitchers & catchers report date."
+      tags: *a11
+    delete:
+      operationId: Offseason_clearPitchersCatchers
+      parameters:
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: clear the pitchers & catchers date."
+      tags: *a11
+  /league/offseason/awards/{award}/unanimous:
+    put:
+      operationId: Offseason_setUnanimous
+      parameters:
+        - name: award
+          required: true
+          in: path
+          schema:
+            type: string
+        - name: x-admin-key
+          in: header
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SetUnanimousDto"
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OffseasonDto"
+      summary: "Admin: set an award's unanimous flag (MLB's API has no vote totals)."
+      tags: *a11
   /transactions:
     get:
       operationId: Transactions_getLeague
@@ -985,7 +1159,7 @@ paths:
                 $ref: "#/components/schemas/TransactionListDto"
       summary: "League-wide transactions, newest first. Defaults: mlbOnly=true, every
         type except injury, limit 50 (max 200)."
-      tags: &a11
+      tags: &a12
         - Transactions
   /team/{teamId}/transactions:
     get:
@@ -1027,7 +1201,7 @@ paths:
                 $ref: "#/components/schemas/TransactionListDto"
       summary: One club's moves at every level, injury moves included, with direction
         relative to the club.
-      tags: *a11
+      tags: *a12
   /team/{teamId}/injured-list:
     get:
       operationId: Transactions_getInjuredList
@@ -1046,7 +1220,7 @@ paths:
                 $ref: "#/components/schemas/InjuredListDto"
       summary: One club's current injured list, ordered 60-day, 15-day, 10-day, 7-day,
         day-to-day.
-      tags: *a11
+      tags: *a12
   /player/{mlbId}/transactions:
     get:
       operationId: Transactions_getPlayer
@@ -1082,11 +1256,11 @@ paths:
         Defaults: every type except injury, scope=all. The first request for a
         player fetches his career from MLB (about 1–2 s); 503 if that fails, 404
         for an id MLB doesn't know."
-      tags: *a11
+      tags: *a12
 info:
   title: Baseball Realtime API
   description: API for baseball-realtime
-  version: 1.0.59
+  version: 1.0.60
   contact: {}
 tags: []
 servers: []
@@ -1185,7 +1359,7 @@ components:
       type: object
       properties:
         tvBroadcasts:
-          example: &a12
+          example: &a13
             - MLB Network
             - NBCS Philadelphia
             - CLEGuardians.TV
@@ -1227,7 +1401,7 @@ components:
         status:
           type: string
           description: Current game status
-          enum: &a13
+          enum: &a14
             - scheduled
             - live
             - final
@@ -1241,7 +1415,7 @@ components:
         snapshot:
           type: object
           description: Arbitrary JSON snapshot of provider metadata (venue, IDs, etc.)
-          example: &a14
+          example: &a15
             venue: Minute Maid Park
             providerVenueId: 2143
             feedUrl: https://api.sportsdata.io/v4/mlb/scores/json/Game/663937
@@ -1270,7 +1444,7 @@ components:
         half:
           type: string
           description: Current half inning (live games only)
-          enum: &a15
+          enum: &a16
             - top
             - bottom
           example: top
@@ -1428,7 +1602,7 @@ components:
       type: object
       properties:
         tvBroadcasts:
-          example: *a12
+          example: *a13
           description: "English TV networks carrying the game: no radio, no MLB.TV,
             nationals first then away then home, each once. Empty when none."
           type: array
@@ -1467,7 +1641,7 @@ components:
         status:
           type: string
           description: Current game status
-          enum: *a13
+          enum: *a14
           example: final
         startTimeUtc:
           type: string
@@ -1478,7 +1652,7 @@ components:
         snapshot:
           type: object
           description: Arbitrary JSON snapshot of provider metadata (venue, IDs, etc.)
-          example: *a14
+          example: *a15
           nullable: true
         homeScore:
           type: number
@@ -1504,7 +1678,7 @@ components:
         half:
           type: string
           description: Current half inning (live games only)
-          enum: *a15
+          enum: *a16
           example: top
           nullable: true
         outs:
@@ -4333,6 +4507,273 @@ components:
           nullable: true
       required:
         - active
+    OffseasonAward:
+      type: string
+      enum:
+        - mvp
+        - cyYoung
+        - rookie
+        - reliever
+        - manager
+    AwardWinnerDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Yordan Alvarez
+        mlbId:
+          type: number
+          nullable: true
+          description: MLB person id (a manager's too, when MLB has one)
+        teamId:
+          type: number
+          nullable: true
+          description: MLB club id
+      required:
+        - name
+        - mlbId
+        - teamId
+    AwardRowDto:
+      type: object
+      properties:
+        award:
+          allOf:
+            - $ref: "#/components/schemas/OffseasonAward"
+        label:
+          type: string
+          example: MVP
+        al:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AwardWinnerDto"
+        nl:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/AwardWinnerDto"
+        unanimous:
+          type: boolean
+          nullable: true
+          description: true only when both winners were unanimous. MLB's API has no vote
+            totals, so this is the editorial setting; null when unset.
+      required:
+        - award
+        - label
+        - al
+        - nl
+        - unanimous
+    OffseasonAwardsDto:
+      type: object
+      properties:
+        season:
+          type: number
+          description: The season just played
+          example: 2026
+        rows:
+          type: array
+          items:
+            $ref: "#/components/schemas/AwardRowDto"
+      required:
+        - season
+        - rows
+    HallOfFameWatchDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Chase Utley
+        note:
+          type: string
+          example: 59.1% last year · 4th year
+      required:
+        - name
+        - note
+    HallOfFameElectedDto:
+      type: object
+      properties:
+        name:
+          type: string
+          example: Buster Posey
+        percent:
+          type: number
+          example: 87.4
+      required:
+        - name
+        - percent
+    HallOfFameDto:
+      type: object
+      properties:
+        classYear:
+          type: number
+          example: 2027
+        resultsAt:
+          type: string
+          description: ISO datetime of the announcement
+          example: 2027-01-19T23:00:00Z
+        inductionDate:
+          type: string
+          example: 2027-07-25
+        onBallot:
+          type: number
+          example: 27
+        newcomers:
+          type: number
+          example: 14
+        watch:
+          type: array
+          items:
+            $ref: "#/components/schemas/HallOfFameWatchDto"
+        elected:
+          nullable: true
+          description: set after the announcement
+          type: array
+          items:
+            $ref: "#/components/schemas/HallOfFameElectedDto"
+      required:
+        - classYear
+        - resultsAt
+        - inductionDate
+        - onBallot
+        - newcomers
+        - watch
+        - elected
+    SpringMilestoneKey:
+      type: string
+      enum:
+        - pitchersCatchers
+        - springGames
+        - openingNight
+        - openingDay
+    SpringMilestoneDto:
+      type: object
+      properties:
+        date:
+          type: string
+          example: 2027-02-19
+        key:
+          allOf:
+            - $ref: "#/components/schemas/SpringMilestoneKey"
+        label:
+          type: string
+          example: Spring games begin
+        approximate:
+          type: boolean
+          description: true for an editorial, league-wide estimate (pitchers & catchers)
+      required:
+        - date
+        - key
+        - label
+        - approximate
+    OffseasonSpringDto:
+      type: object
+      properties:
+        season:
+          type: number
+          example: 2027
+        milestones:
+          type: array
+          items:
+            $ref: "#/components/schemas/SpringMilestoneDto"
+      required:
+        - season
+        - milestones
+    LaborUpdateDto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: a1b2c3d4
+        date:
+          type: string
+          example: 2026-12-10
+        text:
+          type: string
+          example: First bargaining session since the lockout began
+        sourceUrl:
+          type: string
+          nullable: true
+      required:
+        - id
+        - date
+        - text
+        - sourceUrl
+    OffseasonLaborDto:
+      type: object
+      properties:
+        since:
+          type: string
+          nullable: true
+          description: lockout.since while a lockout is active, else null
+        updates:
+          description: newest first, at most 5
+          type: array
+          items:
+            $ref: "#/components/schemas/LaborUpdateDto"
+        previousLockoutDays:
+          type: number
+          description: Length of the 2021–22 lockout, for context
+          example: 99
+      required:
+        - since
+        - updates
+        - previousLockoutDays
+    OffseasonDto:
+      type: object
+      properties:
+        phase:
+          allOf:
+            - $ref: "#/components/schemas/LeaguePhase"
+        awards:
+          nullable: true
+          description: null until the first winner is announced
+          allOf:
+            - $ref: "#/components/schemas/OffseasonAwardsDto"
+        hallOfFame:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/HallOfFameDto"
+        spring:
+          nullable: true
+          description: the next spring; null during the regular season and postseason
+          allOf:
+            - $ref: "#/components/schemas/OffseasonSpringDto"
+        labor:
+          $ref: "#/components/schemas/OffseasonLaborDto"
+      required:
+        - phase
+        - awards
+        - hallOfFame
+        - spring
+        - labor
+    AddLaborUpdateDto:
+      type: object
+      properties:
+        date:
+          type: string
+          example: 2026-12-10
+        text:
+          type: string
+          maxLength: 140
+        sourceUrl:
+          type: string
+          nullable: true
+      required:
+        - date
+        - text
+    SetDateDto:
+      type: object
+      properties:
+        date:
+          type: string
+          example: 2027-02-09
+      required:
+        - date
+    SetUnanimousDto:
+      type: object
+      properties:
+        value:
+          type: boolean
+      required:
+        - value
     TransactionType:
       type: string
       enum:

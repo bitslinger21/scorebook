@@ -1,0 +1,1257 @@
+{
+  "_about": "Trimmed MLB Stats API responses saved Dec 13, 2026 (PROMPT_api_offseason.md §1): /v1/awards/{id}/recipients?season=2026, /v1/seasons/2027?sportId=1, /v1/schedule?sportId=1&gameType=R 2027-03-24..30. ALREL is MLB's Rivera award (not the BBWAA Reliever of the Year), kept to show it is not used.",
+  "awards2026": {
+    "ALMVP": [
+      {
+        "id": "ALMVP",
+        "season": "2026",
+        "date": "2026-11-12",
+        "team": {
+          "id": 117
+        },
+        "player": {
+          "id": 670541,
+          "nameFirstLast": "Yordan Alvarez"
+        }
+      }
+    ],
+    "NLMVP": [
+      {
+        "id": "NLMVP",
+        "season": "2026",
+        "date": "2026-11-12",
+        "team": {
+          "id": 112
+        },
+        "player": {
+          "id": 691718,
+          "nameFirstLast": "Pete Crow-Armstrong"
+        }
+      }
+    ],
+    "ALCY": [
+      {
+        "id": "ALCY",
+        "season": "2026",
+        "date": "2026-11-11",
+        "team": {
+          "id": 147
+        },
+        "player": {
+          "id": 693645,
+          "nameFirstLast": "Cam Schlittler"
+        }
+      }
+    ],
+    "NLCY": [
+      {
+        "id": "NLCY",
+        "season": "2026",
+        "date": "2026-11-11",
+        "team": {
+          "id": 158
+        },
+        "player": {
+          "id": 694819,
+          "nameFirstLast": "Jacob Misiorowski"
+        }
+      }
+    ],
+    "ALROY": [
+      {
+        "id": "ALROY",
+        "season": "2026",
+        "date": "2026-11-09",
+        "team": {
+          "id": 116
+        },
+        "player": {
+          "id": 805808,
+          "nameFirstLast": "Kevin McGonigle"
+        }
+      }
+    ],
+    "NLROY": [
+      {
+        "id": "NLROY",
+        "season": "2026",
+        "date": "2026-11-09",
+        "team": {
+          "id": 113
+        },
+        "player": {
+          "id": 701398,
+          "nameFirstLast": "Sal Stewart"
+        }
+      }
+    ],
+    "ALMOY": [
+      {
+        "id": "ALMOY",
+        "season": "2026",
+        "date": "2026-11-10",
+        "team": {
+          "id": 145
+        },
+        "player": {
+          "id": 461416,
+          "nameFirstLast": "Will Venable"
+        }
+      }
+    ],
+    "NLMOY": [
+      {
+        "id": "NLMOY",
+        "season": "2026",
+        "date": "2026-11-10",
+        "team": {
+          "id": 158
+        },
+        "player": {
+          "id": 580268,
+          "nameFirstLast": "Pat Murphy"
+        }
+      }
+    ],
+    "ALREL": [
+      {
+        "id": "ALREL",
+        "season": "2026",
+        "date": "2026-11-11",
+        "team": {
+          "id": 139
+        },
+        "player": {
+          "id": 641329,
+          "nameFirstLast": "Bryan Baker"
+        }
+      }
+    ]
+  },
+  "season2027": {
+    "seasonId": "2027",
+    "hasWildcard": true,
+    "preSeasonStartDate": "2027-01-01",
+    "preSeasonEndDate": "2027-02-18",
+    "seasonStartDate": "2027-02-19",
+    "springStartDate": "2027-02-19",
+    "springEndDate": "2027-03-23",
+    "regularSeasonStartDate": "2027-03-24",
+    "lastDate1stHalf": "2027-07-11",
+    "allStarDate": "2027-07-13",
+    "firstDate2ndHalf": "2027-07-16",
+    "regularSeasonEndDate": "2027-09-26",
+    "postSeasonStartDate": "2027-09-27",
+    "postSeasonEndDate": "2027-10-31",
+    "seasonEndDate": "2027-10-31",
+    "offseasonStartDate": "2027-11-01",
+    "offSeasonEndDate": "2027-12-31",
+    "seasonLevelGamedayType": "P",
+    "gameLevelGamedayType": "P",
+    "qualifierPlateAppearances": 3.1,
+    "qualifierOutsPitched": 3.0
+  },
+  "schedule2027": {
+    "dates": [
+      {
+        "date": "2027-03-24",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-25",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 145
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 116
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 141
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 147
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 108
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 158
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 115
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 137
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 143
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 120
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 138
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 113
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 110
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 139
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 140
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 117
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 142
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 118
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 121
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 146
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 133
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 134
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 114
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 112
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 144
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 119
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-26",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 133
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 134
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 110
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 139
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 140
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 117
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 144
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 119
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-27",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 145
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 116
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 133
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 134
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 141
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 147
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 142
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 118
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 143
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 120
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 138
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 113
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 110
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 139
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 121
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 146
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 108
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 158
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 140
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 117
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 115
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 137
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 114
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 112
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 144
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 119
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-28",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 143
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 120
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 141
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 147
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 138
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 113
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 145
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 116
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 121
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 146
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 142
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 118
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 108
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 158
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 115
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 137
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 114
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 112
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-29",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 114
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 116
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 141
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 110
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 134
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 113
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 108
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 139
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 143
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 146
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 121
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 120
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 133
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 147
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 145
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 118
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 144
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 158
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 117
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 115
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 140
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 137
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 138
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 112
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 142
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 119
+                }
+              }
+            }
+          }
+        ]
+      },
+      {
+        "date": "2027-03-30",
+        "games": [
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 114
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 116
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 134
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 113
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 108
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 139
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 143
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 146
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 121
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 120
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 133
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 147
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 145
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 118
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 144
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 158
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 111
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 117
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 115
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 135
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 140
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 136
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 109
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 137
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 138
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 112
+                }
+              }
+            }
+          },
+          {
+            "teams": {
+              "away": {
+                "team": {
+                  "id": 142
+                }
+              },
+              "home": {
+                "team": {
+                  "id": 119
+                }
+              }
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

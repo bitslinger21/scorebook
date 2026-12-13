@@ -23,6 +23,31 @@ import { BASE_PATH, COLLECTION_FORMATS, RequestArgs, BaseAPI, RequiredError } fr
 /**
  * 
  * @export
+ * @interface AddLaborUpdateDto
+ */
+export interface AddLaborUpdateDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof AddLaborUpdateDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AddLaborUpdateDto
+     */
+    'text': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof AddLaborUpdateDto
+     */
+    'sourceUrl'?: string | null;
+}
+/**
+ * 
+ * @export
  * @interface AlertFeedItemDto
  */
 export interface AlertFeedItemDto {
@@ -239,6 +264,93 @@ export const AlertProgDtoTypeEnum = {
 
 export type AlertProgDtoTypeEnum = typeof AlertProgDtoTypeEnum[keyof typeof AlertProgDtoTypeEnum];
 
+/**
+ * 
+ * @export
+ * @interface AwardRowDto
+ */
+export interface AwardRowDto {
+    /**
+     * 
+     * @type {OffseasonAward}
+     * @memberof AwardRowDto
+     */
+    'award': OffseasonAward;
+    /**
+     * 
+     * @type {string}
+     * @memberof AwardRowDto
+     */
+    'label': string;
+    /**
+     * 
+     * @type {AwardRowDtoAl}
+     * @memberof AwardRowDto
+     */
+    'al': AwardRowDtoAl | null;
+    /**
+     * 
+     * @type {AwardRowDtoAl}
+     * @memberof AwardRowDto
+     */
+    'nl': AwardRowDtoAl | null;
+    /**
+     * true only when both winners were unanimous. MLB\'s API has no vote totals, so this is the editorial setting; null when unset.
+     * @type {boolean}
+     * @memberof AwardRowDto
+     */
+    'unanimous': boolean | null;
+}
+/**
+ * 
+ * @export
+ * @interface AwardRowDtoAl
+ */
+export interface AwardRowDtoAl {
+    /**
+     * 
+     * @type {string}
+     * @memberof AwardRowDtoAl
+     */
+    'name': string;
+    /**
+     * MLB person id (a manager\'s too, when MLB has one)
+     * @type {number}
+     * @memberof AwardRowDtoAl
+     */
+    'mlbId': number | null;
+    /**
+     * MLB club id
+     * @type {number}
+     * @memberof AwardRowDtoAl
+     */
+    'teamId': number | null;
+}
+/**
+ * 
+ * @export
+ * @interface AwardWinnerDto
+ */
+export interface AwardWinnerDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof AwardWinnerDto
+     */
+    'name': string;
+    /**
+     * MLB person id (a manager\'s too, when MLB has one)
+     * @type {number}
+     * @memberof AwardWinnerDto
+     */
+    'mlbId': number | null;
+    /**
+     * MLB club id
+     * @type {number}
+     * @memberof AwardWinnerDto
+     */
+    'teamId': number | null;
+}
 /**
  * 
  * @export
@@ -2461,6 +2573,93 @@ export interface GameViewDtoHomeTeamMeta {
 /**
  * 
  * @export
+ * @interface HallOfFameDto
+ */
+export interface HallOfFameDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof HallOfFameDto
+     */
+    'classYear': number;
+    /**
+     * ISO datetime of the announcement
+     * @type {string}
+     * @memberof HallOfFameDto
+     */
+    'resultsAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof HallOfFameDto
+     */
+    'inductionDate': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof HallOfFameDto
+     */
+    'onBallot': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof HallOfFameDto
+     */
+    'newcomers': number;
+    /**
+     * 
+     * @type {Array<HallOfFameWatchDto>}
+     * @memberof HallOfFameDto
+     */
+    'watch': Array<HallOfFameWatchDto>;
+    /**
+     * set after the announcement
+     * @type {Array<HallOfFameElectedDto>}
+     * @memberof HallOfFameDto
+     */
+    'elected': Array<HallOfFameElectedDto> | null;
+}
+/**
+ * 
+ * @export
+ * @interface HallOfFameElectedDto
+ */
+export interface HallOfFameElectedDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof HallOfFameElectedDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof HallOfFameElectedDto
+     */
+    'percent': number;
+}
+/**
+ * 
+ * @export
+ * @interface HallOfFameWatchDto
+ */
+export interface HallOfFameWatchDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof HallOfFameWatchDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof HallOfFameWatchDto
+     */
+    'note': string;
+}
+/**
+ * 
+ * @export
  * @interface HealthCheck200Response
  */
 export interface HealthCheck200Response {
@@ -3025,6 +3224,37 @@ export interface IqQueryResponseDto {
      * @memberof IqQueryResponseDto
      */
     'facts': Array<IqFactDto>;
+}
+/**
+ * 
+ * @export
+ * @interface LaborUpdateDto
+ */
+export interface LaborUpdateDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof LaborUpdateDto
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LaborUpdateDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LaborUpdateDto
+     */
+    'text': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LaborUpdateDto
+     */
+    'sourceUrl': string | null;
 }
 /**
  * 
@@ -3759,6 +3989,210 @@ export interface LockoutDto {
      * @memberof LockoutDto
      */
     'endedAt': string | null;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const OffseasonAward = {
+    Mvp: 'mvp',
+    CyYoung: 'cyYoung',
+    Rookie: 'rookie',
+    Reliever: 'reliever',
+    Manager: 'manager'
+} as const;
+
+export type OffseasonAward = typeof OffseasonAward[keyof typeof OffseasonAward];
+
+
+/**
+ * 
+ * @export
+ * @interface OffseasonAwardsDto
+ */
+export interface OffseasonAwardsDto {
+    /**
+     * The season just played
+     * @type {number}
+     * @memberof OffseasonAwardsDto
+     */
+    'season': number;
+    /**
+     * 
+     * @type {Array<AwardRowDto>}
+     * @memberof OffseasonAwardsDto
+     */
+    'rows': Array<AwardRowDto>;
+}
+/**
+ * 
+ * @export
+ * @interface OffseasonDto
+ */
+export interface OffseasonDto {
+    /**
+     * 
+     * @type {LeaguePhase}
+     * @memberof OffseasonDto
+     */
+    'phase': LeaguePhase;
+    /**
+     * 
+     * @type {OffseasonDtoAwards}
+     * @memberof OffseasonDto
+     */
+    'awards': OffseasonDtoAwards | null;
+    /**
+     * 
+     * @type {OffseasonDtoHallOfFame}
+     * @memberof OffseasonDto
+     */
+    'hallOfFame': OffseasonDtoHallOfFame | null;
+    /**
+     * 
+     * @type {OffseasonDtoSpring}
+     * @memberof OffseasonDto
+     */
+    'spring': OffseasonDtoSpring | null;
+    /**
+     * 
+     * @type {OffseasonLaborDto}
+     * @memberof OffseasonDto
+     */
+    'labor': OffseasonLaborDto;
+}
+/**
+ * null until the first winner is announced
+ * @export
+ * @interface OffseasonDtoAwards
+ */
+export interface OffseasonDtoAwards {
+    /**
+     * The season just played
+     * @type {number}
+     * @memberof OffseasonDtoAwards
+     */
+    'season': number;
+    /**
+     * 
+     * @type {Array<AwardRowDto>}
+     * @memberof OffseasonDtoAwards
+     */
+    'rows': Array<AwardRowDto>;
+}
+/**
+ * 
+ * @export
+ * @interface OffseasonDtoHallOfFame
+ */
+export interface OffseasonDtoHallOfFame {
+    /**
+     * 
+     * @type {number}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'classYear': number;
+    /**
+     * ISO datetime of the announcement
+     * @type {string}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'resultsAt': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'inductionDate': string;
+    /**
+     * 
+     * @type {number}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'onBallot': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'newcomers': number;
+    /**
+     * 
+     * @type {Array<HallOfFameWatchDto>}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'watch': Array<HallOfFameWatchDto>;
+    /**
+     * set after the announcement
+     * @type {Array<HallOfFameElectedDto>}
+     * @memberof OffseasonDtoHallOfFame
+     */
+    'elected': Array<HallOfFameElectedDto> | null;
+}
+/**
+ * the next spring; null during the regular season and postseason
+ * @export
+ * @interface OffseasonDtoSpring
+ */
+export interface OffseasonDtoSpring {
+    /**
+     * 
+     * @type {number}
+     * @memberof OffseasonDtoSpring
+     */
+    'season': number;
+    /**
+     * 
+     * @type {Array<SpringMilestoneDto>}
+     * @memberof OffseasonDtoSpring
+     */
+    'milestones': Array<SpringMilestoneDto>;
+}
+/**
+ * 
+ * @export
+ * @interface OffseasonLaborDto
+ */
+export interface OffseasonLaborDto {
+    /**
+     * lockout.since while a lockout is active, else null
+     * @type {string}
+     * @memberof OffseasonLaborDto
+     */
+    'since': string | null;
+    /**
+     * newest first, at most 5
+     * @type {Array<LaborUpdateDto>}
+     * @memberof OffseasonLaborDto
+     */
+    'updates': Array<LaborUpdateDto>;
+    /**
+     * Length of the 2021–22 lockout, for context
+     * @type {number}
+     * @memberof OffseasonLaborDto
+     */
+    'previousLockoutDays': number;
+}
+/**
+ * 
+ * @export
+ * @interface OffseasonSpringDto
+ */
+export interface OffseasonSpringDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof OffseasonSpringDto
+     */
+    'season': number;
+    /**
+     * 
+     * @type {Array<SpringMilestoneDto>}
+     * @memberof OffseasonSpringDto
+     */
+    'milestones': Array<SpringMilestoneDto>;
 }
 /**
  * 
@@ -5503,6 +5937,32 @@ export interface SeriesGameDto {
 /**
  * 
  * @export
+ * @interface SetDateDto
+ */
+export interface SetDateDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof SetDateDto
+     */
+    'date': string;
+}
+/**
+ * 
+ * @export
+ * @interface SetUnanimousDto
+ */
+export interface SetUnanimousDto {
+    /**
+     * 
+     * @type {boolean}
+     * @memberof SetUnanimousDto
+     */
+    'value': boolean;
+}
+/**
+ * 
+ * @export
  * @interface SplitRowDto
  */
 export interface SplitRowDto {
@@ -5591,6 +6051,53 @@ export interface SplitRowDto {
      */
     'group'?: string;
 }
+/**
+ * 
+ * @export
+ * @interface SpringMilestoneDto
+ */
+export interface SpringMilestoneDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof SpringMilestoneDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {SpringMilestoneKey}
+     * @memberof SpringMilestoneDto
+     */
+    'key': SpringMilestoneKey;
+    /**
+     * 
+     * @type {string}
+     * @memberof SpringMilestoneDto
+     */
+    'label': string;
+    /**
+     * true for an editorial, league-wide estimate (pitchers & catchers)
+     * @type {boolean}
+     * @memberof SpringMilestoneDto
+     */
+    'approximate': boolean;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const SpringMilestoneKey = {
+    PitchersCatchers: 'pitchersCatchers',
+    SpringGames: 'springGames',
+    OpeningNight: 'openingNight',
+    OpeningDay: 'openingDay'
+} as const;
+
+export type SpringMilestoneKey = typeof SpringMilestoneKey[keyof typeof SpringMilestoneKey];
+
+
 /**
  * 
  * @export
@@ -8545,6 +9052,327 @@ export const LeagueApiAxiosParamCreator = function (configuration?: Configuratio
                 options: localVarRequestOptions,
             };
         },
+        /**
+         * 
+         * @summary Admin: add a labor update (text ≤ 140 chars).
+         * @param {string} xAdminKey 
+         * @param {AddLaborUpdateDto} addLaborUpdateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonAddLaborUpdate: async (xAdminKey: string, addLaborUpdateDto: AddLaborUpdateDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonAddLaborUpdate', 'xAdminKey', xAdminKey)
+            // verify required parameter 'addLaborUpdateDto' is not null or undefined
+            assertParamExists('offseasonAddLaborUpdate', 'addLaborUpdateDto', addLaborUpdateDto)
+            const localVarPath = `/league/offseason/labor-updates`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'POST', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(addLaborUpdateDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: clear the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonClearHallOfFame: async (xAdminKey: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonClearHallOfFame', 'xAdminKey', xAdminKey)
+            const localVarPath = `/league/offseason/hall-of-fame`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: clear the pitchers & catchers date.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonClearPitchersCatchers: async (xAdminKey: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonClearPitchersCatchers', 'xAdminKey', xAdminKey)
+            const localVarPath = `/league/offseason/pitchers-catchers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: remove a labor update.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonDeleteLaborUpdate: async (id: string, xAdminKey: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('offseasonDeleteLaborUpdate', 'id', id)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonDeleteLaborUpdate', 'xAdminKey', xAdminKey)
+            const localVarPath = `/league/offseason/labor-updates/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Home\'s Off-season section: the season\'s award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonGet: async (options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            const localVarPath = `/league/offseason`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: replace the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {HallOfFameDto} hallOfFameDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetHallOfFame: async (xAdminKey: string, hallOfFameDto: HallOfFameDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonSetHallOfFame', 'xAdminKey', xAdminKey)
+            // verify required parameter 'hallOfFameDto' is not null or undefined
+            assertParamExists('offseasonSetHallOfFame', 'hallOfFameDto', hallOfFameDto)
+            const localVarPath = `/league/offseason/hall-of-fame`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(hallOfFameDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: set the approximate league-wide pitchers & catchers report date.
+         * @param {string} xAdminKey 
+         * @param {SetDateDto} setDateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetPitchersCatchers: async (xAdminKey: string, setDateDto: SetDateDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonSetPitchersCatchers', 'xAdminKey', xAdminKey)
+            // verify required parameter 'setDateDto' is not null or undefined
+            assertParamExists('offseasonSetPitchersCatchers', 'setDateDto', setDateDto)
+            const localVarPath = `/league/offseason/pitchers-catchers`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(setDateDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: set an award\'s unanimous flag (MLB\'s API has no vote totals).
+         * @param {string} award 
+         * @param {string} xAdminKey 
+         * @param {SetUnanimousDto} setUnanimousDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetUnanimous: async (award: string, xAdminKey: string, setUnanimousDto: SetUnanimousDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'award' is not null or undefined
+            assertParamExists('offseasonSetUnanimous', 'award', award)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('offseasonSetUnanimous', 'xAdminKey', xAdminKey)
+            // verify required parameter 'setUnanimousDto' is not null or undefined
+            assertParamExists('offseasonSetUnanimous', 'setUnanimousDto', setUnanimousDto)
+            const localVarPath = `/league/offseason/awards/{award}/unanimous`
+                .replace(`{${"award"}}`, encodeURIComponent(String(award)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(setUnanimousDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
     }
 };
 
@@ -8577,6 +9405,99 @@ export const LeagueApiFp = function(configuration?: Configuration) {
             const localVarAxiosArgs = await localVarAxiosParamCreator.leagueSetLockout(xAdminKey, updateLockoutDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
+        /**
+         * 
+         * @summary Admin: add a labor update (text ≤ 140 chars).
+         * @param {string} xAdminKey 
+         * @param {AddLaborUpdateDto} addLaborUpdateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonAddLaborUpdate(xAdminKey: string, addLaborUpdateDto: AddLaborUpdateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonAddLaborUpdate(xAdminKey, addLaborUpdateDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: clear the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonClearHallOfFame(xAdminKey: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonClearHallOfFame(xAdminKey, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: clear the pitchers & catchers date.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonClearPitchersCatchers(xAdminKey: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonClearPitchersCatchers(xAdminKey, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: remove a labor update.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonDeleteLaborUpdate(id: string, xAdminKey: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonDeleteLaborUpdate(id, xAdminKey, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Home\'s Off-season section: the season\'s award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonGet(options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonGet(options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: replace the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {HallOfFameDto} hallOfFameDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonSetHallOfFame(xAdminKey: string, hallOfFameDto: HallOfFameDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonSetHallOfFame(xAdminKey, hallOfFameDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: set the approximate league-wide pitchers & catchers report date.
+         * @param {string} xAdminKey 
+         * @param {SetDateDto} setDateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonSetPitchersCatchers(xAdminKey: string, setDateDto: SetDateDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonSetPitchersCatchers(xAdminKey, setDateDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: set an award\'s unanimous flag (MLB\'s API has no vote totals).
+         * @param {string} award 
+         * @param {string} xAdminKey 
+         * @param {SetUnanimousDto} setUnanimousDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async offseasonSetUnanimous(award: string, xAdminKey: string, setUnanimousDto: SetUnanimousDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<OffseasonDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.offseasonSetUnanimous(award, xAdminKey, setUnanimousDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
     }
 };
 
@@ -8606,6 +9527,91 @@ export const LeagueApiFactory = function (configuration?: Configuration, basePat
          */
         leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: any): AxiosPromise<LeagueStatusDto> {
             return localVarFp.leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: add a labor update (text ≤ 140 chars).
+         * @param {string} xAdminKey 
+         * @param {AddLaborUpdateDto} addLaborUpdateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonAddLaborUpdate(xAdminKey: string, addLaborUpdateDto: AddLaborUpdateDto, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonAddLaborUpdate(xAdminKey, addLaborUpdateDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: clear the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonClearHallOfFame(xAdminKey: string, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonClearHallOfFame(xAdminKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: clear the pitchers & catchers date.
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonClearPitchersCatchers(xAdminKey: string, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonClearPitchersCatchers(xAdminKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: remove a labor update.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonDeleteLaborUpdate(id: string, xAdminKey: string, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonDeleteLaborUpdate(id, xAdminKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Home\'s Off-season section: the season\'s award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonGet(options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonGet(options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: replace the Hall of Fame record.
+         * @param {string} xAdminKey 
+         * @param {HallOfFameDto} hallOfFameDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetHallOfFame(xAdminKey: string, hallOfFameDto: HallOfFameDto, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonSetHallOfFame(xAdminKey, hallOfFameDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: set the approximate league-wide pitchers & catchers report date.
+         * @param {string} xAdminKey 
+         * @param {SetDateDto} setDateDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetPitchersCatchers(xAdminKey: string, setDateDto: SetDateDto, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonSetPitchersCatchers(xAdminKey, setDateDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: set an award\'s unanimous flag (MLB\'s API has no vote totals).
+         * @param {string} award 
+         * @param {string} xAdminKey 
+         * @param {SetUnanimousDto} setUnanimousDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        offseasonSetUnanimous(award: string, xAdminKey: string, setUnanimousDto: SetUnanimousDto, options?: any): AxiosPromise<OffseasonDto> {
+            return localVarFp.offseasonSetUnanimous(award, xAdminKey, setUnanimousDto, options).then((request) => request(axios, basePath));
         },
     };
 };
@@ -8639,6 +9645,107 @@ export class LeagueApi extends BaseAPI {
      */
     public leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: AxiosRequestConfig) {
         return LeagueApiFp(this.configuration).leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: add a labor update (text ≤ 140 chars).
+     * @param {string} xAdminKey 
+     * @param {AddLaborUpdateDto} addLaborUpdateDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonAddLaborUpdate(xAdminKey: string, addLaborUpdateDto: AddLaborUpdateDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonAddLaborUpdate(xAdminKey, addLaborUpdateDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: clear the Hall of Fame record.
+     * @param {string} xAdminKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonClearHallOfFame(xAdminKey: string, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonClearHallOfFame(xAdminKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: clear the pitchers & catchers date.
+     * @param {string} xAdminKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonClearPitchersCatchers(xAdminKey: string, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonClearPitchersCatchers(xAdminKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: remove a labor update.
+     * @param {string} id 
+     * @param {string} xAdminKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonDeleteLaborUpdate(id: string, xAdminKey: string, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonDeleteLaborUpdate(id, xAdminKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Home\'s Off-season section: the season\'s award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonGet(options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonGet(options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: replace the Hall of Fame record.
+     * @param {string} xAdminKey 
+     * @param {HallOfFameDto} hallOfFameDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonSetHallOfFame(xAdminKey: string, hallOfFameDto: HallOfFameDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonSetHallOfFame(xAdminKey, hallOfFameDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: set the approximate league-wide pitchers & catchers report date.
+     * @param {string} xAdminKey 
+     * @param {SetDateDto} setDateDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonSetPitchersCatchers(xAdminKey: string, setDateDto: SetDateDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonSetPitchersCatchers(xAdminKey, setDateDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: set an award\'s unanimous flag (MLB\'s API has no vote totals).
+     * @param {string} award 
+     * @param {string} xAdminKey 
+     * @param {SetUnanimousDto} setUnanimousDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public offseasonSetUnanimous(award: string, xAdminKey: string, setUnanimousDto: SetUnanimousDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).offseasonSetUnanimous(award, xAdminKey, setUnanimousDto, options).then((request) => request(this.axios, this.basePath));
     }
 }
 

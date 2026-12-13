@@ -4,11 +4,13 @@ import { AppSetting } from '../persistence/entities/app-setting.entity';
 import { LeagueStatusService } from './league-status.service';
 import { LeagueController } from './league.controller';
 import { LeagueStatusGateway } from './league-status.gateway';
+import { OffseasonController } from './offseason.controller';
+import { OffseasonService, OffseasonSource } from './offseason.service';
 
 @Module({
   imports: [TypeOrmModule.forFeature([AppSetting])],
-  controllers: [LeagueController],
-  providers: [LeagueStatusService],
+  controllers: [LeagueController, OffseasonController],
+  providers: [LeagueStatusService, OffseasonService, OffseasonSource],
   exports: [LeagueStatusService],
 })
 export class LeagueModule {}
