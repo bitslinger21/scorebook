@@ -28,26 +28,47 @@ export function generateSpec(app: INestApplication) {
 }
 
 // The client generator names enum members from their values and drops
-// symbols, so Level's 'A+' and 'A' both became `A` (a duplicate key the
-// client can't compile). Name those members explicitly; the wire values
-// are unchanged.
-const ENUM_VARNAMES: Record<string, Record<string, string>> = {
-  Level: {
-    MLB: 'Mlb',
-    AAA: 'Aaa',
-    AA: 'Aa',
-    'A+': 'APlus',
-    A: 'A',
-    ROK: 'Rok',
-  },
+// symbols, so a level enum's 'A+' and 'A' both became `A` (a duplicate key
+// the client can't compile: Level in 1.0.55, MinorLevel in 1.0.61). Every
+// enum that holds level values gets these names; the wire values are
+// unchanged. Any other enum whose generated names would collide fails
+// spec generation instead of shipping a broken client.
+const LEVEL_VARNAMES: Readonly<Record<string, string>> = {
+  MLB: 'Mlb',
+  AAA: 'Aaa',
+  AA: 'Aa',
+  'A+': 'APlus',
+  A: 'A',
+  ROK: 'Rok',
 };
+
+/** Roughly how the typescript-axios generator names an enum member. */
+function generatedName(v: string): string {
+  const words = v.split(/[^A-Za-z0-9]+/).filter((w) => w !== '');
+  const name = words
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+    .join('');
+  return /^[0-9]/.test(name) ? `_${name}` : name;
+}
 
 function nameEnumMembers(doc: OpenAPIObject): void {
   const schemas = doc.components?.schemas ?? {};
-  for (const [name, names] of Object.entries(ENUM_VARNAMES)) {
-    const schema = schemas[name] as { enum?: unknown[] } | undefined;
-    if (schema?.enum == null) continue;
-    schema['x-enum-varnames'] = schema.enum.map((v) => names[String(v)]);
+  for (const [name, raw] of Object.entries(schemas)) {
+    const schema = raw as { enum?: unknown[]; 'x-enum-varnames'?: string[] };
+    if (!Array.isArray(schema.enum)) continue;
+    const values = schema.enum.map(String);
+    if (values.includes('A+')) {
+      schema['x-enum-varnames'] = values.map(
+        (v) => LEVEL_VARNAMES[v] ?? generatedName(v),
+      );
+    }
+    const names = schema['x-enum-varnames'] ?? values.map(generatedName);
+    const dup = names.find((n, i) => names.indexOf(n) !== i);
+    if (dup != null) {
+      throw new Error(
+        `Enum ${name}: two values would both be named "${dup}" in the generated client; add x-enum-varnames`,
+      );
+    }
   }
 }
 

@@ -2992,7 +2992,7 @@ export interface HotEventsResponseDto {
     'events': Array<HotEventDto>;
 }
 /**
- * 
+ * the injured list; null for the away lists (paternity, bereavement, restricted)
  * @export
  * @enum {string}
  */
@@ -3015,48 +3015,11 @@ export type IlType = typeof IlType[keyof typeof IlType];
  */
 export interface InjuredListDto {
     /**
-     * 
-     * @type {Array<InjuredListEntryDto>}
+     * Ordered 60-day, 15-day, 10-day, 7-day, day-to-day, paternity, bereavement, restricted; oldest first within each
+     * @type {Array<UnavailableEntryDto>}
      * @memberof InjuredListDto
      */
-    'items': Array<InjuredListEntryDto>;
-}
-/**
- * 
- * @export
- * @interface InjuredListEntryDto
- */
-export interface InjuredListEntryDto {
-    /**
-     * 
-     * @type {TransactionPlayerDto}
-     * @memberof InjuredListEntryDto
-     */
-    'player': TransactionPlayerDto;
-    /**
-     * 
-     * @type {IlType}
-     * @memberof InjuredListEntryDto
-     */
-    'ilType': IlType;
-    /**
-     * ISO date the stint began (retroactive date when MLB gives one)
-     * @type {string}
-     * @memberof InjuredListEntryDto
-     */
-    'since': string;
-    /**
-     * 
-     * @type {string}
-     * @memberof InjuredListEntryDto
-     */
-    'injury': string | null;
-    /**
-     * null: MLB does not publish it
-     * @type {string}
-     * @memberof InjuredListEntryDto
-     */
-    'expectedReturn': string | null;
+    'items': Array<UnavailableEntryDto>;
 }
 /**
  * 
@@ -3996,6 +3959,38 @@ export interface LockoutDto {
  * @enum {string}
  */
 
+export const MinorLevel = {
+    Aaa: 'AAA',
+    Aa: 'AA',
+    APlus: 'A+',
+    A: 'A',
+    Rok: 'ROK'
+} as const;
+
+export type MinorLevel = typeof MinorLevel[keyof typeof MinorLevel];
+
+
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const MinorsHow = {
+    Optioned: 'optioned',
+    Outrighted: 'outrighted',
+    Assigned: 'assigned'
+} as const;
+
+export type MinorsHow = typeof MinorsHow[keyof typeof MinorsHow];
+
+
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
 export const OffseasonAward = {
     Mvp: 'mvp',
     CyYoung: 'cyYoung',
@@ -4662,6 +4657,114 @@ export const PlayerSplitsDtoTimeframeEnum = {
 } as const;
 
 export type PlayerSplitsDtoTimeframeEnum = typeof PlayerSplitsDtoTimeframeEnum[keyof typeof PlayerSplitsDtoTimeframeEnum];
+
+/**
+ * 
+ * @export
+ * @interface PlayerStatusDto
+ */
+export interface PlayerStatusDto {
+    /**
+     * 
+     * @type {PlayerStatusKind}
+     * @memberof PlayerStatusDto
+     */
+    'kind': PlayerStatusKind;
+    /**
+     * 
+     * @type {PlayerStatusDtoEntry}
+     * @memberof PlayerStatusDto
+     */
+    'entry': PlayerStatusDtoEntry | null;
+    /**
+     * 
+     * @type {MinorLevel}
+     * @memberof PlayerStatusDto
+     */
+    'level': MinorLevel | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof PlayerStatusDto
+     */
+    'teamName': string | null;
+    /**
+     * minors: ISO date he went down
+     * @type {string}
+     * @memberof PlayerStatusDto
+     */
+    'since': string | null;
+    /**
+     * 
+     * @type {MinorsHow}
+     * @memberof PlayerStatusDto
+     */
+    'how': MinorsHow | null;
+}
+/**
+ * 
+ * @export
+ * @interface PlayerStatusDtoEntry
+ */
+export interface PlayerStatusDtoEntry {
+    /**
+     * 
+     * @type {TransactionPlayerDto}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'player': TransactionPlayerDto;
+    /**
+     * 
+     * @type {UnavailableList}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'list': UnavailableList;
+    /**
+     * the injured list; null for the away lists (paternity, bereavement, restricted)
+     * @type {IlType}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'ilType': IlType | null;
+    /**
+     * ISO date the list applies from (the retroactive date when MLB gives one)
+     * @type {string}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'since': string;
+    /**
+     * injured lists only
+     * @type {string}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'injury': string | null;
+    /**
+     * club-given or editorial only; MLB publishes none, never computed
+     * @type {string}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'expectedReturn': string | null;
+    /**
+     * The EARLIEST date he may come off the list (not an expected return): since + 60/15/10/7 days for the injured lists, + 3 for paternity, + 7 for bereavement; null for restricted and day-to-day
+     * @type {string}
+     * @memberof PlayerStatusDtoEntry
+     */
+    'eligibleOn': string | null;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const PlayerStatusKind = {
+    Active: 'active',
+    Unavailable: 'unavailable',
+    Minors: 'minors',
+    Unaffiliated: 'unaffiliated'
+} as const;
+
+export type PlayerStatusKind = typeof PlayerStatusKind[keyof typeof PlayerStatusKind];
+
 
 /**
  * 
@@ -6688,6 +6791,94 @@ export const TransactionType = {
 } as const;
 
 export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
+
+
+/**
+ * 
+ * @export
+ * @interface UnavailableCountDto
+ */
+export interface UnavailableCountDto {
+    /**
+     * on an injured list
+     * @type {number}
+     * @memberof UnavailableCountDto
+     */
+    'il': number;
+    /**
+     * on the paternity, bereavement or restricted list
+     * @type {number}
+     * @memberof UnavailableCountDto
+     */
+    'away': number;
+}
+/**
+ * 
+ * @export
+ * @interface UnavailableEntryDto
+ */
+export interface UnavailableEntryDto {
+    /**
+     * 
+     * @type {TransactionPlayerDto}
+     * @memberof UnavailableEntryDto
+     */
+    'player': TransactionPlayerDto;
+    /**
+     * 
+     * @type {UnavailableList}
+     * @memberof UnavailableEntryDto
+     */
+    'list': UnavailableList;
+    /**
+     * the injured list; null for the away lists (paternity, bereavement, restricted)
+     * @type {IlType}
+     * @memberof UnavailableEntryDto
+     */
+    'ilType': IlType | null;
+    /**
+     * ISO date the list applies from (the retroactive date when MLB gives one)
+     * @type {string}
+     * @memberof UnavailableEntryDto
+     */
+    'since': string;
+    /**
+     * injured lists only
+     * @type {string}
+     * @memberof UnavailableEntryDto
+     */
+    'injury': string | null;
+    /**
+     * club-given or editorial only; MLB publishes none, never computed
+     * @type {string}
+     * @memberof UnavailableEntryDto
+     */
+    'expectedReturn': string | null;
+    /**
+     * The EARLIEST date he may come off the list (not an expected return): since + 60/15/10/7 days for the injured lists, + 3 for paternity, + 7 for bereavement; null for restricted and day-to-day
+     * @type {string}
+     * @memberof UnavailableEntryDto
+     */
+    'eligibleOn': string | null;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const UnavailableList = {
+    _60Day: '60-day',
+    _15Day: '15-day',
+    _10Day: '10-day',
+    _7Day: '7-day',
+    DayToDay: 'day-to-day',
+    Paternity: 'paternity',
+    Bereavement: 'bereavement',
+    Restricted: 'restricted'
+} as const;
+
+export type UnavailableList = typeof UnavailableList[keyof typeof UnavailableList];
 
 
 /**
@@ -9986,6 +10177,43 @@ export const PlayersApiAxiosParamCreator = function (configuration?: Configurati
         },
         /**
          * 
+         * @summary Where each player is now (active, on a list, in the minors, unaffiliated), keyed by mlbId; ids MLB doesn\'t know are left out. At most 50 ids. Cached 60 s in season, 5 min otherwise.
+         * @param {string} ids comma-separated mlbIds (≤ 50)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        playersGetStatuses: async (ids: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'ids' is not null or undefined
+            assertParamExists('playersGetStatuses', 'ids', ids)
+            const localVarPath = `/players/status`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (ids !== undefined) {
+                localVarQueryParameter['ids'] = ids;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @param {number} batterId 
          * @param {number} pitcherId 
          * @param {*} [options] Override http request option.
@@ -10138,6 +10366,17 @@ export const PlayersApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Where each player is now (active, on a list, in the minors, unaffiliated), keyed by mlbId; ids MLB doesn\'t know are left out. At most 50 ids. Cached 60 s in season, 5 min otherwise.
+         * @param {string} ids comma-separated mlbIds (≤ 50)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async playersGetStatuses(ids: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<{ [key: string]: PlayerStatusDto; }>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.playersGetStatuses(ids, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @param {number} batterId 
          * @param {number} pitcherId 
          * @param {*} [options] Override http request option.
@@ -10227,6 +10466,16 @@ export const PlayersApiFactory = function (configuration?: Configuration, basePa
          */
         playersGetPlayerTeam(mlbId: number, options?: any): AxiosPromise<PlayerTeamDto> {
             return localVarFp.playersGetPlayerTeam(mlbId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Where each player is now (active, on a list, in the minors, unaffiliated), keyed by mlbId; ids MLB doesn\'t know are left out. At most 50 ids. Cached 60 s in season, 5 min otherwise.
+         * @param {string} ids comma-separated mlbIds (≤ 50)
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        playersGetStatuses(ids: string, options?: any): AxiosPromise<{ [key: string]: PlayerStatusDto; }> {
+            return localVarFp.playersGetStatuses(ids, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -10328,6 +10577,18 @@ export class PlayersApi extends BaseAPI {
      */
     public playersGetPlayerTeam(mlbId: number, options?: AxiosRequestConfig) {
         return PlayersApiFp(this.configuration).playersGetPlayerTeam(mlbId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Where each player is now (active, on a list, in the minors, unaffiliated), keyed by mlbId; ids MLB doesn\'t know are left out. At most 50 ids. Cached 60 s in season, 5 min otherwise.
+     * @param {string} ids comma-separated mlbIds (≤ 50)
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof PlayersApi
+     */
+    public playersGetStatuses(ids: string, options?: AxiosRequestConfig) {
+        return PlayersApiFp(this.configuration).playersGetStatuses(ids, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -10780,7 +11041,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
     return {
         /**
          * 
-         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @summary Why a club\'s players are off the active roster: injured lists (60-day, 15-day, 10-day, 7-day) then the paternity, bereavement and restricted lists, oldest first within each. Each entry has `list` and `eligibleOn` (the earliest return date, not an expected one). Cached 60 s in season, 5 min otherwise.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -10789,6 +11050,40 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
             // verify required parameter 'teamId' is not null or undefined
             assertParamExists('transactionsGetInjuredList', 'teamId', teamId)
             const localVarPath = `/team/{teamId}/injured-list`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary How many of the club\'s players are on an injured list (il) and on an away list (away), for a pill.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetInjuredListCount: async (teamId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('transactionsGetInjuredListCount', 'teamId', teamId)
+            const localVarPath = `/team/{teamId}/injured-list/count`
                 .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
             // use dummy base URL string because the URL constructor only accepts absolute URLs.
             const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
@@ -10918,6 +11213,40 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
+         * @summary Where the player is now: active, unavailable (with the list), in the minors (level, team, since, how) or unaffiliated.
+         * @param {number} mlbId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetPlayerStatus: async (mlbId: number, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'mlbId' is not null or undefined
+            assertParamExists('transactionsGetPlayerStatus', 'mlbId', mlbId)
+            const localVarPath = `/player/{mlbId}/status`
+                .replace(`{${"mlbId"}}`, encodeURIComponent(String(mlbId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
@@ -10982,13 +11311,24 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
-         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @summary Why a club\'s players are off the active roster: injured lists (60-day, 15-day, 10-day, 7-day) then the paternity, bereavement and restricted lists, oldest first within each. Each entry has `list` and `eligibleOn` (the earliest return date, not an expected one). Cached 60 s in season, 5 min otherwise.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         async transactionsGetInjuredList(teamId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<InjuredListDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetInjuredList(teamId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary How many of the club\'s players are on an injured list (il) and on an away list (away), for a pill.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetInjuredListCount(teamId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<UnavailableCountDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetInjuredListCount(teamId, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -11022,6 +11362,17 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Where the player is now: active, unavailable (with the list), in the minors (level, team, since, how) or unaffiliated.
+         * @param {number} mlbId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetPlayerStatus(mlbId: number, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlayerStatusDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetPlayerStatus(mlbId, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
@@ -11047,13 +11398,23 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
     return {
         /**
          * 
-         * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+         * @summary Why a club\'s players are off the active roster: injured lists (60-day, 15-day, 10-day, 7-day) then the paternity, bereavement and restricted lists, oldest first within each. Each entry has `list` and `eligibleOn` (the earliest return date, not an expected one). Cached 60 s in season, 5 min otherwise.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
          */
         transactionsGetInjuredList(teamId: number, options?: any): AxiosPromise<InjuredListDto> {
             return localVarFp.transactionsGetInjuredList(teamId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary How many of the club\'s players are on an injured list (il) and on an away list (away), for a pill.
+         * @param {number} teamId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetInjuredListCount(teamId: number, options?: any): AxiosPromise<UnavailableCountDto> {
+            return localVarFp.transactionsGetInjuredListCount(teamId, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -11084,6 +11445,16 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
+         * @summary Where the player is now: active, unavailable (with the list), in the minors (level, team, since, how) or unaffiliated.
+         * @param {number} mlbId 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetPlayerStatus(mlbId: number, options?: any): AxiosPromise<PlayerStatusDto> {
+            return localVarFp.transactionsGetPlayerStatus(mlbId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
@@ -11108,7 +11479,7 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
 export class TransactionsApi extends BaseAPI {
     /**
      * 
-     * @summary One club\'s current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.
+     * @summary Why a club\'s players are off the active roster: injured lists (60-day, 15-day, 10-day, 7-day) then the paternity, bereavement and restricted lists, oldest first within each. Each entry has `list` and `eligibleOn` (the earliest return date, not an expected one). Cached 60 s in season, 5 min otherwise.
      * @param {number} teamId 
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -11116,6 +11487,18 @@ export class TransactionsApi extends BaseAPI {
      */
     public transactionsGetInjuredList(teamId: number, options?: AxiosRequestConfig) {
         return TransactionsApiFp(this.configuration).transactionsGetInjuredList(teamId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary How many of the club\'s players are on an injured list (il) and on an away list (away), for a pill.
+     * @param {number} teamId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetInjuredListCount(teamId: number, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetInjuredListCount(teamId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**
@@ -11147,6 +11530,18 @@ export class TransactionsApi extends BaseAPI {
      */
     public transactionsGetPlayer(mlbId: number, types?: string, scope?: 'all' | 'mlb', options?: AxiosRequestConfig) {
         return TransactionsApiFp(this.configuration).transactionsGetPlayer(mlbId, types, scope, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Where the player is now: active, unavailable (with the list), in the minors (level, team, since, how) or unaffiliated.
+     * @param {number} mlbId 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetPlayerStatus(mlbId: number, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetPlayerStatus(mlbId, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

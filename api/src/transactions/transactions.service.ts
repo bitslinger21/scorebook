@@ -4,17 +4,16 @@ import { Brackets, In, Repository } from 'typeorm';
 import { Transaction } from '../persistence/entities/transaction.entity';
 import { LeagueStatusService } from '../league/league-status.service';
 import { direction } from './transactions.classify';
+import { deriveUnavailable, isInjuredList } from './availability.compute';
 import {
-  IL_TYPES,
   LEGACY_TX_TYPES,
   TX_TYPES,
-  type IlType,
   type Level,
   type TxType,
 } from './transactions.types';
 import {
   InjuredListDto,
-  InjuredListEntryDto,
+  UnavailableEntryDto,
   TransactionDto,
   TransactionListDto,
 } from './dtos/transaction.dto';
@@ -28,9 +27,6 @@ const MAX_LIMIT = 200;
 const HOT_TTL_MS = 60_000;
 const COLD_TTL_MS = 5 * 60_000;
 const YMD = /^\d{4}-\d{2}-\d{2}$/;
-const IL_ORDER: Readonly<Record<IlType, number>> = Object.fromEntries(
-  IL_TYPES.map((t, i) => [t, i]),
-) as Record<IlType, number>;
 
 export type LeagueQuery = {
   from?: string;
@@ -174,62 +170,9 @@ export function toDto(r: Transaction, teamId?: number): TransactionDto {
 export function deriveInjuredList(
   rows: readonly Transaction[],
   teamId: number,
-): InjuredListEntryDto[] {
-  const byPerson = new Map<number, Transaction[]>();
-  for (const r of rows) {
-    const list = byPerson.get(r.personId) ?? [];
-    list.push(r);
-    byPerson.set(r.personId, list);
-  }
-  const out: InjuredListEntryDto[] = [];
-  for (const list of byPerson.values()) {
-    const defining = list
-      .filter(
-        (r) =>
-          (r.type != null &&
-            (LEGACY_TX_TYPES as readonly string[]).includes(r.type) &&
-            !(r.type === 'injury' && r.statusAction == null)) ||
-          r.statusAction === 'activated',
-      )
-      .sort(
-        (a, b) =>
-          a.moveDate.localeCompare(b.moveDate) || a.providerId - b.providerId,
-      );
-    const last = defining[defining.length - 1];
-    if (
-      last == null ||
-      last.type !== 'injury' ||
-      (last.statusAction !== 'placed' && last.statusAction !== 'transferred') ||
-      last.toTeamId !== teamId ||
-      last.toLevel !== 'MLB' ||
-      last.ilType == null
-    ) {
-      continue;
-    }
-    // The stint began at the latest placement on or before this move.
-    let placed: Transaction | undefined;
-    for (let i = defining.length - 1; i >= 0; i--) {
-      if (defining[i].statusAction === 'placed') {
-        placed = defining[i];
-        break;
-      }
-      if (defining[i].statusAction !== 'transferred') break;
-    }
-    out.push({
-      player: player(last),
-      ilType: last.ilType as IlType,
-      since: placed?.ilSince ?? placed?.moveDate ?? last.moveDate,
-      injury: last.injury ?? placed?.injury ?? null,
-      expectedReturn: null,
-    });
-  }
-  out.sort(
-    (a, b) =>
-      IL_ORDER[a.ilType] - IL_ORDER[b.ilType] ||
-      a.since.localeCompare(b.since) ||
-      a.player.name.localeCompare(b.player.name),
-  );
-  return out;
+): UnavailableEntryDto[] {
+  // The injured lists only (the away lists are the availability endpoint's).
+  return deriveUnavailable(rows, teamId).filter((e) => isInjuredList(e.list));
 }
 
 @Injectable()
@@ -325,27 +268,49 @@ export class TransactionsService {
     });
   }
 
+  /**
+   * The club's unavailable players from its stored moves alone (injured and
+   * away lists). The availability service prefers MLB's roster status codes
+   * and falls back to this.
+   */
   async injuredList(teamId: number): Promise<InjuredListDto> {
-    return this.cached(JSON.stringify(['il', teamId]), async () => {
-      const since = new Date(Date.now() - 400 * 24 * 3600_000)
-        .toISOString()
-        .slice(0, 10);
-      const candidates = await this.repo
-        .createQueryBuilder('t')
-        .select('DISTINCT t.personId', 'personId')
-        .where('t.type = :inj', { inj: 'injury' })
-        .andWhere('t.toTeamId = :team', { team: teamId })
-        .andWhere('t.toLevel = :mlb', { mlb: 'MLB' })
-        .andWhere('t.statusAction IN (:...acts)', {
-          acts: ['placed', 'transferred'],
-        })
-        .andWhere('t.moveDate >= :since', { since })
-        .getRawMany<{ personId: number }>();
-      const ids = candidates.map((c) => Number(c.personId));
-      if (ids.length === 0) return { items: [] };
-      const rows = await this.repo.find({ where: { personId: In(ids) } });
-      return { items: deriveInjuredList(rows, teamId) };
-    });
+    return this.cached(JSON.stringify(['il', teamId]), async () => ({
+      items: deriveUnavailable(await this.unavailableRows(teamId), teamId),
+    }));
+  }
+
+  /** Every stored move of the players placed on a list by this club in the last 400 days. */
+  async unavailableRows(
+    teamId: number,
+    extraIds: readonly number[] = [],
+  ): Promise<Transaction[]> {
+    const since = new Date(Date.now() - 400 * 24 * 3600_000)
+      .toISOString()
+      .slice(0, 10);
+    const candidates = await this.repo
+      .createQueryBuilder('t')
+      .select('DISTINCT t.personId', 'personId')
+      .where('t.toTeamId = :team', { team: teamId })
+      .andWhere('t.toLevel = :mlb', { mlb: 'MLB' })
+      .andWhere(
+        new Brackets((b) =>
+          b
+            .where('(t.type = :inj AND t.statusAction IN (:...acts))', {
+              inj: 'injury',
+              acts: ['placed', 'transferred'],
+            })
+            .orWhere('(t.awayList IS NOT NULL AND t.statusAction = :placed)', {
+              placed: 'placed',
+            }),
+        ),
+      )
+      .andWhere('t.moveDate >= :since', { since })
+      .getRawMany<{ personId: number }>();
+    const ids = [
+      ...new Set([...candidates.map((c) => Number(c.personId)), ...extraIds]),
+    ];
+    if (ids.length === 0) return [];
+    return this.repo.find({ where: { personId: In(ids) } });
   }
 
   private async page(

@@ -5,6 +5,7 @@ import { Transaction } from '../persistence/entities/transaction.entity';
 import { AppSetting } from '../persistence/entities/app-setting.entity';
 import { PlayerTransactionsSync } from '../persistence/entities/player-transactions-sync.entity';
 import { PlayerTransactionsService } from './player-transactions.service';
+import { AvailabilityService } from './availability.service';
 import { LeagueModule } from '../league/league.module';
 import { TransactionsController } from './transactions.controller';
 import { TransactionsService } from './transactions.service';
@@ -26,9 +27,14 @@ import {
   providers: [
     TransactionsService,
     PlayerTransactionsService,
+    AvailabilityService,
     TransactionsSource,
   ],
-  exports: [TransactionsService, PlayerTransactionsService],
+  exports: [
+    TransactionsService,
+    PlayerTransactionsService,
+    AvailabilityService,
+  ],
 })
 export class TransactionsModule {}
 
@@ -52,12 +58,14 @@ export class TransactionsIngestModule implements OnModuleInit {
     private readonly ingest: TransactionsIngestService,
     private readonly endpoints: TransactionsService,
     private readonly players: PlayerTransactionsService,
+    private readonly availability: AvailabilityService,
   ) {}
 
   onModuleInit(): void {
     this.ingest.onWrite = () => {
       this.endpoints.invalidate();
       this.players.invalidate();
+      this.availability.invalidate();
     };
   }
 }

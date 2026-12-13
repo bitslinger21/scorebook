@@ -1,0 +1,769 @@
+{
+  "_about": "Real MLB rows saved Dec 13, 2026 (PROMPT_api_unavailable.md §5): away-list placements/activations (Kimbrel bereavement, Darvish restricted MLB, Humberto Cruz restricted at Single-A, Mason Miller bereavement) and the Padres 40-man roster on 2026-06-15 (Miller BRV).",
+  "transactions": [
+    {
+      "id": 891566,
+      "date": "2026-03-13",
+      "person": {
+        "id": 814232,
+        "link": "/api/v1/people/814232",
+        "fullName": "Humberto Cruz",
+        "nameSlug": "humberto-cruz-814232"
+      },
+      "toTeam": {
+        "id": 103,
+        "link": "/api/v1/teams/103",
+        "name": "Lake Elsinore Storm"
+      },
+      "fromTeam": {
+        "id": 103,
+        "link": "/api/v1/teams/103",
+        "name": "Lake Elsinore Storm"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "Lake Elsinore Storm placed RHP Humberto Cruz on the restricted list.",
+      "effectiveDate": "2026-03-13",
+      "resolutionDate": "2026-03-13"
+    },
+    {
+      "id": 893708,
+      "date": "2026-03-25",
+      "person": {
+        "id": 506433,
+        "link": "/api/v1/people/506433",
+        "fullName": "Yu Darvish",
+        "nameSlug": "yu-darvish-506433"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "fromTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres placed RHP Yu Darvish on the restricted list.",
+      "effectiveDate": "2026-03-25",
+      "resolutionDate": "2026-03-25"
+    },
+    {
+      "id": 918618,
+      "date": "2026-06-15",
+      "person": {
+        "id": 695243,
+        "link": "/api/v1/people/695243",
+        "fullName": "Mason Miller",
+        "nameSlug": "mason-miller-695243"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres placed RHP Mason Miller on the bereavement list.",
+      "effectiveDate": "2026-06-15",
+      "resolutionDate": "2026-06-15"
+    },
+    {
+      "id": 920268,
+      "date": "2026-06-19",
+      "person": {
+        "id": 695243,
+        "link": "/api/v1/people/695243",
+        "fullName": "Mason Miller",
+        "nameSlug": "mason-miller-695243"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres activated RHP Mason Miller from the bereavement list.",
+      "effectiveDate": "2026-06-19",
+      "resolutionDate": "2026-06-19"
+    },
+    {
+      "id": 943245,
+      "date": "2026-09-19",
+      "person": {
+        "id": 518886,
+        "link": "/api/v1/people/518886",
+        "fullName": "Craig Kimbrel",
+        "nameSlug": "craig-kimbrel-518886"
+      },
+      "toTeam": {
+        "id": 118,
+        "link": "/api/v1/teams/118",
+        "name": "Kansas City Royals"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "Kansas City Royals placed RHP Craig Kimbrel on the bereavement list.",
+      "effectiveDate": "2026-09-19",
+      "resolutionDate": "2026-09-19"
+    },
+    {
+      "id": 944483,
+      "date": "2026-09-29",
+      "person": {
+        "id": 518886,
+        "link": "/api/v1/people/518886",
+        "fullName": "Craig Kimbrel",
+        "nameSlug": "craig-kimbrel-518886"
+      },
+      "toTeam": {
+        "id": 118,
+        "link": "/api/v1/teams/118",
+        "name": "Kansas City Royals"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "Kansas City Royals activated RHP Craig Kimbrel from the bereavement list.",
+      "effectiveDate": "2026-09-29",
+      "resolutionDate": "2026-09-29"
+    },
+    {
+      "id": 945209,
+      "date": "2026-10-06",
+      "person": {
+        "id": 695243,
+        "link": "/api/v1/people/695243",
+        "fullName": "Mason Miller",
+        "nameSlug": "mason-miller-695243"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres placed RHP Mason Miller on the paternity list.",
+      "effectiveDate": "2026-10-06",
+      "resolutionDate": "2026-10-06"
+    },
+    {
+      "id": 945348,
+      "date": "2026-10-07",
+      "person": {
+        "id": 695243,
+        "link": "/api/v1/people/695243",
+        "fullName": "Mason Miller",
+        "nameSlug": "mason-miller-695243"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres activated RHP Mason Miller from the paternity list.",
+      "effectiveDate": "2026-10-07",
+      "resolutionDate": "2026-10-07"
+    },
+    {
+      "id": 951261,
+      "date": "2026-10-29",
+      "person": {
+        "id": 506433,
+        "link": "/api/v1/people/506433",
+        "fullName": "Yu Darvish",
+        "nameSlug": "yu-darvish-506433"
+      },
+      "toTeam": {
+        "id": 135,
+        "link": "/api/v1/teams/135",
+        "name": "San Diego Padres"
+      },
+      "typeCode": "SC",
+      "typeDesc": "Status Change",
+      "description": "San Diego Padres activated RHP Yu Darvish from the restricted list.",
+      "effectiveDate": "2026-10-29",
+      "resolutionDate": "2026-10-29"
+    }
+  ],
+  "padres40Man20260615": [
+    {
+      "person": {
+        "id": 670970,
+        "fullName": "Adrian Morejon"
+      },
+      "jerseyNumber": "50",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 689690,
+        "fullName": "Alek Jacob"
+      },
+      "jerseyNumber": "37",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 675448,
+        "fullName": "Blake Hunt"
+      },
+      "jerseyNumber": "26",
+      "position": {
+        "abbreviation": "C"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 699134,
+        "fullName": "Bradgley Rodriguez"
+      },
+      "jerseyNumber": "72",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 663773,
+        "fullName": "Bryan Hoeing"
+      },
+      "jerseyNumber": "78",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D60"
+      }
+    },
+    {
+      "person": {
+        "id": 688158,
+        "fullName": "David Morgan"
+      },
+      "jerseyNumber": "66",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 665487,
+        "fullName": "Fernando Tatis Jr."
+      },
+      "jerseyNumber": "23",
+      "position": {
+        "abbreviation": "RF"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 666023,
+        "fullName": "Freddy Fermin"
+      },
+      "jerseyNumber": "54",
+      "position": {
+        "abbreviation": "C"
+      },
+      "status": {
+        "code": "D7"
+      }
+    },
+    {
+      "person": {
+        "id": 678184,
+        "fullName": "Garrett Hawkins"
+      },
+      "jerseyNumber": "59",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 657757,
+        "fullName": "Gavin Sheets"
+      },
+      "jerseyNumber": "30",
+      "position": {
+        "abbreviation": "1B"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 608566,
+        "fullName": "Germán Márquez"
+      },
+      "jerseyNumber": "33",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D15"
+      }
+    },
+    {
+      "person": {
+        "id": 656288,
+        "fullName": "Griffin Canning"
+      },
+      "jerseyNumber": "17",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 676664,
+        "fullName": "JP Sears"
+      },
+      "jerseyNumber": "38",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 701538,
+        "fullName": "Jackson Merrill"
+      },
+      "jerseyNumber": "3",
+      "position": {
+        "abbreviation": "CF"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 630105,
+        "fullName": "Jake Cronenworth"
+      },
+      "jerseyNumber": "9",
+      "position": {
+        "abbreviation": "2B"
+      },
+      "status": {
+        "code": "D7"
+      }
+    },
+    {
+      "person": {
+        "id": 687749,
+        "fullName": "Jase Bowen"
+      },
+      "jerseyNumber": "4",
+      "position": {
+        "abbreviation": "RF"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 592094,
+        "fullName": "Jason Adam"
+      },
+      "jerseyNumber": "40",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 669093,
+        "fullName": "Jeremiah Estrada"
+      },
+      "jerseyNumber": "56",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D15"
+      }
+    },
+    {
+      "person": {
+        "id": 666745,
+        "fullName": "Jhony Brito"
+      },
+      "jerseyNumber": "76",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 666745,
+        "fullName": "Jhony Brito"
+      },
+      "jerseyNumber": "76",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 605397,
+        "fullName": "Joe Musgrove"
+      },
+      "jerseyNumber": "44",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D60"
+      }
+    },
+    {
+      "person": {
+        "id": 606996,
+        "fullName": "Kyle Hart"
+      },
+      "jerseyNumber": "68",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 669134,
+        "fullName": "Luis Campusano"
+      },
+      "jerseyNumber": "12",
+      "position": {
+        "abbreviation": "C"
+      },
+      "status": {
+        "code": "D10"
+      }
+    },
+    {
+      "person": {
+        "id": 592518,
+        "fullName": "Manny Machado"
+      },
+      "jerseyNumber": "13",
+      "position": {
+        "abbreviation": "3B"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 669200,
+        "fullName": "Mason McCoy"
+      },
+      "jerseyNumber": "18",
+      "position": {
+        "abbreviation": "2B"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 695243,
+        "fullName": "Mason Miller"
+      },
+      "jerseyNumber": "22",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "BRV"
+      }
+    },
+    {
+      "person": {
+        "id": 663362,
+        "fullName": "Matt Waldron"
+      },
+      "jerseyNumber": "61",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D15"
+      }
+    },
+    {
+      "person": {
+        "id": 650633,
+        "fullName": "Michael King"
+      },
+      "jerseyNumber": "34",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 609280,
+        "fullName": "Miguel Andujar"
+      },
+      "jerseyNumber": "41",
+      "position": {
+        "abbreviation": "DH"
+      },
+      "status": {
+        "code": "D10"
+      }
+    },
+    {
+      "person": {
+        "id": 700280,
+        "fullName": "Miguel Mendez"
+      },
+      "jerseyNumber": "62",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "RM"
+      }
+    },
+    {
+      "person": {
+        "id": 601713,
+        "fullName": "Nick Pivetta"
+      },
+      "jerseyNumber": "27",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "D60"
+      }
+    },
+    {
+      "person": {
+        "id": 669256,
+        "fullName": "Nick Solak"
+      },
+      "jerseyNumber": "15",
+      "position": {
+        "abbreviation": "1B"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 657656,
+        "fullName": "Ramón Laureano"
+      },
+      "jerseyNumber": "5",
+      "position": {
+        "abbreviation": "LF"
+      },
+      "status": {
+        "code": "D60"
+      }
+    },
+    {
+      "person": {
+        "id": 681190,
+        "fullName": "Randy Vásquez"
+      },
+      "jerseyNumber": "98",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 660710,
+        "fullName": "Rodolfo Durán"
+      },
+      "jerseyNumber": "48",
+      "position": {
+        "abbreviation": "C"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 676760,
+        "fullName": "Ron Marinaccio"
+      },
+      "jerseyNumber": "97",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 669392,
+        "fullName": "Samad Taylor"
+      },
+      "jerseyNumber": "0",
+      "position": {
+        "abbreviation": "LF"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 823550,
+        "fullName": "Sung-Mun Song"
+      },
+      "jerseyNumber": "24",
+      "position": {
+        "abbreviation": "2B"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 664034,
+        "fullName": "Ty France"
+      },
+      "jerseyNumber": "25",
+      "position": {
+        "abbreviation": "1B"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 621111,
+        "fullName": "Walker Buehler"
+      },
+      "jerseyNumber": "10",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 593974,
+        "fullName": "Wandy Peralta"
+      },
+      "jerseyNumber": "58",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 695238,
+        "fullName": "Will Wagner"
+      },
+      "jerseyNumber": "7",
+      "position": {
+        "abbreviation": "DH"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 593428,
+        "fullName": "Xander Bogaerts"
+      },
+      "jerseyNumber": "2",
+      "position": {
+        "abbreviation": "SS"
+      },
+      "status": {
+        "code": "A"
+      }
+    },
+    {
+      "person": {
+        "id": 673513,
+        "fullName": "Yuki Matsui"
+      },
+      "jerseyNumber": "1",
+      "position": {
+        "abbreviation": "P"
+      },
+      "status": {
+        "code": "A"
+      }
+    }
+  ]
+}

@@ -37,6 +37,11 @@ export const IL_TYPES = [
 ] as const;
 export type IlType = (typeof IL_TYPES)[number];
 
+// The lists that take a player off the active roster without an injury
+// (PROMPT_api_unavailable.md §2).
+export const AWAY_LISTS = ['paternity', 'bereavement', 'restricted'] as const;
+export type AwayList = (typeof AWAY_LISTS)[number];
+
 // MLB `sport.id` → level.
 export const SPORT_LEVEL: Readonly<Record<number, Level>> = {
   1: 'MLB',
@@ -72,6 +77,7 @@ export type MlbTeam = {
 
 export type MlbRosterEntry = {
   jerseyNumber?: string;
+  status?: { code?: string };
   team?: { id: number; parentOrgId?: number };
   startDate?: string;
   endDate?: string | null;
@@ -81,6 +87,9 @@ export type MlbRosterEntry = {
 /** One person of GET /api/v1/people?personIds=…&hydrate=rosterEntries */
 export type MlbPersonWithRoster = {
   id: number;
+  /** with hydrate=currentTeam (availability) */
+  currentTeam?: { id: number; name?: string };
+  mlbDebutDate?: string;
   /** with hydrate=draft (player endpoint only) */
   drafts?: { year?: string; team?: { id: number } }[];
   fullName?: string;

@@ -1,5 +1,9 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
 import { IL_TYPES, LEVELS, TX_TYPES } from '../transactions.types';
+import {
+  UNAVAILABLE_LISTS,
+  type UnavailableList,
+} from '../availability.compute';
 import type { IlType, Level, TxType } from '../transactions.types';
 
 export class TransactionPlayerDto {
@@ -68,22 +72,37 @@ export class TransactionListDto {
     null;
 }
 
-export class InjuredListEntryDto {
+/**
+ * Why a player is off the active roster (PROMPT_api_unavailable.md §2): an
+ * injured list or one of the away lists. Extends the old injured-list entry
+ * (every earlier field kept).
+ */
+export class UnavailableEntryDto {
   @ApiProperty({ type: TransactionPlayerDto })
   player: TransactionPlayerDto = new TransactionPlayerDto();
 
-  @ApiProperty({ enum: IL_TYPES, enumName: 'IlType' })
-  ilType: IlType = '10-day';
+  @ApiProperty({ enum: UNAVAILABLE_LISTS, enumName: 'UnavailableList' })
+  list: UnavailableList = '10-day';
+
+  @ApiProperty({
+    enum: IL_TYPES,
+    enumName: 'IlType',
+    nullable: true,
+    description:
+      'the injured list; null for the away lists (paternity, bereavement, restricted)',
+  })
+  ilType: IlType | null = '10-day';
 
   @ApiProperty({
     description:
-      'ISO date the stint began (retroactive date when MLB gives one)',
+      'ISO date the list applies from (the retroactive date when MLB gives one)',
   })
   since: string = '';
 
   @ApiProperty({
     type: String,
     nullable: true,
+    description: 'injured lists only',
     example: 'Right elbow inflammation',
   })
   injury: string | null = null;
@@ -91,14 +110,91 @@ export class InjuredListEntryDto {
   @ApiProperty({
     type: String,
     nullable: true,
-    description: 'null: MLB does not publish it',
+    description:
+      'club-given or editorial only; MLB publishes none, never computed',
   })
   expectedReturn: string | null = null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description:
+      'The EARLIEST date he may come off the list (not an expected return): since + 60/15/10/7 days for the injured lists, + 3 for paternity, + 7 for bereavement; null for restricted and day-to-day',
+  })
+  eligibleOn: string | null = null;
 }
 
+/** @deprecated name kept for older clients: the same shape as UnavailableEntryDto. */
+export type InjuredListEntryDto = UnavailableEntryDto;
+
 export class InjuredListDto {
-  @ApiProperty({ type: [InjuredListEntryDto] })
-  items: InjuredListEntryDto[] = [];
+  @ApiProperty({
+    type: [UnavailableEntryDto],
+    description:
+      'Ordered 60-day, 15-day, 10-day, 7-day, day-to-day, paternity, bereavement, restricted; oldest first within each',
+  })
+  items: UnavailableEntryDto[] = [];
+}
+
+export class UnavailableCountDto {
+  @ApiProperty({ description: 'on an injured list' }) il: number = 0;
+  @ApiProperty({
+    description: 'on the paternity, bereavement or restricted list',
+  })
+  away: number = 0;
+}
+
+export const PLAYER_STATUS_KINDS = [
+  'active',
+  'unavailable',
+  'minors',
+  'unaffiliated',
+] as const;
+
+/**
+ * Where a player is now (§3). One shape for every kind (the fields of the
+ * other kinds are null):
+ *  - active: on his club's active roster.
+ *  - unavailable: `entry` says which list.
+ *  - minors: on a minor-league roster (`level`, `teamName`, `since`, `how`).
+ *  - unaffiliated: not in an MLB organization — a free agent (`teamName`
+ *    null) or a club outside MLB's system. Not in the spec; MLB's data has
+ *    these and they're neither active nor in the minors.
+ */
+export class PlayerStatusDto {
+  @ApiProperty({ enum: PLAYER_STATUS_KINDS, enumName: 'PlayerStatusKind' })
+  kind: (typeof PLAYER_STATUS_KINDS)[number] = 'active';
+
+  @ApiProperty({ type: UnavailableEntryDto, nullable: true })
+  entry: UnavailableEntryDto | null = null;
+
+  @ApiProperty({
+    enum: ['AAA', 'AA', 'A+', 'A', 'ROK'],
+    enumName: 'MinorLevel',
+    nullable: true,
+  })
+  level: 'AAA' | 'AA' | 'A+' | 'A' | 'ROK' | null = null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    example: 'Sugar Land Space Cowboys',
+  })
+  teamName: string | null = null;
+
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'minors: ISO date he went down',
+  })
+  since: string | null = null;
+
+  @ApiProperty({
+    enum: ['optioned', 'outrighted', 'assigned'],
+    enumName: 'MinorsHow',
+    nullable: true,
+  })
+  how: 'optioned' | 'outrighted' | 'assigned' | null = null;
 }
 
 // ── Player endpoint (PROMPT_api_player_moves.md §4) ──────────────────────────

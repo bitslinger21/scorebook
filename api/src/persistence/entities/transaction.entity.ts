@@ -99,8 +99,13 @@ export class Transaction {
   @Column({ type: 'varchar', length: 12, nullable: true })
   ilType!: string | null;
 
+  // start of an IL stint, or of an away-list stint (retroactive date when given)
   @Column({ type: 'date', nullable: true })
   ilSince!: string | null;
+
+  // paternity / bereavement / restricted (PROMPT_api_unavailable.md §2)
+  @Column({ type: 'varchar', length: 12, nullable: true })
+  awayList!: string | null;
 
   @Column({ type: 'varchar', length: 255, nullable: true })
   injury!: string | null;

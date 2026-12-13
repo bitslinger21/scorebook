@@ -1,5 +1,24 @@
-import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
-import { ApiOkResponse, ApiQuery, ApiTags } from '@nestjs/swagger';
+import {
+  BadRequestException,
+  Controller,
+  Get,
+  Param,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
+import {
+  ApiExtraModels,
+  ApiOkResponse,
+  ApiOperation,
+  ApiQuery,
+  ApiTags,
+  getSchemaPath,
+} from '@nestjs/swagger';
+import {
+  AvailabilityService,
+  MAX_BATCH,
+} from '../transactions/availability.service';
+import { PlayerStatusDto } from '../transactions/dtos/transaction.dto';
 import { PlayersService } from './players.service';
 import { PlayersSearchService } from './players-search.service';
 import { BatterOverviewDto } from './dtos/batter-overview.dto';
@@ -16,7 +35,46 @@ export class PlayersController {
   constructor(
     private readonly playersService: PlayersService,
     private readonly playersSearchService: PlayersSearchService,
+    private readonly availability: AvailabilityService,
   ) {}
+
+  // Must precede ':mlbId' too (PROMPT_api_unavailable.md §3: Home's Following rows).
+  @Get('status')
+  @ApiOperation({
+    summary:
+      "Where each player is now (active, on a list, in the minors, unaffiliated), keyed by mlbId; ids MLB doesn't know are left out. At most 50 ids. Cached 60 s in season, 5 min otherwise.",
+  })
+  @ApiQuery({
+    name: 'ids',
+    required: true,
+    description: 'comma-separated mlbIds (≤ 50)',
+  })
+  @ApiExtraModels(PlayerStatusDto)
+  @ApiOkResponse({
+    schema: {
+      type: 'object',
+      additionalProperties: { $ref: getSchemaPath(PlayerStatusDto) },
+    },
+  })
+  async getStatuses(
+    @Query('ids') ids?: string,
+  ): Promise<Record<string, PlayerStatusDto>> {
+    const parsed = (ids ?? '')
+      .split(',')
+      .map((s) => s.trim())
+      .filter((s) => s !== '')
+      .map(Number);
+    if (
+      parsed.length === 0 ||
+      parsed.some((n) => !Number.isInteger(n) || n <= 0)
+    ) {
+      throw new BadRequestException('ids must be comma-separated player ids');
+    }
+    if (parsed.length > MAX_BATCH) {
+      throw new BadRequestException(`at most ${MAX_BATCH} ids`);
+    }
+    return this.availability.statuses([...new Set(parsed)]);
+  }
 
   // Must precede ':mlbId' — otherwise "search" is parsed as an mlbId and 400s.
   @Get('search')

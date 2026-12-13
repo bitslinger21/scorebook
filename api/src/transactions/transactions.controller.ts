@@ -1,4 +1,11 @@
-import { Controller, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  ParseIntPipe,
+  Query,
+} from '@nestjs/common';
 import {
   ApiOkResponse,
   ApiOperation,
@@ -7,10 +14,13 @@ import {
 } from '@nestjs/swagger';
 import { TransactionsService } from './transactions.service';
 import { PlayerTransactionsService } from './player-transactions.service';
+import { AvailabilityService } from './availability.service';
 import {
   InjuredListDto,
+  PlayerStatusDto,
   PlayerTransactionsDto,
   TransactionListDto,
+  UnavailableCountDto,
 } from './dtos/transaction.dto';
 
 // GET /transactions, /team/:teamId/transactions, /team/:teamId/injured-list
@@ -28,6 +38,7 @@ export class TransactionsController {
   constructor(
     private readonly svc: TransactionsService,
     private readonly players: PlayerTransactionsService,
+    private readonly availability: AvailabilityService,
   ) {}
 
   @Get('transactions')
@@ -76,13 +87,39 @@ export class TransactionsController {
   @Get('team/:teamId/injured-list')
   @ApiOperation({
     summary:
-      "One club's current injured list, ordered 60-day, 15-day, 10-day, 7-day, day-to-day.",
+      "Why a club's players are off the active roster: injured lists (60-day, 15-day, 10-day, 7-day) then the paternity, bereavement and restricted lists, oldest first within each. Each entry has `list` and `eligibleOn` (the earliest return date, not an expected one). Cached 60 s in season, 5 min otherwise.",
   })
   @ApiOkResponse({ type: InjuredListDto })
   getInjuredList(
     @Param('teamId', ParseIntPipe) teamId: number,
   ): Promise<InjuredListDto> {
-    return this.svc.injuredList(teamId);
+    return this.availability.teamList(teamId);
+  }
+
+  @Get('team/:teamId/injured-list/count')
+  @ApiOperation({
+    summary:
+      "How many of the club's players are on an injured list (il) and on an away list (away), for a pill.",
+  })
+  @ApiOkResponse({ type: UnavailableCountDto })
+  getInjuredListCount(
+    @Param('teamId', ParseIntPipe) teamId: number,
+  ): Promise<UnavailableCountDto> {
+    return this.availability.teamCount(teamId);
+  }
+
+  @Get('player/:mlbId/status')
+  @ApiOperation({
+    summary:
+      'Where the player is now: active, unavailable (with the list), in the minors (level, team, since, how) or unaffiliated.',
+  })
+  @ApiOkResponse({ type: PlayerStatusDto })
+  async getPlayerStatus(
+    @Param('mlbId', ParseIntPipe) mlbId: number,
+  ): Promise<PlayerStatusDto> {
+    const s = (await this.availability.statuses([mlbId]))[mlbId];
+    if (s == null) throw new NotFoundException(`No MLB player ${mlbId}`);
+    return s;
   }
 
   @Get('player/:mlbId/transactions')

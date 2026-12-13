@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import {
+  AwayList,
   IlType,
   Level,
   MlbPersonWithRoster,
@@ -70,6 +71,7 @@ const RE_IL_ON = /\bon the (\d+)-day injured list/i;
 const RE_IL_TO = /\bto the (\d+)-day injured list/i;
 const RE_IL_FROM = /\bfrom the (\d+)-day injured list/i;
 const RE_RETRO = /retroactive to ([A-Z][a-z]+) (\d{1,2}), (\d{4})/;
+const RE_AWAY_LIST = /\b(paternity|bereavement|restricted) list\b/i;
 const RE_IL_SENTENCE_END =
   /injured list(?: retroactive to [A-Z][a-z]+ \d{1,2}, \d{4})?\.+\s*/i;
 
@@ -149,6 +151,8 @@ export type ClassifiedTransaction = {
   number: string | null;
   statusAction: StatusAction | null;
   ilType: IlType | null;
+  /** paternity / bereavement / restricted list moves (type stays null) */
+  awayList: AwayList | null;
   ilSince: string | null;
   injury: string | null;
   raw: MlbTransaction;
@@ -303,6 +307,7 @@ export function classifyTransaction(
   let ilType: IlType | null = null;
   let ilSince: string | null = null;
   let injury: string | null = null;
+  let awayList: AwayList | null = null;
   const rehab = t.typeCode === 'ASG' && RE_REHAB.test(description);
   if (rule === 'by-description') {
     if (t.typeCode === 'SC') {
@@ -322,8 +327,19 @@ export function classifyTransaction(
           ilSince = parseRetro(description) ?? moveDate;
         }
         injury = parseInjury(description);
+      } else if (RE_AWAY_LIST.test(description)) {
+        // paternity / bereavement / restricted lists (PROMPT_api_unavailable
+        // §2): placed on / activated from, kept untyped so the transactions
+        // feeds don't change; used only by the availability endpoints.
+        awayList = (
+          RE_AWAY_LIST.exec(description)?.[1] ?? ''
+        ).toLowerCase() as AwayList;
+        if (statusAction === 'transferred') statusAction = null;
+        if (statusAction === 'placed') {
+          ilSince = parseRetro(description) ?? moveDate;
+        }
       } else if (statusAction !== 'activated') {
-        // restricted / paternity / bereavement lists, "roster status changed"
+        // "roster status changed" and the like
         statusAction = null;
       }
     } else if (rehab) {
@@ -448,6 +464,7 @@ export function classifyTransaction(
     number,
     statusAction,
     ilType,
+    awayList,
     ilSince,
     injury,
     raw: t,
@@ -596,4 +613,45 @@ export async function reclassifyStoredRows(
     }
   }
   return counts;
+}
+
+/**
+ * The one-off backfill of `awayList` (PROMPT_api_unavailable.md §2) on
+ * stored SC rows, from their own sentences, matching classifyTransaction:
+ * the list, placed/activated, and the start date (retroactive when given).
+ * `type` stays null, so no transactions feed changes.
+ */
+export async function backfillAwayLists(
+  query: (sql: string, params?: unknown[]) => Promise<unknown>,
+): Promise<number> {
+  const rows = (await query(
+    "SELECT `id`, `description`, `moveDate`, `statusAction` FROM `transaction` WHERE `typeCode` = 'SC' AND `type` IS NULL AND `awayList` IS NULL",
+  )) as {
+    id: string;
+    description: string;
+    moveDate: string | Date;
+    statusAction: string | null;
+  }[];
+  let n = 0;
+  for (const r of rows) {
+    const m = RE_AWAY_LIST.exec(r.description);
+    if (m == null || RE_INJURED_LIST.test(r.description)) continue;
+    const action = RE_ACTIVATED.test(r.description)
+      ? 'activated'
+      : RE_PLACED.test(r.description)
+        ? 'placed'
+        : null;
+    const moveDate =
+      r.moveDate instanceof Date
+        ? r.moveDate.toISOString().slice(0, 10)
+        : String(r.moveDate).slice(0, 10);
+    const since =
+      action === 'placed' ? (parseRetro(r.description) ?? moveDate) : null;
+    await query(
+      'UPDATE `transaction` SET `awayList` = ?, `statusAction` = ?, `ilSince` = ? WHERE `id` = ?',
+      [m[1].toLowerCase(), action, since, r.id],
+    );
+    n++;
+  }
+  return n;
 }

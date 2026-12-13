@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import type { RosterRow } from './availability.compute';
 import type {
   MlbPersonWithRoster,
   MlbTeam,
@@ -76,6 +77,40 @@ export class TransactionsSource {
     if (!res.ok) throw new Error(`MLB ${res.status} for ${url}`);
     const data = (await res.json()) as { people?: MlbPersonWithRoster[] };
     return data.people?.[0] ?? null;
+  }
+
+  /** One club's roster of a type (status code per player). */
+  async fetchRoster(
+    teamId: number,
+    rosterType: '40Man' | 'active',
+  ): Promise<RosterRow[]> {
+    const data = await getJson(
+      `${base()}/v1/teams/${teamId}/roster?rosterType=${rosterType}`,
+    );
+    if (!Array.isArray(data.roster)) throw new Error('MLB roster: no roster');
+    return data.roster as RosterRow[];
+  }
+
+  /** People with their current club and roster history (availability). */
+  async fetchPeopleCurrent(
+    ids: readonly number[],
+  ): Promise<MlbPersonWithRoster[]> {
+    const out: MlbPersonWithRoster[] = [];
+    for (let i = 0; i < ids.length; i += PEOPLE_BATCH) {
+      const batch = ids.slice(i, i + PEOPLE_BATCH);
+      const url = `${base()}/v1/people?personIds=${batch.join(',')}&hydrate=currentTeam,rosterEntries`;
+      const res = await fetch(url, {
+        cache: 'no-store',
+        headers: { Accept: 'application/json' },
+      });
+      // MLB answers 404 when no id in the batch exists (unknown ids in a
+      // larger batch are simply left out).
+      if (res.status === 404) continue;
+      if (!res.ok) throw new Error(`MLB ${res.status} for ${url}`);
+      const data = (await res.json()) as { people?: MlbPersonWithRoster[] };
+      if (Array.isArray(data.people)) out.push(...data.people);
+    }
+    return out;
   }
 
   /** People with their roster history (40-man status and level by date). */
