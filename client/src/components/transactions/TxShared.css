@@ -1,0 +1,39 @@
+/* Shared by Home Transactions and the team Transactions tab. */
+
+/* ── Lockout notice (Home §5, team §6) ── */
+.tx__frozen {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  margin-bottom: 8px;
+  background: var(--color-surface-alt);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+}
+
+.tx__lock {
+  margin-top: 2px;
+}
+
+.tx__frozen-title {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tx__frozen-body {
+  max-width: 760px;
+  margin-top: 2px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.tx__frozen-body b {
+  color: var(--color-text);
+}

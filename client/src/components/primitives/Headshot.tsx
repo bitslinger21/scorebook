@@ -10,6 +10,8 @@ interface HeadshotProps {
   size: number;
   ratio?: number;
   actionPhoto?: boolean;
+  /** false: no MLB generic badge, so a missing photo shows the initials. */
+  genericFallback?: boolean;
 }
 
 type PhotoState = 'action' | 'headshot' | 'initials';
@@ -22,11 +24,12 @@ function actionUrl(mlbId: number, size: number, ratio: number): string {
   return `https://img.mlbstatic.com/mlb-photos/image/upload/w_${w},h_${h},c_fill,g_auto,q_auto:best/v1/people/${mlbId}/action/hero/current`;
 }
 
-function headshotUrl(mlbId: number, size: number): string {
-  return `https://img.mlbstatic.com/mlb-photos/image/upload/d_people:generic:headshot:67:current.png/w_${Math.round(size * 2)},q_auto:best/v1/people/${mlbId}/headshot/67/current`;
+function headshotUrl(mlbId: number, size: number, generic: boolean): string {
+  const fallback = generic ? 'd_people:generic:headshot:67:current.png/' : '';
+  return `https://img.mlbstatic.com/mlb-photos/image/upload/${fallback}w_${Math.round(size * 2)},q_auto:best/v1/people/${mlbId}/headshot/67/current`;
 }
 
-export function Headshot({ mlbId, initials, teamColor, size, ratio = 1.40, actionPhoto = false }: HeadshotProps): ReactElement {
+export function Headshot({ mlbId, initials, teamColor, size, ratio = 1.40, actionPhoto = false, genericFallback = true }: HeadshotProps): ReactElement {
   const [photo, setPhoto] = useState<PhotoState>(actionPhoto ? 'action' : 'headshot');
   const boxH = Math.round(size * ratio);
 
@@ -37,7 +40,7 @@ export function Headshot({ mlbId, initials, teamColor, size, ratio = 1.40, actio
     ? null
     : photo === 'action'
       ? actionUrl(mlbId!, size, ratio)
-      : headshotUrl(mlbId!, size);
+      : headshotUrl(mlbId!, size, genericFallback);
 
   function handleError() {
     setPhoto(prev => prev === 'action' ? 'headshot' : 'initials');

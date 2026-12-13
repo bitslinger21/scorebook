@@ -25,12 +25,15 @@ import { NewsDeck, StoryCard, type NewsItem } from "./home/NewsDeck";
 import { todayGamesPhoto, type NewsStory } from "./home/newsPhotos";
 import { slateSentence, todayIso, useTodaySlate } from "./home/todaySlate";
 import { clipKey, playClips, useFollowClips, type FollowRowWire } from "./home/following";
+import { useLeagueStatus } from "./home/leagueStatus";
+import { followIds, txSummary, txWindow, useTransactions, useTxList, type TxFilter } from "./home/transactions";
+import { TransactionsBody } from "./home/TransactionsSection";
 import "./HomePage.css";
 
 // HOME — the app's front door. Answers "what deserves my attention", not
 // "show me everything" (that's Games/Standings/Leaders).
-// Layout per PROMPT_home_accordion.md: four stacked accordion sections —
-// In the news, Following, Races, Chases.
+// Layout per PROMPT_home_accordion.md: stacked accordion sections — In the
+// news, Transactions (PROMPT_home_transactions.md), Following, Races, Chases.
 
 // ── Following — a narrow sticky rail, not a wide tile grid (§A1, A5) ─────
 
@@ -361,7 +364,14 @@ const NEWS_STORIES: readonly NewsStory[] = [];
 
 // Every load starts the same way: In the news open, the rest closed (§2).
 // Nothing is remembered between visits.
-const ACC_OPEN = { news: true, following: false, races: false, chases: false };
+const ACC_OPEN = { news: true, tx: false, following: false, races: false, chases: false };
+
+// Trades & signings first, and selected on every load (§3).
+const TX_FILTERS: { key: TxFilter; label: string }[] = [
+  { key: "deals", label: "Trades & signings" },
+  { key: "all", label: "All" },
+  { key: "mine", label: "Your follows" },
+];
 type SectionKey = keyof typeof ACC_OPEN;
 
 function plural(n: number, one: string, many: string): string {
@@ -401,6 +411,14 @@ export default function HomePage(): ReactElement {
   // vertical space for a curated Home section when Leaders already owns
   // "show me everything" (and has this exact League control already).
   const [chaseLeague, setChaseLeague] = useState<"AL" | "NL">("AL");
+  // Transactions shows off-season/preseason and in the trade-deadline window,
+  // decided by league status alone (§1); held until it's known.
+  const leagueStatus = useLeagueStatus();
+  const txWin = leagueStatus != null ? txWindow(leagueStatus) : null;
+  const txFeed = useTransactions(txWin);
+  const txFollows = useMemo(() => followIds(following), [following]);
+  const [txFilter, setTxFilter] = useState<TxFilter>("deals");
+  const txList = useTxList(txFeed, txFilter, txFollows);
 
   const news: NewsItem[] = [];
   if (champ != null && bracket != null) {
@@ -463,6 +481,26 @@ export default function HomePage(): ReactElement {
                 in-season is the one Today's games card. */}
             <NewsDeck items={news} pending={newsPending ? 2 : undefined} />
           </AccSection>
+
+          {leagueStatus != null && txWin != null && (
+            <AccSection
+              id="tx"
+              label="Transactions"
+              summary={txSummary(txFeed, leagueStatus, txFollows, txFilter)}
+              right={
+                <Segmented
+                  items={TX_FILTERS.map((f) => f.label)}
+                  active={TX_FILTERS.findIndex((f) => f.key === txFilter)}
+                  onClick={(i) => setTxFilter(TX_FILTERS[i].key)}
+                  size="sm"
+                />
+              }
+              open={open.tx}
+              onToggle={toggle("tx")}
+            >
+              <TransactionsBody feed={txFeed} list={txList} win={txWin} status={leagueStatus} filter={txFilter} />
+            </AccSection>
+          )}
 
           {season !== "unknown" && <AccSection
             id="following"

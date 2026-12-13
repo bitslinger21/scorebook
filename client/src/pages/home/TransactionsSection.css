@@ -1,0 +1,245 @@
+/* Home Transactions (PROMPT_home_transactions.md §4–§6). Values ported from
+   holistic/home-accordion.jsx. */
+
+.tx {
+  padding-bottom: 16px;
+}
+
+.tx__note {
+  padding: 10px 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.tx__link,
+.tx__more {
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.tx__link:hover,
+.tx__more:hover {
+  text-decoration: underline;
+}
+
+/* Show older / Back to latest (§4d) */
+.tx__pages {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.tx__more-meta {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tx__more--back {
+  color: var(--color-text-muted);
+}
+
+/* ── Day heading ── */
+.tx__day {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 0 4px;
+}
+
+.tx__day-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tx__day-dow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Calendar marker ── */
+.tx__marker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.tx__marker svg {
+  flex-shrink: 0;
+}
+
+.tx__marker-label {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.tx__marker-rule {
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+/* ── Row ── */
+.tx__row {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr) 64px 124px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 8px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.tx__body {
+  min-width: 0;
+}
+
+.tx__who {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.tx__name {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.tx__name:hover {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.tx__pos {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.tx__text {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.tx__em {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.tx__clubs-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.tx__clubs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tx__club {
+  display: flex;
+}
+
+.tx__club-abbr {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.tx__arrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.tx__chip-cell {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tx__chip {
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.tx__chip--trade {
+  background: #e9edf5;
+  border-color: #bcc8dd;
+  color: #2c4a78;
+}
+
+.tx__chip--signing {
+  background: #eaf1e6;
+  border-color: #c0d3b6;
+  color: #3f6b34;
+}
+
+.tx__chip--roster,
+.tx__chip--updown,
+.tx__chip--injury {
+  background: #efeae0;
+  border-color: #cfc8b4;
+  color: #5c574f;
+}
+
+/* Narrow screens (not mocked, §8): clubs and chip move under the text. */
+@media (max-width: 640px) {
+  .tx__row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "face body body"
+      "face clubs chip";
+    row-gap: 6px;
+  }
+
+  .tx__row > :first-child {
+    grid-area: face;
+    align-self: start;
+  }
+
+  .tx__body {
+    grid-area: body;
+  }
+
+  .tx__clubs-cell {
+    grid-area: clubs;
+    justify-content: flex-start;
+  }
+
+  .tx__chip-cell {
+    grid-area: chip;
+  }
+}

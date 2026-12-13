@@ -1,8 +1,7 @@
 /* ── Transactions tab ─────────────────────────────────────────────────────── */
-/* Hero (.tp__hero*) and month-jump control (.sp__bar/.sp__month-chip*) are
-   reused verbatim from TeamPage.css / SchedulePage.css — this file covers
-   only what's new: the filter segmented control, the dated ledger, type
-   tags, the deadline marker, and the footer. Values ported from the design
+/* Hero (.tp__hero*) is reused from TeamPage.css — this file covers the
+   controls bar, the dated ledger, type tags, calendar markers, paging links
+   and the footer (PROMPT_team_transactions.md §4–§5). Values ported from the design
    source (Team Page - Transactions.html), mapped to existing tokens where
    an exact hex match exists. */
 
@@ -10,12 +9,59 @@
   color: var(--color-highlight-text);
 }
 
-/* Filter segmented control — reuses the .sp__bar row, sits left of the
-   month chips already provided by SchedulePage.css. .sp__bar itself has no
-   justify-content (Schedule only ever puts one child in it) — push the
-   month chips to the far right here without touching that shared rule. */
-.txp__seg + .sp__month-chips {
-  margin-left: auto;
+/* Free agency "+2/−5" (§3b): signed in the ledger's "joins" green, a light
+   tight slash, left in muted ink. */
+.txp__fa-in {
+  color: var(--color-positive);
+}
+
+.txp__fa-sep {
+  margin: 0 -0.08em;
+  font-weight: 500;
+  color: var(--color-border-strong);
+}
+
+.txp__fa-out {
+  color: var(--color-text-muted);
+}
+
+/* Controls bar (§4): filter left, month jump right. */
+.txp__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.txp__months {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  overflow-x: auto;
+}
+
+.txp__month {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-text-faint);
+}
+
+.txp__month:hover,
+.txp__month--now {
+  color: var(--color-text);
+}
+
+.txp__frozen {
+  max-width: 960px;
+  margin-top: 20px;
 }
 
 .txp__seg {
@@ -58,6 +104,7 @@
 }
 
 .txp__day {
+  scroll-margin-top: 84px; /* month jump lands below the sticky app bar */
   display: grid;
   grid-template-columns: 122px 1fr;
   gap: 0 20px;
@@ -132,12 +179,6 @@
 }
 
 .txp__shot {
-  width: 30px;
-  height: 38px;
-  border-radius: 5px;
-  object-fit: cover;
-  object-position: center top;
-  background: var(--color-surface-alt);
   margin-top: 1px;
 }
 
@@ -230,7 +271,7 @@
   content: '';
   flex: 1;
   height: 1px;
-  background: var(--color-border);
+  background: var(--color-border-strong);
 }
 
 .txp__marker svg {
@@ -250,6 +291,42 @@
   font-size: 12px;
   color: var(--color-text-faint);
   font-weight: 500;
+}
+
+/* Show older / Back to latest (§5c) */
+.txp__pages {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  max-width: 960px;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.txp__more,
+.txp__link {
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.txp__more:hover,
+.txp__link:hover {
+  text-decoration: underline;
+}
+
+.txp__more-meta {
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.txp__more--back {
+  color: var(--color-text-muted);
 }
 
 .txp__empty {

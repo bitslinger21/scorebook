@@ -1,158 +1,159 @@
 import '../pages/TeamPage.css';
-import '../pages/SchedulePage.css';
 import './TeamTransactionsPage.css';
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import type { ReactElement } from 'react';
 import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
-import type { StandingTeamDto } from '@bitslinger21/scorebook-client';
+import type { LeagueCalendarEventDto, StandingTeamDto, TransactionDto } from '@bitslinger21/scorebook-client';
 import { standingsApi } from '../api/baseballApiClient';
 import { BrandHeader } from '../components/primitives/BrandHeader';
 import { RouteTabs } from '../components/primitives/RouteTabs';
-import { PlayerThumb } from '../components/primitives/PlayerThumb';
 import { FollowButton } from '../components/primitives/FollowButton';
+import { Headshot } from '../components/primitives/Headshot';
+import { TxFrozen, TxSentence } from '../components/transactions/TxShared';
+import {
+  initials,
+  monDay,
+  pageRange,
+  txPaged,
+  useLoadWhile,
+  useTxPageCount,
+  weekday,
+  type TxDay,
+} from '../components/transactions/txPaging';
+import { useLeagueStatus } from './home/leagueStatus';
+import {
+  applyTeamFilter,
+  freeAgency,
+  isOffseasonHero,
+  isTeamTxShown,
+  offseasonSince,
+  teamTxMeta,
+  teamTxPollMs,
+  teamTxSeason,
+  useInjuredList,
+  useRosterCounts,
+  useTeamTransactions,
+  type TeamTxFilter,
+} from './team/teamTransactions';
 import { TEAMS } from '../utils/teams';
 import { teamLogo } from '../utils/mlbAssets';
 import { getReturnLabel } from '../utils/backLabel';
 
-const CURRENT_SEASON = String(new Date().getFullYear());
-
-// ── data ──────────────────────────────────────────────────────────────────────
-
-type TxType = 'injury' | 'roster' | 'trade' | 'signing';
-type TxDirection = 'in' | 'out';
-
-interface TransactionEntry {
-  mlbId: number;
-  name: string;
-  position: string | null;
-  jerseyNumber: string | null;
-  date: string;
-  type: TxType;
-  direction: TxDirection;
-  description: string;
-}
-
-interface TransactionsHero {
-  activeRosterCount: number;
-  activeRosterLimit: number;
-  fortyManCount: number;
-  fortyManOpen: number;
-  ilCount: number;
-  il60Count: number;
-  movesThisMonth: number;
-}
-
-interface TeamTransactionsData {
-  transactions: TransactionEntry[];
-  hero: TransactionsHero;
-  totalMoves: number;
-}
-
-async function fetchTransactions(teamId: number): Promise<TeamTransactionsData | null> {
-  try {
-    const res = await fetch(`/api/teams/${teamId}/transactions`);
-    if (!res.ok) return null;
-    return (await res.json()) as TeamTransactionsData;
-  } catch {
-    return null;
-  }
-}
-
-// ── formatting helpers ───────────────────────────────────────────────────────
+// Team page · Transactions tab (PROMPT_team_transactions.md). Rows are MLB's
+// own sentences from GET /api/team/:teamId/transactions, paged like Home's
+// Transactions section (up to 20 moves, whole days).
 
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const MONTH_LONG = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
 
-function dateParts(dateStr: string): { month: string; day: string; dow: string; monthKey: string } {
-  const d = new Date(`${dateStr}T00:00:00Z`);
-  return {
-    month: MONTH_NAMES[d.getUTCMonth()],
-    day: String(d.getUTCDate()),
-    dow: DAY_NAMES[d.getUTCDay()],
-    monthKey: dateStr.slice(0, 7),
-  };
-}
-
-// Bolds the one operative phrase in a transaction's own sentence (an IL tier,
-// "Designated for assignment", etc.) and mono-wraps embedded numerals — the
-// row treatment the design specifies — without rewriting MLB's own text.
-const OPERATIVE_RE = /(\d{1,3}-day injured list|Designated for assignment|restricted list|paternity list|outright(?:ed)?|(?<!\d)\d+(?!-day))/gi;
-
-function renderDescription(text: string): ReactNode {
-  const parts = text.split(OPERATIVE_RE);
-  return parts.map((part, i) => {
-    if (part === '' || part === undefined) return null;
-    if (/^\d+$/.test(part)) return <span key={i} className="num">{part}</span>;
-    if (/^(\d{1,3}-day injured list|Designated for assignment|restricted list|paternity list|outright(ed)?)$/i.test(part)) {
-      return <b key={i}>{part}</b>;
-    }
-    return <Fragment key={i}>{part}</Fragment>;
-  });
-}
-
-const TYPE_LABEL: Record<TxType, string> = {
-  injury: 'Injury',
-  roster: 'Roster',
-  trade: 'Trade',
-  signing: 'Signing',
-};
-
-const FILTERS = ['all', 'injury', 'roster', 'deal'] as const;
-type Filter = (typeof FILTERS)[number];
-const FILTER_LABEL: Record<Filter, string> = {
+const FILTERS: readonly TeamTxFilter[] = ['all', 'injury', 'roster', 'deals'];
+const FILTER_LABEL: Record<TeamTxFilter, string> = {
   all: 'All',
   injury: 'Injuries',
   roster: 'Roster',
-  deal: 'Trades & signings',
+  deals: 'Trades & signings',
 };
 
-function matchesFilter(t: TransactionEntry, filter: Filter): boolean {
-  if (filter === 'all') return true;
-  if (filter === 'deal') return t.type === 'trade' || t.type === 'signing';
-  return t.type === filter;
-}
+const EMPTY: Record<TeamTxFilter, string> = {
+  all: 'No moves yet this season.',
+  injury: 'No injury moves this season.',
+  roster: 'No roster moves this season.',
+  deals: 'No trades or free-agent signings this season.',
+};
 
-// The 2026 trade deadline — a league calendar fact, not derived from any feed.
-const TRADE_DEADLINE_DATE = '2026-07-31';
-const TRADE_DEADLINE_LABEL = 'Trade deadline · Jul 31, 5:00 PM CT';
+const TAG: Record<TransactionDto['type'], { label: string; cls: string }> = {
+  injury: { label: 'Injury', cls: 'injury' },
+  trade: { label: 'Trade', cls: 'trade' },
+  signing: { label: 'Signing', cls: 'signing' },
+  roster: { label: 'Roster', cls: 'roster' },
+  updown: { label: 'Roster', cls: 'roster' },
+};
 
-// ── row/day components ───────────────────────────────────────────────────────
+// ── rows ─────────────────────────────────────────────────────────────────────
 
-function TxRow({ t }: { t: TransactionEntry }): ReactElement {
-  const meta = [t.position, t.jerseyNumber ? `#${t.jerseyNumber}` : null].filter(Boolean).join(' · ');
+function TxRow({ r, teamId, teamColor }: { r: TransactionDto; teamId: number; teamColor: string }): ReactElement {
+  const meta = teamTxMeta(r, teamId);
+  const tag = TAG[r.type];
+  const dir = r.direction ?? 'none';
   return (
     <div className="txp__tx">
-      <div className={`txp__dir txp__dir--${t.direction}`} title={t.direction === 'in' ? 'Added to the active roster' : 'Removed from the active roster'}>
-        {t.direction === 'in' ? '+' : '−'}
+      {dir === 'none' ? (
+        <div className="txp__dir" />
+      ) : (
+        <div
+          className={`txp__dir txp__dir--${dir}`}
+          title={dir === 'in' ? 'Added to the active roster' : 'Removed from the active roster'}
+        >
+          {dir === 'in' ? '+' : '−'}
+        </div>
+      )}
+      {/* Most moves involve fringe players with no MLB photo: initials, not MLB's generic badge. */}
+      <div className="txp__shot">
+        <Headshot
+          mlbId={r.player.mlbId}
+          initials={initials(r.player.name)}
+          teamColor={teamColor}
+          size={30}
+          ratio={38 / 30}
+          genericFallback={false}
+        />
       </div>
-      <PlayerThumb mlbId={t.mlbId} className="txp__shot" />
       <div className="txp__tx-b">
-        <div className="txp__tx-n"><Link to={`/player/${t.mlbId}`}>{t.name}</Link></div>
+        <div className="txp__tx-n">
+          <Link to={`/player/${r.player.mlbId}`}>{r.player.name}</Link>
+        </div>
         {meta !== '' && <div className="txp__tx-m">{meta}</div>}
-        <div className="txp__tx-d">{renderDescription(t.description)}</div>
+        <div className="txp__tx-d">
+          <TxSentence r={r} />
+        </div>
       </div>
-      <span className={`txp__tag txp__tag--${t.type}`}>{TYPE_LABEL[t.type]}</span>
+      <span className={`txp__tag txp__tag--${tag.cls}`}>{tag.label}</span>
     </div>
   );
 }
 
-interface DayGroup {
-  dateKey: string;
-  monthKey: string;
-  entries: TransactionEntry[];
-}
-
-function DeadlineMarker(): ReactElement {
+function CalendarMarker({ label }: { label: string }): ReactElement {
   return (
     <div className="txp__marker">
       <svg width="13" height="13" viewBox="0 0 13 13" aria-hidden="true">
         <path d="M6.5 1 12 6.5 6.5 12 1 6.5Z" fill="none" stroke="var(--color-accent)" strokeWidth="1.5" strokeLinejoin="round" />
         <path d="M5 9.6h3v1.4l-1.5 1-1.5-1Z" fill="var(--color-accent)" />
       </svg>
-      <span>{TRADE_DEADLINE_LABEL}</span>
+      <span>{label}</span>
     </div>
   );
 }
+
+function DayGroup({
+  day,
+  anchor,
+  teamId,
+  teamColor,
+}: {
+  day: TxDay;
+  anchor: string | undefined;
+  teamId: number;
+  teamColor: string;
+}): ReactElement {
+  return (
+    <div className="txp__day" id={anchor}>
+      <div className="txp__d-date">
+        {monDay(day.date)}
+        <span className="txp__d-dow">{weekday(day.date)}</span>
+      </div>
+      <div className="txp__d-rows">
+        {day.rows.map((r) => (
+          <TxRow key={r.id} r={r} teamId={teamId} teamColor={teamColor} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const monthAnchor = (monthKey: string): string => `txp-m-${monthKey}`;
 
 // ── page ──────────────────────────────────────────────────────────────────────
 
@@ -161,6 +162,8 @@ export default function TeamTransactionsPage(): ReactElement {
   const navigate = useNavigate();
   const location = useLocation();
   const abbr = teamAbbr.toUpperCase();
+  const team = TEAMS[abbr];
+  const teamId = team?.id ?? null;
 
   const locState = location.state as { from?: string; fromLabel?: string } | null;
   const returnLabel = getReturnLabel(locState?.from, locState?.fromLabel);
@@ -169,95 +172,187 @@ export default function TeamTransactionsPage(): ReactElement {
     else navigate('/');
   }, [navigate, locState?.from]);
 
-  const [standings, setStandings] = useState<StandingTeamDto[]>([]);
-  const [data, setData] = useState<TeamTransactionsData | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<Filter>('all');
+  const status = useLeagueStatus();
+  const season = teamTxSeason(status);
+  const pollMs = teamTxPollMs(status);
 
+  // The hero's identity (division, venue) from the standings: the league's
+  // season, else the one before (a new season has no standings until it starts).
+  const standingsSeason = status?.season ?? new Date().getFullYear();
+  const [standings, setStandings] = useState<StandingTeamDto[]>([]);
+  const [loading, setLoading] = useState(true);
   useEffect(() => {
     let cancelled = false;
-    async function load(): Promise<void> {
-      setLoading(true);
-      try {
-        const standingsResp = await standingsApi.standingsGetStandings(CURRENT_SEASON);
-        if (cancelled) return;
-        setStandings(standingsResp.data ?? []);
-        const teamId = TEAMS[abbr]?.id ?? null;
-        if (teamId != null) {
-          const txData = await fetchTransactions(teamId);
-          if (!cancelled) setData(txData);
-        }
-      } finally {
+    setLoading(true);
+    const get = (y: number): Promise<StandingTeamDto[]> =>
+      standingsApi.standingsGetStandings(String(y)).then((res) => res.data ?? []);
+    get(standingsSeason)
+      .then((list) => (list.some((t) => t.abbr === abbr) ? list : get(standingsSeason - 1)))
+      .then((list) => {
+        if (!cancelled) setStandings(list);
+      })
+      .catch(() => {
+        if (!cancelled) setStandings([]);
+      })
+      .finally(() => {
         if (!cancelled) setLoading(false);
-      }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [standingsSeason, abbr]);
+
+  // §2: refetched on tab open (mount), every page, polled.
+  const feed = useTeamTransactions(teamId, season, pollMs);
+  const roster = useRosterCounts(teamId);
+  // Hero set by phase (§3), never from the roster counts; nothing until league status resolves.
+  const off = status != null && isOffseasonHero(status);
+  const il = useInjuredList(status != null && !off ? teamId : null, pollMs);
+  // Off-season counts run from the World Series; in Jan–Mar that's last calendar year's moves.
+  const since = status != null && off ? offseasonSince(status) : null;
+  const sinceYear = since != null ? Number(since.slice(0, 4)) : null;
+  const prevSeason = sinceYear != null && sinceYear < season ? sinceYear : null;
+  const prevFeed = useTeamTransactions(teamId, prevSeason, pollMs);
+
+  const [filter, setFilter] = useState<TeamTxFilter>('all');
+  const shownRows = useMemo(() => feed.rows.filter(isTeamTxShown), [feed.rows]);
+  const filtered = useMemo(() => applyTeamFilter(shownRows, filter), [shownRows, filter]);
+  const pc = useTxPageCount(filter);
+  const view = feed.status === 'ok' ? txPaged(filtered, feed.more, pc.count) : null;
+  useLoadWhile(feed, view?.needMore ?? false);
+  const ready = view?.ready === true;
+
+  // Hero · Moves: this calendar month, any type (§3). Counted once loaded past the 1st.
+  const now = new Date();
+  const monthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+  const oldestLoaded = feed.rows.at(-1)?.date;
+  const monthLoaded = feed.status === 'ok' && (!feed.more || (oldestLoaded != null && oldestLoaded < `${monthKey}-01`));
+  const movesThisMonth = monthLoaded ? shownRows.filter((r) => r.date.startsWith(monthKey)).length : null;
+
+  // Hero · off-season (§3b): Free agency and Moves since the World Series, once every page is in.
+  const offLoaded =
+    feed.status === 'ok' && !feed.more && (prevSeason == null || (prevFeed.status === 'ok' && !prevFeed.more));
+  const offRows = useMemo(
+    () => (prevSeason == null ? shownRows : [...shownRows, ...prevFeed.rows.filter(isTeamTxShown)]),
+    [shownRows, prevFeed.rows, prevSeason],
+  );
+  const sinceWs = offLoaded && since != null ? offRows.filter((r) => r.date > since) : null;
+  const fa = sinceWs != null && since != null && teamId != null ? freeAgency(sinceWs, teamId, since) : null;
+  const faLabel =
+    fa == null
+      ? null
+      : `${fa.signed} ${fa.signed === 1 ? 'free agent' : 'free agents'} signed, ${fa.left} ${fa.left === 1 ? 'player' : 'players'} left in free agency`;
+
+  // Month jump (§4): months with moves under the filter, newest first.
+  const months = useMemo(() => {
+    const out: string[] = [];
+    for (const r of filtered) {
+      const m = r.date.slice(0, 7);
+      if (out[out.length - 1] !== m) out.push(m);
     }
-    void load();
-    return () => { cancelled = true; };
-  }, [abbr]);
+    return out;
+  }, [filtered]);
+  const [pendingMonth, setPendingMonth] = useState<string | null>(null);
+  const jumpTo = (m: string): void => {
+    // Open pages through the one holding the month's first (oldest) day, then scroll to the month.
+    let through = 1;
+    (view?.pages ?? []).forEach((p, i) => {
+      if (p.days.some((d) => d.date.startsWith(m))) through = i + 1;
+    });
+    pc.showThrough(through);
+    setPendingMonth(m);
+  };
+  useEffect(() => {
+    if (pendingMonth == null) return;
+    const el = document.getElementById(monthAnchor(pendingMonth));
+    if (el != null) {
+      el.scrollIntoView({ block: 'start' });
+      setPendingMonth(null);
+    }
+  }, [pendingMonth, pc.count, ready]);
 
   const myStanding = standings.find((s) => s.abbr === abbr);
   const heroLogoSrc = teamLogo(myStanding?.logoUrl);
   const divPart = (myStanding?.divisionName.match(/East|Central|West/) ?? [''])[0];
   const heroEyebrow = myStanding != null ? `${myStanding.leagueName} ${divPart}` : '';
 
-  const filteredEntries = useMemo(
-    () => (data?.transactions ?? []).filter((t) => matchesFilter(t, filter)),
-    [data, filter],
-  );
-
-  const dayGroups = useMemo<DayGroup[]>(() => {
-    const byDate = new Map<string, TransactionEntry[]>();
-    for (const t of filteredEntries) {
-      const list = byDate.get(t.date) ?? [];
-      list.push(t);
-      byDate.set(t.date, list);
-    }
-    return Array.from(byDate.entries())
-      .sort((a, b) => b[0].localeCompare(a[0]))
-      .map(([dateKey, entries]) => ({ dateKey, monthKey: dateKey.slice(0, 7), entries }));
-  }, [filteredEntries]);
-
-  const monthKeys = useMemo(() => {
-    const seen = new Set<string>();
-    const order: string[] = [];
-    for (const g of dayGroups) {
-      if (!seen.has(g.monthKey)) { seen.add(g.monthKey); order.push(g.monthKey); }
-    }
-    return order;
-  }, [dayGroups]);
-
-  const scrollToMonth = useCallback((monthKey: string) => {
-    document.getElementById(`txp-m-${monthKey}`)?.scrollIntoView({ block: 'start' });
-  }, []);
-
-  if (loading) {
+  if (loading || myStanding == null || teamId == null) {
     return (
       <div className="tp-page">
-        <BrandHeader active="teams" iqScope={{ kind: "team", id: teamAbbr }} iqContext={TEAMS[teamAbbr.toUpperCase()]?.name} />
+        <BrandHeader active="teams" iqScope={{ kind: 'team', id: teamAbbr }} iqContext={team?.name} />
         <div className="tp__wrap">
-          <div className="tp__loading">Loading…</div>
+          <div className="tp__loading">{loading ? 'Loading…' : 'Team not found'}</div>
         </div>
       </div>
     );
   }
 
-  if (myStanding == null) {
-    return (
-      <div className="tp-page">
-        <BrandHeader active="teams" iqScope={{ kind: "team", id: teamAbbr }} iqContext={TEAMS[teamAbbr.toUpperCase()]?.name} />
-        <div className="tp__wrap">
-          <div className="tp__loading">Team not found</div>
-        </div>
+  const teamColor = team?.primary ?? 'var(--color-border-strong)';
+  const frozen = status?.lockout.active === true && status.lockout.since != null ? status.lockout.since : null;
+
+  // Calendar markers (§5d): above a shown day with rows, under All only.
+  const calendar: readonly LeagueCalendarEventDto[] = filter === 'all' ? (status?.calendar ?? []) : [];
+  const days = view?.ready === true ? view.shown.flatMap((p) => p.days) : [];
+  const seenMonths = new Set<string>();
+
+  let body: ReactElement;
+  if (feed.status === 'error') {
+    body = (
+      <div className="txp__empty">
+        Couldn't load transactions.{' '}
+        <button type="button" className="txp__link" onClick={feed.reload}>
+          Try again
+        </button>
       </div>
     );
+  } else if (view == null || !view.ready) {
+    body = <div className="txp__empty">Loading moves…</div>;
+  } else if (days.length === 0) {
+    body = <div className="txp__empty">{EMPTY[filter]}</div>;
+  } else {
+    body = (
+      <>
+        <div className="txp__led">
+          {days.map((d) => {
+            const m = d.date.slice(0, 7);
+            const first = !seenMonths.has(m);
+            seenMonths.add(m);
+            return (
+              <Fragment key={d.date}>
+                {calendar
+                  .filter((c) => c.date === d.date)
+                  .map((c) => (
+                    <CalendarMarker key={c.label} label={c.label} />
+                  ))}
+                <DayGroup day={d} anchor={first ? monthAnchor(m) : undefined} teamId={teamId} teamColor={teamColor} />
+              </Fragment>
+            );
+          })}
+        </div>
+        {(view.next != null || pc.count > 1) && (
+          <div className="txp__pages">
+            {view.next != null && (
+              <button type="button" className="txp__more" onClick={pc.showOlder}>
+                Show older{' '}
+                <span className="txp__more-meta">
+                  · {view.next.n} {view.next.n === 1 ? 'move' : 'moves'} · {pageRange(view.next)}
+                </span>
+              </button>
+            )}
+            {pc.count > 1 && (
+              <button type="button" className="txp__more txp__more--back" onClick={pc.backToLatest}>
+                Back to latest
+              </button>
+            )}
+          </div>
+        )}
+      </>
+    );
   }
-
-  const hero = data?.hero ?? null;
-  const todayMonthKey = new Date().toISOString().slice(0, 7);
 
   return (
     <div className="tp-page">
-      <BrandHeader active="teams" iqScope={{ kind: "team", id: teamAbbr }} iqContext={TEAMS[teamAbbr.toUpperCase()]?.name} />
+      <BrandHeader active="teams" iqScope={{ kind: 'team', id: teamAbbr }} iqContext={team?.name} />
       <div className="tp__wrap">
         {returnLabel != null && (
           <button type="button" className="page-title-row__return" onClick={handleBack}>
@@ -282,31 +377,52 @@ export default function TeamTransactionsPage(): ReactElement {
               <span> · Est. <span className="num">{myStanding.founded ?? '—'}</span></span>
             </div>
           </div>
-          {/* Hero stats are tab-specific (PROMPT_transactions_tab.md §3) — this
-              tab shows the roster-state the ledger produces, not the standings
-              line Overview shows or the W/L split Schedule shows. */}
-          <div className="tp__hero-stats">
-            <div className="tp__hstat">
-              <div className="tp__hstat-l">Active roster</div>
-              <div className="tp__hstat-v num">{hero?.activeRosterCount ?? '—'}</div>
-              <div className="tp__hstat-sub num">of {hero?.activeRosterLimit ?? 26}</div>
+          {/* Hero stats are this tab's own and follow the season phase (§3). */}
+          {status != null && (
+            <div className="tp__hero-stats">
+              {!off && (
+                <div className="tp__hstat">
+                  <div className="tp__hstat-l">Active roster</div>
+                  <div className="tp__hstat-v num">{roster?.activeRosterCount ?? '—'}</div>
+                  <div className="tp__hstat-sub num">of {roster?.activeRosterLimit ?? 26}</div>
+                </div>
+              )}
+              <div className="tp__hstat">
+                <div className="tp__hstat-l">40-man</div>
+                <div className="tp__hstat-v num">{roster?.fortyManCount ?? '—'}</div>
+                <div className="tp__hstat-sub num">{roster != null ? `${roster.fortyManOpen} open` : '\u00a0'}</div>
+              </div>
+              {!off && (
+                <div className="tp__hstat">
+                  <div className="tp__hstat-l">On the IL</div>
+                  <div className={`tp__hstat-v num${il != null && il.total > 0 ? ' txp__hstat-v--warn' : ''}`}>{il?.total ?? '—'}</div>
+                  <div className="tp__hstat-sub num">{il != null && il.sixty > 0 ? `${il.sixty} on 60-day` : '\u00a0'}</div>
+                </div>
+              )}
+              {off && (
+                <div className="tp__hstat" title={faLabel ?? undefined}>
+                  <div className="tp__hstat-l">Free agency</div>
+                  {/* "+2/−5": signed / left in free agency, both signs always, no sub-line (§3b) */}
+                  <div className="tp__hstat-v num" aria-label={faLabel ?? undefined}>
+                    {fa == null ? (
+                      '—'
+                    ) : (
+                      <>
+                        <span className="txp__fa-in">+{fa.signed}</span>
+                        <span className="txp__fa-sep">/</span>
+                        <span className="txp__fa-out">−{fa.left}</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+              )}
+              <div className="tp__hstat">
+                <div className="tp__hstat-l">Moves</div>
+                <div className="tp__hstat-v num">{(off ? sinceWs?.length : movesThisMonth) ?? '—'}</div>
+                <div className="tp__hstat-sub">{off ? 'since the World Series' : `in ${MONTH_LONG[now.getMonth()]}`}</div>
+              </div>
             </div>
-            <div className="tp__hstat">
-              <div className="tp__hstat-l">40-man</div>
-              <div className="tp__hstat-v num">{hero?.fortyManCount ?? '—'}</div>
-              <div className="tp__hstat-sub num">{hero != null ? `${hero.fortyManOpen} open` : '—'}</div>
-            </div>
-            <div className="tp__hstat">
-              <div className="tp__hstat-l">On the IL</div>
-              <div className="tp__hstat-v num txp__hstat-v--warn">{hero?.ilCount ?? '—'}</div>
-              <div className="tp__hstat-sub num">{hero != null ? `${hero.il60Count} on 60-day` : '—'}</div>
-            </div>
-            <div className="tp__hstat">
-              <div className="tp__hstat-l">Moves</div>
-              <div className="tp__hstat-v num">{hero?.movesThisMonth ?? '—'}</div>
-              <div className="tp__hstat-sub">in {MONTH_NAMES[new Date().getUTCMonth()]}</div>
-            </div>
-          </div>
+          )}
         </div>
 
         <RouteTabs
@@ -318,12 +434,13 @@ export default function TeamTransactionsPage(): ReactElement {
           activeIndex={2}
         />
 
-        <div className="sp__bar">
-          <div className="txp__seg" role="tablist">
+        <div className="txp__bar">
+          <div className="txp__seg" role="group" aria-label="Filter moves">
             {FILTERS.map((f) => (
               <button
                 key={f}
                 type="button"
+                aria-pressed={filter === f}
                 className={filter === f ? 'txp__seg-btn txp__seg-btn--on' : 'txp__seg-btn'}
                 onClick={() => setFilter(f)}
               >
@@ -331,60 +448,33 @@ export default function TeamTransactionsPage(): ReactElement {
               </button>
             ))}
           </div>
-          {monthKeys.length > 0 && (
-            <div className="sp__month-chips">
-              {monthKeys.map((mk) => (
+          {months.length > 0 && (
+            <nav className="txp__months" aria-label="Jump to month">
+              {months.map((m, i) => (
                 <button
-                  key={mk}
+                  key={m}
                   type="button"
-                  className={mk === todayMonthKey ? 'sp__month-chip sp__month-chip--on' : 'sp__month-chip'}
-                  onClick={() => scrollToMonth(mk)}
+                  className={i === 0 ? 'txp__month txp__month--now' : 'txp__month'}
+                  onClick={() => jumpTo(m)}
                 >
-                  {MONTH_NAMES[Number(mk.slice(5, 7)) - 1].toUpperCase()}
+                  {MONTH_NAMES[Number(m.slice(5, 7)) - 1].toUpperCase()}
                 </button>
               ))}
-            </div>
+            </nav>
           )}
         </div>
 
-        {dayGroups.length === 0 && (
-          <div className="txp__empty">No moves of this type this season.</div>
-        )}
-
-        {dayGroups.length > 0 && (
-          <div className="txp__led">
-            {dayGroups.map((g, i) => {
-              const { month, day, dow } = dateParts(g.dateKey);
-              const isFirstOfMonth = i === 0 || dayGroups[i - 1].monthKey !== g.monthKey;
-              // The deadline marker sits between the day-group on/after the
-              // deadline and the one before it — hidden on any filter but All.
-              const prevGroup = dayGroups[i + 1] ?? null;
-              const showDeadlineAfter =
-                filter === 'all' &&
-                g.dateKey >= TRADE_DEADLINE_DATE &&
-                (prevGroup == null || prevGroup.dateKey < TRADE_DEADLINE_DATE);
-              return (
-                <Fragment key={g.dateKey}>
-                  <div className="txp__day" id={isFirstOfMonth ? `txp-m-${g.monthKey}` : undefined}>
-                    <div className="txp__d-date">
-                      {month} <span className="num">{day}</span>
-                      <span className="txp__d-dow">{dow}</span>
-                    </div>
-                    <div className="txp__d-rows">
-                      {g.entries.map((t) => <TxRow key={`${t.mlbId}-${t.date}-${t.description}`} t={t} />)}
-                    </div>
-                  </div>
-                  {showDeadlineAfter && <DeadlineMarker />}
-                </Fragment>
-              );
-            })}
+        {frozen != null && (
+          <div className="txp__frozen">
+            <TxFrozen since={frozen} />
           </div>
         )}
 
-        {data != null && (
+        {body}
+
+        {view?.ready === true && days.length > 0 && (
           <div className="txp__foot">
-            <span className="num">{filteredEntries.length}</span> moves · {CURRENT_SEASON} season ·{' '}
-            <span className="num">+</span> joins the active roster, <span className="num">−</span> leaves it
+            {season} season · <span className="num">+</span> joins the active roster, <span className="num">−</span> leaves it
           </div>
         )}
       </div>
