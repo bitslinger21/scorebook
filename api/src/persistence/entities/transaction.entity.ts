@@ -54,7 +54,7 @@ export class Transaction {
   providerToTeamId!: number | null;
 
   // ── resolved (§3) ──
-  @Column({ type: 'varchar', length: 8, nullable: true })
+  @Column({ type: 'varchar', length: 12, nullable: true })
   type!: string | null;
 
   @Index()

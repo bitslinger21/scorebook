@@ -6,18 +6,28 @@ import {
   ApiTags,
 } from '@nestjs/swagger';
 import { TransactionsService } from './transactions.service';
-import { InjuredListDto, TransactionListDto } from './dtos/transaction.dto';
+import { PlayerTransactionsService } from './player-transactions.service';
+import {
+  InjuredListDto,
+  PlayerTransactionsDto,
+  TransactionListDto,
+} from './dtos/transaction.dto';
 
 // GET /transactions, /team/:teamId/transactions, /team/:teamId/injured-list
-// (PROMPT_api_transactions.md §4). The older GET /teams/:teamId/transactions
+// (PROMPT_api_transactions.md §4), /player/:mlbId/transactions
+// (PROMPT_api_player_moves.md §4). The older GET /teams/:teamId/transactions
 // (TeamsController, a live MLB call) is unchanged.
 
-const TYPES_DOC = 'Comma-separated: trade, signing, roster, updown, injury';
+const TYPES_DOC =
+  'Comma-separated: trade, signing, roster, updown, injury, assignment, draft';
 
 @ApiTags('Transactions')
 @Controller()
 export class TransactionsController {
-  constructor(private readonly svc: TransactionsService) {}
+  constructor(
+    private readonly svc: TransactionsService,
+    private readonly players: PlayerTransactionsService,
+  ) {}
 
   @Get('transactions')
   @ApiOperation({
@@ -72,5 +82,21 @@ export class TransactionsController {
     @Param('teamId', ParseIntPipe) teamId: number,
   ): Promise<InjuredListDto> {
     return this.svc.injuredList(teamId);
+  }
+
+  @Get('player/:mlbId/transactions')
+  @ApiOperation({
+    summary:
+      "A player's whole career of moves, newest first, no pagination. Defaults: every type except injury, scope=all. The first request for a player fetches his career from MLB (about 1–2 s); 503 if that fails, 404 for an id MLB doesn't know.",
+  })
+  @ApiQuery({ name: 'types', required: false, description: TYPES_DOC })
+  @ApiQuery({ name: 'scope', required: false, enum: ['all', 'mlb'] })
+  @ApiOkResponse({ type: PlayerTransactionsDto })
+  getPlayer(
+    @Param('mlbId', ParseIntPipe) mlbId: number,
+    @Query('types') types?: string,
+    @Query('scope') scope?: string,
+  ): Promise<PlayerTransactionsDto> {
+    return this.players.list(mlbId, { types, scope });
   }
 }

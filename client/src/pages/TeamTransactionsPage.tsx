@@ -70,6 +70,9 @@ const TAG: Record<TransactionDto['type'], { label: string; cls: string }> = {
   signing: { label: 'Signing', cls: 'signing' },
   roster: { label: 'Roster', cls: 'roster' },
   updown: { label: 'Roster', cls: 'roster' },
+  // not in the team endpoint's defaults (player endpoint types)
+  assignment: { label: 'Minors', cls: 'roster' },
+  draft: { label: 'Draft', cls: 'roster' },
 };
 
 // ── rows ─────────────────────────────────────────────────────────────────────

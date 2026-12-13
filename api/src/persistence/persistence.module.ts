@@ -9,6 +9,7 @@ import { SeasonPulseSnapshot } from './entities/season-pulse-snapshot.entity';
 import { Clip } from './entities/clip.entity';
 import { Transaction } from './entities/transaction.entity';
 import { AppSetting } from './entities/app-setting.entity';
+import { PlayerTransactionsSync } from './entities/player-transactions-sync.entity';
 
 function createTypeOrmOptions(): TypeOrmModuleOptions {
   const engine: string = process.env.DB_ENGINE ?? 'mysql';
@@ -27,6 +28,7 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
         Clip,
         Transaction,
         AppSetting,
+        PlayerTransactionsSync,
       ],
       synchronize: false,
     };
@@ -49,6 +51,7 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
       Clip,
       Transaction,
       AppSetting,
+      PlayerTransactionsSync,
     ],
     synchronize: false,
   };
@@ -68,6 +71,7 @@ function createTypeOrmOptions(): TypeOrmModuleOptions {
       Clip,
       Transaction,
       AppSetting,
+      PlayerTransactionsSync,
     ]),
   ],
   exports: [TypeOrmModule],

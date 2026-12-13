@@ -1,0 +1,4501 @@
+{
+  "careers": {
+    "663656": [
+      {
+        "id": 230364,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2015-06-15",
+        "effectiveDate": "2015-06-15",
+        "resolutionDate": "2015-06-15",
+        "typeCode": "SGN",
+        "typeDesc": "Signed",
+        "description": "Houston Astros signed OF Kyle Tucker."
+      },
+      {
+        "id": 232898,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 1998,
+          "name": "FCL Astros",
+          "link": "/api/v1/teams/1998"
+        },
+        "date": "2015-06-21",
+        "effectiveDate": "2015-06-21",
+        "resolutionDate": "2015-06-21",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "OF Kyle Tucker assigned to GCL Astros."
+      },
+      {
+        "id": 240443,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 1998,
+          "name": "FCL Astros",
+          "link": "/api/v1/teams/1998"
+        },
+        "toTeam": {
+          "id": 413,
+          "name": "Greeneville Flyboys",
+          "link": "/api/v1/teams/413"
+        },
+        "date": "2015-08-01",
+        "effectiveDate": "2015-08-01",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "OF Kyle Tucker assigned to Greeneville Astros from GCL Astros."
+      },
+      {
+        "id": 260633,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 413,
+          "name": "Greeneville Flyboys",
+          "link": "/api/v1/teams/413"
+        },
+        "toTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "date": "2016-04-05",
+        "effectiveDate": "2016-04-05",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "OF Kyle Tucker assigned to Quad Cities River Bandits from Greeneville Astros."
+      },
+      {
+        "id": 270441,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "date": "2016-06-11",
+        "effectiveDate": "2016-06-10",
+        "resolutionDate": "2016-06-10",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Quad Cities River Bandits placed OF Kyle Tucker on the 7-day disabled list retroactive to June 10, 2016."
+      },
+      {
+        "id": 269861,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 71,
+          "name": "MWL West Division All-Stars",
+          "link": "/api/v1/teams/71"
+        },
+        "date": "2016-06-20",
+        "effectiveDate": "2016-06-20",
+        "resolutionDate": "2016-06-20",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "OF Kyle Tucker assigned to MID West Division All-Stars."
+      },
+      {
+        "id": 274193,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "date": "2016-06-23",
+        "effectiveDate": "2016-06-23",
+        "resolutionDate": "2016-06-23",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Quad Cities River Bandits activated OF Kyle Tucker from the 7-day disabled list."
+      },
+      {
+        "id": 284293,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "toTeam": {
+          "id": 491,
+          "name": "Lancaster JetHawks",
+          "link": "/api/v1/teams/491"
+        },
+        "date": "2016-08-17",
+        "effectiveDate": "2016-10-04",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Kyle Tucker assigned to Lancaster JetHawks from Quad Cities River Bandits."
+      },
+      {
+        "id": 300529,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2017-03-17",
+        "effectiveDate": "2017-03-17",
+        "resolutionDate": "2017-03-17",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "OF Kyle Tucker assigned to Houston Astros."
+      },
+      {
+        "id": 303746,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 3252,
+          "name": "Astros Alternate Training Site",
+          "link": "/api/v1/teams/3252"
+        },
+        "toTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "date": "2017-04-04",
+        "effectiveDate": "2017-04-04",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RF Kyle Tucker assigned to Buies Creek Astros from Astros Ext. Spring Training."
+      },
+      {
+        "id": 312566,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2017-05-30",
+        "effectiveDate": "2017-05-30",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RF Kyle Tucker assigned to Corpus Christi Hooks from Buies Creek Astros."
+      },
+      {
+        "id": 322907,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2017-07-07",
+        "effectiveDate": "2017-07-07",
+        "resolutionDate": "2017-07-07",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Corpus Christi Hooks placed RF Kyle Tucker on the temporarily inactive list."
+      },
+      {
+        "id": 323432,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2017-07-10",
+        "effectiveDate": "2017-07-10",
+        "resolutionDate": "2017-07-10",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Corpus Christi Hooks activated RF Kyle Tucker from the temporarily inactive list."
+      },
+      {
+        "id": 324796,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2017-07-18",
+        "effectiveDate": "2017-07-16",
+        "resolutionDate": "2017-07-16",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Corpus Christi Hooks placed RF Kyle Tucker on the 7-day disabled list retroactive to July 16, 2017."
+      },
+      {
+        "id": 325961,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2017-07-25",
+        "effectiveDate": "2017-07-25",
+        "resolutionDate": "2017-07-25",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Corpus Christi Hooks activated CF Kyle Tucker from the 7-day disabled list."
+      },
+      {
+        "id": 340418,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2018-01-25",
+        "effectiveDate": "2018-01-25",
+        "resolutionDate": "2018-01-25",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros invited non-roster RF Kyle Tucker to spring training."
+      },
+      {
+        "id": 345882,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "toTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "date": "2018-03-30",
+        "effectiveDate": "2018-03-30",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RF Kyle Tucker assigned to Fresno Grizzlies from Corpus Christi Hooks."
+      },
+      {
+        "id": 367003,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2018-07-07",
+        "effectiveDate": "2018-08-01",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Houston Astros selected the contract of Kyle Tucker from Fresno Grizzlies."
+      },
+      {
+        "id": 372372,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "date": "2018-08-01",
+        "effectiveDate": "2018-08-01",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Houston Astros optioned LF Kyle Tucker to Fresno Grizzlies."
+      },
+      {
+        "id": 374266,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2018-08-11",
+        "effectiveDate": "2018-08-21",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Houston Astros recalled Kyle Tucker from Fresno Grizzlies."
+      },
+      {
+        "id": 375785,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "date": "2018-08-21",
+        "effectiveDate": "2018-08-21",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Houston Astros optioned RF Kyle Tucker to Fresno Grizzlies."
+      },
+      {
+        "id": 378483,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 259,
+          "name": "Fresno Grizzlies",
+          "link": "/api/v1/teams/259"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2018-09-16",
+        "effectiveDate": "2018-09-16",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Houston Astros recalled RF Kyle Tucker from Fresno Grizzlies."
+      },
+      {
+        "id": 390561,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "date": "2019-03-12",
+        "effectiveDate": "2019-03-12",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Houston Astros optioned RF Kyle Tucker to Round Rock Express."
+      },
+      {
+        "id": 427099,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2019-09-02",
+        "effectiveDate": "2019-09-02",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Houston Astros recalled RF Kyle Tucker from Round Rock Express."
+      },
+      {
+        "id": 435808,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2020-01-03",
+        "effectiveDate": "2020-01-03",
+        "resolutionDate": "2020-01-03",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "Kyle Tucker changed number to 30."
+      },
+      {
+        "id": 478593,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2020-01-03",
+        "effectiveDate": "2020-01-03",
+        "resolutionDate": "2020-01-03",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "LF Kyle Tucker changed number to 30."
+      },
+      {
+        "id": 477845,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2020-01-03",
+        "effectiveDate": "2020-01-03",
+        "resolutionDate": "2020-01-03",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "LF Kyle Tucker changed number to 42."
+      },
+      {
+        "id": 494776,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-06-16",
+        "effectiveDate": "2021-06-16",
+        "resolutionDate": "2021-06-16",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed LF Kyle Tucker on the 10-day injured list."
+      },
+      {
+        "id": 495870,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-06-23",
+        "effectiveDate": "2021-06-23",
+        "resolutionDate": "2021-06-23",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated LF Kyle Tucker from the 10-day injured list."
+      },
+      {
+        "id": 511870,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-08-14",
+        "effectiveDate": "2021-08-14",
+        "resolutionDate": "2021-08-14",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed LF Kyle Tucker on the 10-day injured list."
+      },
+      {
+        "id": 513969,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-08-24",
+        "effectiveDate": "2021-08-24",
+        "resolutionDate": "2021-08-24",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated LF Kyle Tucker from the 10-day injured list."
+      },
+      {
+        "id": 636476,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2022-07-18",
+        "effectiveDate": "2022-07-18",
+        "resolutionDate": "2022-07-18",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "LF Kyle Tucker assigned to American League All-Stars."
+      },
+      {
+        "id": 668864,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 940,
+          "name": "United States",
+          "link": "/api/v1/teams/940"
+        },
+        "date": "2023-02-09",
+        "effectiveDate": "2023-02-09",
+        "resolutionDate": "2023-02-09",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "United States activated LF Kyle Tucker."
+      },
+      {
+        "id": 709108,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2023-07-10",
+        "effectiveDate": "2023-07-10",
+        "resolutionDate": "2023-07-10",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "American League All-Stars activated LF Kyle Tucker."
+      },
+      {
+        "id": 778678,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2024-06-07",
+        "effectiveDate": "2024-06-04",
+        "resolutionDate": "2024-06-04",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed LF Kyle Tucker on the 10-day injured list retroactive to June 4, 2024. Right shin contusion."
+      },
+      {
+        "id": 785712,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2024-07-15",
+        "effectiveDate": "2024-07-15",
+        "resolutionDate": "2024-07-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "LF Kyle Tucker assigned to American League All-Stars."
+      },
+      {
+        "id": 791274,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2024-07-30",
+        "effectiveDate": "2024-07-30",
+        "resolutionDate": "2024-07-30",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed LF Kyle Tucker on the 60-day injured list."
+      },
+      {
+        "id": 798026,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2024-09-06",
+        "effectiveDate": "2024-09-06",
+        "resolutionDate": "2024-09-06",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated RF Kyle Tucker from the 60-day injured list."
+      },
+      {
+        "id": 808316,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2024-12-13",
+        "effectiveDate": "2024-12-13",
+        "typeCode": "TR",
+        "typeDesc": "Trade",
+        "description": "Houston Astros traded RF Kyle Tucker to Chicago Cubs for 3B Isaac Paredes, RHP Hayden Wesneski and 3B Cam Smith."
+      },
+      {
+        "id": 828680,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-04-15",
+        "effectiveDate": "2025-04-15",
+        "resolutionDate": "2025-04-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 42."
+      },
+      {
+        "id": 829882,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-04-16",
+        "effectiveDate": "2025-04-16",
+        "resolutionDate": "2025-04-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 30."
+      },
+      {
+        "id": 852257,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 160,
+          "name": "National League All-Stars",
+          "link": "/api/v1/teams/160"
+        },
+        "date": "2025-07-14",
+        "effectiveDate": "2025-07-14",
+        "resolutionDate": "2025-07-14",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "National League All-Stars activated RF Kyle Tucker."
+      },
+      {
+        "id": 861073,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-08-02",
+        "effectiveDate": "2025-08-02",
+        "resolutionDate": "2025-08-02",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 23."
+      },
+      {
+        "id": 861279,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-08-03",
+        "effectiveDate": "2025-08-03",
+        "resolutionDate": "2025-08-03",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 30."
+      },
+      {
+        "id": 868435,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-09-09",
+        "effectiveDate": "2025-09-06",
+        "resolutionDate": "2025-09-06",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs placed RF Kyle Tucker on the 10-day injured list retroactive to September 6, 2025. Left calf strain."
+      },
+      {
+        "id": 870416,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-09-26",
+        "effectiveDate": "2025-09-26",
+        "resolutionDate": "2025-09-26",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs activated RF Kyle Tucker from the 10-day injured list."
+      },
+      {
+        "id": 874318,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2025-11-02",
+        "effectiveDate": "2025-11-02",
+        "resolutionDate": "2025-11-02",
+        "typeCode": "DFA",
+        "typeDesc": "Declared Free Agency",
+        "description": "RF Kyle Tucker elected free agency."
+      },
+      {
+        "id": 882297,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-01-21",
+        "effectiveDate": "2026-01-21",
+        "resolutionDate": "2026-01-21",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Los Angeles Dodgers signed free agent RF Kyle Tucker."
+      },
+      {
+        "id": 899336,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-04-15",
+        "effectiveDate": "2026-04-15",
+        "resolutionDate": "2026-04-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 42."
+      },
+      {
+        "id": 900259,
+        "person": {
+          "id": 663656,
+          "fullName": "Kyle Tucker",
+          "link": "/api/v1/people/663656",
+          "nameSlug": "kyle-tucker-663656"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-04-16",
+        "effectiveDate": "2026-04-16",
+        "resolutionDate": "2026-04-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "RF Kyle Tucker changed number to 23."
+      }
+    ],
+    "665161": [
+      {
+        "id": 359611,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2018-06-13",
+        "effectiveDate": "2018-06-13",
+        "resolutionDate": "2018-06-13",
+        "typeCode": "SGN",
+        "typeDesc": "Signed",
+        "description": "Houston Astros signed SS Jeremy Pena."
+      },
+      {
+        "id": 360191,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 577,
+          "name": "Tri-City ValleyCats",
+          "link": "/api/v1/teams/577"
+        },
+        "date": "2018-06-14",
+        "effectiveDate": "2018-06-14",
+        "resolutionDate": "2018-06-14",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Tri-City ValleyCats."
+      },
+      {
+        "id": 373527,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 79,
+          "name": "NYP Blue All-Stars",
+          "link": "/api/v1/teams/79"
+        },
+        "date": "2018-08-12",
+        "effectiveDate": "2018-08-12",
+        "resolutionDate": "2018-08-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to NYP North All-Stars."
+      },
+      {
+        "id": 377143,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 577,
+          "name": "Tri-City ValleyCats",
+          "link": "/api/v1/teams/577"
+        },
+        "toTeam": {
+          "id": 1998,
+          "name": "FCL Astros",
+          "link": "/api/v1/teams/1998"
+        },
+        "date": "2018-08-31",
+        "effectiveDate": "2018-08-31",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to GCL Astros from Tri-City ValleyCats."
+      },
+      {
+        "id": 388805,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2019-02-24",
+        "effectiveDate": "2019-02-24",
+        "resolutionDate": "2019-02-24",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "3B Jeremy Pena assigned to Houston Astros."
+      },
+      {
+        "id": 392420,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 1998,
+          "name": "FCL Astros",
+          "link": "/api/v1/teams/1998"
+        },
+        "toTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "date": "2019-03-27",
+        "effectiveDate": "2019-03-27",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Quad Cities River Bandits from GCL Astros."
+      },
+      {
+        "id": 413577,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 565,
+          "name": "Quad Cities River Bandits",
+          "link": "/api/v1/teams/565"
+        },
+        "toTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "date": "2019-06-27",
+        "effectiveDate": "2019-06-27",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Fayetteville Woodpeckers from Quad Cities River Bandits."
+      },
+      {
+        "id": 421212,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "date": "2019-08-01",
+        "effectiveDate": "2019-08-01",
+        "resolutionDate": "2019-08-01",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Fayetteville Woodpeckers placed SS Jeremy Pena on the 7-day injured list."
+      },
+      {
+        "id": 423185,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "date": "2019-08-11",
+        "effectiveDate": "2019-08-11",
+        "resolutionDate": "2019-08-11",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Fayetteville Woodpeckers activated SS Jeremy Pena from the 7-day injured list."
+      },
+      {
+        "id": 426143,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 490,
+          "name": "Peoria Javelinas",
+          "link": "/api/v1/teams/490"
+        },
+        "date": "2019-08-28",
+        "effectiveDate": "2019-08-28",
+        "resolutionDate": "2019-08-28",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Peoria Javelinas."
+      },
+      {
+        "id": 436791,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2020-01-21",
+        "effectiveDate": "2020-01-21",
+        "resolutionDate": "2020-01-21",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros invited non-roster SS Jeremy Pena to spring training."
+      },
+      {
+        "id": 451014,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 3712,
+          "name": "Fayetteville Woodpeckers",
+          "link": "/api/v1/teams/3712"
+        },
+        "toTeam": {
+          "id": 3252,
+          "name": "Astros Alternate Training Site",
+          "link": "/api/v1/teams/3252"
+        },
+        "date": "2020-09-06",
+        "effectiveDate": "2020-09-06",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Astros Alternate Training Site from Fayetteville Woodpeckers."
+      },
+      {
+        "id": 453844,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 3252,
+          "name": "Astros Alternate Training Site",
+          "link": "/api/v1/teams/3252"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2020-10-01",
+        "effectiveDate": "2020-10-01",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Corpus Christi Hooks from Astros Alternate Training Site."
+      },
+      {
+        "id": 604188,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 669,
+          "name": "Estrellas Orientales",
+          "link": "/api/v1/teams/669"
+        },
+        "date": "2020-11-15",
+        "effectiveDate": "2020-11-15",
+        "resolutionDate": "2020-11-15",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Estrellas Orientales activated SS Jeremy Pena."
+      },
+      {
+        "id": 471319,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 669,
+          "name": "Estrellas Orientales",
+          "link": "/api/v1/teams/669"
+        },
+        "date": "2020-11-15",
+        "effectiveDate": "2020-11-15",
+        "resolutionDate": "2020-11-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Estrellas Orientales."
+      },
+      {
+        "id": 455467,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 669,
+          "name": "Estrellas Orientales",
+          "link": "/api/v1/teams/669"
+        },
+        "date": "2020-11-15",
+        "effectiveDate": "2020-11-15",
+        "resolutionDate": "2020-11-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Estrellas Orientales."
+      },
+      {
+        "id": 475083,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-02-12",
+        "effectiveDate": "2021-02-12",
+        "resolutionDate": "2021-02-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Houston Astros ."
+      },
+      {
+        "id": 470015,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-02-12",
+        "effectiveDate": "2021-02-12",
+        "resolutionDate": "2021-02-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros invited non-roster SS Jeremy Pena to spring training."
+      },
+      {
+        "id": 469345,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-02-12",
+        "effectiveDate": "2021-02-12",
+        "resolutionDate": "2021-02-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros invited non-roster SS Jeremy Pena to spring training."
+      },
+      {
+        "id": 485425,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 3252,
+          "name": "Astros Alternate Training Site",
+          "link": "/api/v1/teams/3252"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2021-05-06",
+        "effectiveDate": "2021-05-06",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "SS Jeremy Pena assigned to Sugar Land Skeeters from Astros Alternate Training Site."
+      },
+      {
+        "id": 485426,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2021-05-06",
+        "effectiveDate": "2021-05-06",
+        "resolutionDate": "2021-05-06",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Sugar Land Skeeters placed SS Jeremy Pena on the 60-day injured list."
+      },
+      {
+        "id": 512066,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "toTeam": {
+          "id": 1998,
+          "name": "FCL Astros",
+          "link": "/api/v1/teams/1998"
+        },
+        "date": "2021-08-16",
+        "effectiveDate": "2021-08-16",
+        "resolutionDate": "2021-08-16",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Sugar Land Skeeters sent SS Jeremy Pena on a rehab assignment to FCL Astros."
+      },
+      {
+        "id": 514613,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2021-08-27",
+        "effectiveDate": "2021-08-27",
+        "resolutionDate": "2021-08-27",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Sugar Land Skeeters activated SS Jeremy Pena."
+      },
+      {
+        "id": 615522,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-11-19",
+        "effectiveDate": "2021-11-19",
+        "resolutionDate": "2021-11-19",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Pena."
+      },
+      {
+        "id": 614987,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-11-19",
+        "effectiveDate": "2021-11-19",
+        "resolutionDate": "2021-11-19",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Pena."
+      },
+      {
+        "id": 600308,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2021-11-19",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Houston Astros selected the contract of SS Jeremy Pena from Sugar Land Skeeters."
+      },
+      {
+        "id": 631180,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2022-06-15",
+        "effectiveDate": "2022-06-15",
+        "resolutionDate": "2022-06-15",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed SS Jeremy Pena on the 10-day injured list. Left thumb discomfort."
+      },
+      {
+        "id": 633342,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2022-06-26",
+        "effectiveDate": "2022-06-26",
+        "resolutionDate": "2022-06-26",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Peña from the 10-day injured list."
+      },
+      {
+        "id": 669268,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 805,
+          "name": "Dominican Republic",
+          "link": "/api/v1/teams/805"
+        },
+        "date": "2023-02-09",
+        "effectiveDate": "2023-02-09",
+        "resolutionDate": "2023-02-09",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Dominican Republic activated SS Jeremy Peña."
+      },
+      {
+        "id": 828555,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-04-15",
+        "effectiveDate": "2025-04-15",
+        "resolutionDate": "2025-04-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 42."
+      },
+      {
+        "id": 829759,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-04-16",
+        "effectiveDate": "2025-04-16",
+        "resolutionDate": "2025-04-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 3."
+      },
+      {
+        "id": 851509,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-06-30",
+        "effectiveDate": "2025-06-28",
+        "resolutionDate": "2025-06-28",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed SS Jeremy Peña on the 10-day injured list retroactive to June 28, 2025. Small rib fracture on left side."
+      },
+      {
+        "id": 853551,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2025-07-14",
+        "effectiveDate": "2025-07-14",
+        "resolutionDate": "2025-07-14",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "American League All-Stars activated SS Jeremy Peña from the 10-day injured list."
+      },
+      {
+        "id": 859335,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2025-07-28",
+        "effectiveDate": "2025-07-28",
+        "resolutionDate": "2025-07-28",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Sugar Land Space Cowboys."
+      },
+      {
+        "id": 859645,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2025-07-28",
+        "effectiveDate": "2025-07-28",
+        "resolutionDate": "2025-07-28",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Sugar Land Space Cowboys."
+      },
+      {
+        "id": 860717,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-08-01",
+        "effectiveDate": "2025-08-01",
+        "resolutionDate": "2025-08-01",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Peña."
+      },
+      {
+        "id": 869444,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-09-15",
+        "effectiveDate": "2025-09-15",
+        "resolutionDate": "2025-09-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 21."
+      },
+      {
+        "id": 869625,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-09-16",
+        "effectiveDate": "2025-09-16",
+        "resolutionDate": "2025-09-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 3."
+      },
+      {
+        "id": 870542,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-09-28",
+        "effectiveDate": "2025-09-25",
+        "resolutionDate": "2025-09-25",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed SS Jeremy Peña on the 10-day injured list retroactive to September 25, 2025. Left oblique strain."
+      },
+      {
+        "id": 870626,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2025-09-29",
+        "effectiveDate": "2025-09-29",
+        "resolutionDate": "2025-09-29",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Peña from the 10-day injured list."
+      },
+      {
+        "id": 884724,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 805,
+          "name": "Dominican Republic",
+          "link": "/api/v1/teams/805"
+        },
+        "date": "2026-02-05",
+        "effectiveDate": "2026-02-05",
+        "resolutionDate": "2026-02-05",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Dominican Republic activated SS Jeremy Peña."
+      },
+      {
+        "id": 890779,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 805,
+          "name": "Dominican Republic",
+          "link": "/api/v1/teams/805"
+        },
+        "date": "2026-02-05",
+        "effectiveDate": "2026-02-05",
+        "resolutionDate": "2026-02-05",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Dominican Republic activated SS Jeremy Peña."
+      },
+      {
+        "id": 898528,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-04-13",
+        "effectiveDate": "2026-04-12",
+        "resolutionDate": "2026-04-12",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed SS Jeremy Peña on the 10-day injured list retroactive to April 12, 2026. Grade one hamstring strain."
+      },
+      {
+        "id": 910002,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2026-05-12",
+        "effectiveDate": "2026-05-12",
+        "resolutionDate": "2026-05-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Corpus Christi Hooks."
+      },
+      {
+        "id": 907868,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 482,
+          "name": "Corpus Christi Hooks",
+          "link": "/api/v1/teams/482"
+        },
+        "date": "2026-05-12",
+        "effectiveDate": "2026-05-12",
+        "resolutionDate": "2026-05-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Corpus Christi Hooks."
+      },
+      {
+        "id": 910020,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-05-18",
+        "effectiveDate": "2026-05-18",
+        "resolutionDate": "2026-05-18",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Peña from the 10-day injured list."
+      },
+      {
+        "id": 923706,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-06-30",
+        "effectiveDate": "2026-06-30",
+        "resolutionDate": "2026-06-30",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros placed SS Jeremy Peña on the 10-day injured list. Left calf strain."
+      },
+      {
+        "id": 926791,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2026-07-07",
+        "effectiveDate": "2026-07-07",
+        "resolutionDate": "2026-07-07",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Sugar Land Space Cowboys."
+      },
+      {
+        "id": 925575,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "fromTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "toTeam": {
+          "id": 5434,
+          "name": "Sugar Land Space Cowboys",
+          "link": "/api/v1/teams/5434"
+        },
+        "date": "2026-07-07",
+        "effectiveDate": "2026-07-07",
+        "resolutionDate": "2026-07-07",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Houston Astros sent SS Jeremy Peña on a rehab assignment to Sugar Land Space Cowboys."
+      },
+      {
+        "id": 926792,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-07-10",
+        "effectiveDate": "2026-07-10",
+        "resolutionDate": "2026-07-10",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Houston Astros activated SS Jeremy Peña from the 10-day injured list."
+      },
+      {
+        "id": 942727,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-09-15",
+        "effectiveDate": "2026-09-15",
+        "resolutionDate": "2026-09-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 21."
+      },
+      {
+        "id": 942836,
+        "person": {
+          "id": 665161,
+          "fullName": "Jeremy Peña",
+          "link": "/api/v1/people/665161",
+          "nameSlug": "jeremy-pena-665161"
+        },
+        "toTeam": {
+          "id": 117,
+          "name": "Houston Astros",
+          "link": "/api/v1/teams/117"
+        },
+        "date": "2026-09-16",
+        "effectiveDate": "2026-09-16",
+        "resolutionDate": "2026-09-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "SS Jeremy Peña changed number to 3."
+      }
+    ],
+    "660271": [
+      {
+        "id": 211118,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 1331,
+          "name": "Samurai Jpn.",
+          "link": "/api/v1/teams/1331"
+        },
+        "date": "2014-11-10",
+        "effectiveDate": "2014-11-10",
+        "resolutionDate": "2014-11-10",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to Samurai Japan."
+      },
+      {
+        "id": 340302,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 404,
+          "name": "ACL Angels",
+          "link": "/api/v1/teams/404"
+        },
+        "date": "2017-12-09",
+        "effectiveDate": "2017-12-09",
+        "resolutionDate": "2017-12-09",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to AZL Angels."
+      },
+      {
+        "id": 338507,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2017-12-09",
+        "effectiveDate": "2017-12-09",
+        "resolutionDate": "2017-12-09",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Los Angeles Angels signed free agent RHP Shohei Ohtani to a minor league contract."
+      },
+      {
+        "id": 341188,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2018-02-06",
+        "effectiveDate": "2018-02-06",
+        "resolutionDate": "2018-02-06",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Los Angeles Angels invited non-roster RHP Shohei Ohtani to spring training."
+      },
+      {
+        "id": 345607,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "fromTeam": {
+          "id": 404,
+          "name": "ACL Angels",
+          "link": "/api/v1/teams/404"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2018-03-28",
+        "effectiveDate": "2018-03-28",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Los Angeles Angels selected the contract of RHP Shohei Ohtani from AZL Angels."
+      },
+      {
+        "id": 358626,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2018-06-08",
+        "effectiveDate": "2018-06-07",
+        "resolutionDate": "2018-06-07",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels placed RHP Shohei Ohtani on the 10-day disabled list retroactive to June 7, 2018. Right elbow UCL sprain."
+      },
+      {
+        "id": 365990,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2018-07-03",
+        "effectiveDate": "2018-07-03",
+        "resolutionDate": "2018-07-03",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels activated RHP Shohei Ohtani from the 10-day injured list."
+      },
+      {
+        "id": 392648,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2019-03-28",
+        "effectiveDate": "2019-03-25",
+        "resolutionDate": "2019-03-25",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels placed RHP Shohei Ohtani on the 10-day injured list retroactive to March 25, 2019. Right elbow UCL injury."
+      },
+      {
+        "id": 400224,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2019-05-07",
+        "effectiveDate": "2019-05-07",
+        "resolutionDate": "2019-05-07",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels activated RHP Shohei Ohtani from the 10-day injured list."
+      },
+      {
+        "id": 500519,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2021-07-12",
+        "effectiveDate": "2021-07-12",
+        "resolutionDate": "2021-07-12",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "American League All-Stars activated RHP Shohei Ohtani."
+      },
+      {
+        "id": 636504,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2022-07-18",
+        "effectiveDate": "2022-07-18",
+        "resolutionDate": "2022-07-18",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "American League All-Stars activated RHP Shohei Ohtani."
+      },
+      {
+        "id": 636120,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2022-07-18",
+        "effectiveDate": "2022-07-18",
+        "resolutionDate": "2022-07-18",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to American League All-Stars."
+      },
+      {
+        "id": 669581,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 843,
+          "name": "Japan",
+          "link": "/api/v1/teams/843"
+        },
+        "date": "2023-02-09",
+        "effectiveDate": "2023-02-09",
+        "resolutionDate": "2023-02-09",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to Japan."
+      },
+      {
+        "id": 707216,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 159,
+          "name": "American League All-Stars",
+          "link": "/api/v1/teams/159"
+        },
+        "date": "2023-07-10",
+        "effectiveDate": "2023-07-10",
+        "resolutionDate": "2023-07-10",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to American League All-Stars."
+      },
+      {
+        "id": 725402,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2023-09-16",
+        "effectiveDate": "2023-09-16",
+        "resolutionDate": "2023-09-16",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels placed RHP Shohei Ohtani on the 15-day injured list. Oblique."
+      },
+      {
+        "id": 725282,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2023-09-16",
+        "effectiveDate": "2023-09-16",
+        "resolutionDate": "2023-09-16",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels placed RHP Shohei Ohtani on the 10-day injured list. Oblique."
+      },
+      {
+        "id": 727386,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2023-10-02",
+        "effectiveDate": "2023-10-02",
+        "resolutionDate": "2023-10-02",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Angels activated RHP Shohei Ohtani from the 15-day injured list."
+      },
+      {
+        "id": 730303,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 108,
+          "name": "Los Angeles Angels",
+          "link": "/api/v1/teams/108"
+        },
+        "date": "2023-11-02",
+        "effectiveDate": "2023-11-02",
+        "resolutionDate": "2023-11-02",
+        "typeCode": "DFA",
+        "typeDesc": "Declared Free Agency",
+        "description": "RHP Shohei Ohtani elected free agency."
+      },
+      {
+        "id": 734907,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2023-12-11",
+        "effectiveDate": "2023-12-11",
+        "resolutionDate": "2023-12-11",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Los Angeles Dodgers signed free agent RHP Shohei Ohtani."
+      },
+      {
+        "id": 784879,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 160,
+          "name": "National League All-Stars",
+          "link": "/api/v1/teams/160"
+        },
+        "date": "2024-07-03",
+        "effectiveDate": "2024-07-03",
+        "resolutionDate": "2024-07-03",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Shohei Ohtani assigned to National League All-Stars."
+      },
+      {
+        "id": 828498,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2025-04-15",
+        "effectiveDate": "2025-04-15",
+        "resolutionDate": "2025-04-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "TWP Shohei Ohtani changed number to 42."
+      },
+      {
+        "id": 829702,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2025-04-16",
+        "effectiveDate": "2025-04-16",
+        "resolutionDate": "2025-04-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "TWP Shohei Ohtani changed number to 17."
+      },
+      {
+        "id": 831063,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2025-04-18",
+        "effectiveDate": "2025-04-18",
+        "resolutionDate": "2025-04-18",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Dodgers placed TWP Shohei Ohtani on the paternity list."
+      },
+      {
+        "id": 831353,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2025-04-20",
+        "effectiveDate": "2025-04-20",
+        "resolutionDate": "2025-04-20",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Dodgers activated TWP Shohei Ohtani from the paternity list."
+      },
+      {
+        "id": 852256,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 160,
+          "name": "National League All-Stars",
+          "link": "/api/v1/teams/160"
+        },
+        "date": "2025-07-14",
+        "effectiveDate": "2025-07-14",
+        "resolutionDate": "2025-07-14",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "National League All-Stars activated TWP Shohei Ohtani."
+      },
+      {
+        "id": 884573,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 843,
+          "name": "Japan",
+          "link": "/api/v1/teams/843"
+        },
+        "date": "2026-02-05",
+        "effectiveDate": "2026-02-05",
+        "resolutionDate": "2026-02-05",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Japan activated TWP Shohei Ohtani."
+      },
+      {
+        "id": 899352,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-04-15",
+        "effectiveDate": "2026-04-15",
+        "resolutionDate": "2026-04-15",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "TWP Shohei Ohtani changed number to 42."
+      },
+      {
+        "id": 900274,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-04-16",
+        "effectiveDate": "2026-04-16",
+        "resolutionDate": "2026-04-16",
+        "typeCode": "NUM",
+        "typeDesc": "Number Change",
+        "description": "TWP Shohei Ohtani changed number to 17."
+      },
+      {
+        "id": 922366,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 160,
+          "name": "National League All-Stars",
+          "link": "/api/v1/teams/160"
+        },
+        "date": "2026-07-13",
+        "effectiveDate": "2026-07-13",
+        "resolutionDate": "2026-07-13",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "National League All-Stars activated TWP Shohei Ohtani."
+      },
+      {
+        "id": 942082,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-09-11",
+        "effectiveDate": "2026-09-08",
+        "resolutionDate": "2026-09-08",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Dodgers placed TWP Shohei Ohtani on the 15-day injured list retroactive to September 8, 2026. Right biceps inflammation."
+      },
+      {
+        "id": 943776,
+        "person": {
+          "id": 660271,
+          "fullName": "Shohei Ohtani",
+          "link": "/api/v1/people/660271",
+          "nameSlug": "shohei-ohtani-660271"
+        },
+        "toTeam": {
+          "id": 119,
+          "name": "Los Angeles Dodgers",
+          "link": "/api/v1/teams/119"
+        },
+        "date": "2026-09-23",
+        "effectiveDate": "2026-09-23",
+        "resolutionDate": "2026-09-23",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Los Angeles Dodgers activated TWP Shohei Ohtani from the 15-day injured list."
+      }
+    ],
+    "676051": [
+      {
+        "id": 359768,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2018-06-13",
+        "effectiveDate": "2018-06-13",
+        "resolutionDate": "2018-06-13",
+        "typeCode": "SGN",
+        "typeDesc": "Signed",
+        "description": "Chicago White Sox signed RHP Codi Heuer."
+      },
+      {
+        "id": 360650,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 581,
+          "name": "Great Falls Voyagers",
+          "link": "/api/v1/teams/581"
+        },
+        "date": "2018-06-15",
+        "effectiveDate": "2018-06-15",
+        "resolutionDate": "2018-06-15",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Great Falls Voyagers."
+      },
+      {
+        "id": 392019,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2019-03-24",
+        "effectiveDate": "2019-03-24",
+        "resolutionDate": "2019-03-24",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Chicago White Sox."
+      },
+      {
+        "id": 395311,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 581,
+          "name": "Great Falls Voyagers",
+          "link": "/api/v1/teams/581"
+        },
+        "toTeam": {
+          "id": 580,
+          "name": "Winston-Salem Dash",
+          "link": "/api/v1/teams/580"
+        },
+        "date": "2019-04-04",
+        "effectiveDate": "2019-04-04",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Winston-Salem Dash from Great Falls Voyagers."
+      },
+      {
+        "id": 411191,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 580,
+          "name": "Winston-Salem Dash",
+          "link": "/api/v1/teams/580"
+        },
+        "toTeam": {
+          "id": 247,
+          "name": "Birmingham Barons",
+          "link": "/api/v1/teams/247"
+        },
+        "date": "2019-06-20",
+        "effectiveDate": "2019-06-20",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Birmingham Barons from Winston-Salem Dash."
+      },
+      {
+        "id": 436821,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2020-01-21",
+        "effectiveDate": "2020-01-21",
+        "resolutionDate": "2020-01-21",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Chicago White Sox invited non-roster RHP Codi Heuer to spring training."
+      },
+      {
+        "id": 446953,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 247,
+          "name": "Birmingham Barons",
+          "link": "/api/v1/teams/247"
+        },
+        "toTeam": {
+          "id": 3306,
+          "name": "White Sox Alternate Training Site",
+          "link": "/api/v1/teams/3306"
+        },
+        "date": "2020-07-17",
+        "effectiveDate": "2020-07-17",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to White Sox Alternate Training Site from Birmingham Barons."
+      },
+      {
+        "id": 477466,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2020-07-23",
+        "effectiveDate": "2020-07-23",
+        "resolutionDate": "2020-07-23",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Chicago White Sox selected the contract of P Codi Heuer."
+      },
+      {
+        "id": 448082,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 3306,
+          "name": "White Sox Alternate Training Site",
+          "link": "/api/v1/teams/3306"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2020-07-23",
+        "effectiveDate": "2020-07-23",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Chicago White Sox selected the contract of RHP Codi Heuer from White Sox Alternate Training Site."
+      },
+      {
+        "id": 478174,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "date": "2020-07-23",
+        "effectiveDate": "2020-07-23",
+        "resolutionDate": "2020-07-23",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Chicago White Sox selected the contract of P Codi Heuer."
+      },
+      {
+        "id": 508141,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 145,
+          "name": "Chicago White Sox",
+          "link": "/api/v1/teams/145"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2021-07-30",
+        "effectiveDate": "2021-07-30",
+        "typeCode": "TR",
+        "typeDesc": "Trade",
+        "description": "Chicago Cubs traded RHP Craig Kimbrel to Chicago White Sox for 2B Nick Madrigal and RHP Codi Heuer."
+      },
+      {
+        "id": 508599,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2021-07-31",
+        "effectiveDate": "2021-07-31",
+        "resolutionDate": "2021-07-31",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs activated RHP Codi Heuer."
+      },
+      {
+        "id": 608021,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2022-03-16",
+        "effectiveDate": "2022-03-16",
+        "resolutionDate": "2022-03-16",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs placed RHP Codi Heuer on the 60-day injured list. Recovery from Tommy John surgery."
+      },
+      {
+        "id": 659394,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2022-11-10",
+        "effectiveDate": "2022-11-10",
+        "resolutionDate": "2022-11-10",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs activated RHP Codi Heuer from the 60-day injured list."
+      },
+      {
+        "id": 672053,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2023-02-20",
+        "effectiveDate": "2023-02-20",
+        "resolutionDate": "2023-02-20",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs placed RHP Codi Heuer on the 60-day injured list. Tommy John surgery."
+      },
+      {
+        "id": 689727,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "toTeam": {
+          "id": 451,
+          "name": "Iowa Cubs",
+          "link": "/api/v1/teams/451"
+        },
+        "date": "2023-05-06",
+        "effectiveDate": "2023-05-06",
+        "resolutionDate": "2023-05-06",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Chicago Cubs sent RHP Codi Heuer on a rehab assignment to Iowa Cubs."
+      },
+      {
+        "id": 731399,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2023-11-06",
+        "effectiveDate": "2023-11-06",
+        "resolutionDate": "2023-11-06",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Chicago Cubs activated RHP Codi Heuer from the 60-day injured list."
+      },
+      {
+        "id": 733280,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 112,
+          "name": "Chicago Cubs",
+          "link": "/api/v1/teams/112"
+        },
+        "date": "2023-11-17",
+        "effectiveDate": "2023-11-17",
+        "resolutionDate": "2023-11-17",
+        "typeCode": "DFA",
+        "typeDesc": "Declared Free Agency",
+        "description": "RHP Codi Heuer elected free agency."
+      },
+      {
+        "id": 761562,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 140,
+          "name": "Texas Rangers",
+          "link": "/api/v1/teams/140"
+        },
+        "date": "2024-04-04",
+        "effectiveDate": "2024-04-04",
+        "resolutionDate": "2024-04-04",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Texas Rangers signed free agent RHP Codi Heuer to a minor league contract."
+      },
+      {
+        "id": 761563,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "date": "2024-04-05",
+        "effectiveDate": "2024-04-05",
+        "resolutionDate": "2024-04-05",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Round Rock Express."
+      },
+      {
+        "id": 804455,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "date": "2024-11-03",
+        "effectiveDate": "2024-11-03",
+        "resolutionDate": "2024-11-03",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Round Rock Express activated RHP Codi Heuer from the 60-day injured list."
+      },
+      {
+        "id": 808813,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 140,
+          "name": "Texas Rangers",
+          "link": "/api/v1/teams/140"
+        },
+        "date": "2024-12-19",
+        "effectiveDate": "2024-12-19",
+        "resolutionDate": "2024-12-19",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "Texas Rangers invited non-roster RHP Codi Heuer to spring training."
+      },
+      {
+        "id": 842938,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "toTeam": {
+          "id": 140,
+          "name": "Texas Rangers",
+          "link": "/api/v1/teams/140"
+        },
+        "date": "2025-06-01",
+        "effectiveDate": "2025-06-01",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Texas Rangers selected the contract of RHP Codi Heuer from Round Rock Express."
+      },
+      {
+        "id": 845151,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "date": "2025-06-04",
+        "effectiveDate": "2025-06-04",
+        "resolutionDate": "2025-06-04",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Round Rock Express activated RHP Codi Heuer."
+      },
+      {
+        "id": 844812,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 140,
+          "name": "Texas Rangers",
+          "link": "/api/v1/teams/140"
+        },
+        "toTeam": {
+          "id": 102,
+          "name": "Round Rock Express",
+          "link": "/api/v1/teams/102"
+        },
+        "date": "2025-06-04",
+        "effectiveDate": "2025-06-04",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Texas Rangers optioned RHP Codi Heuer to Round Rock Express."
+      },
+      {
+        "id": 860422,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 512,
+          "name": "Toledo Mud Hens",
+          "link": "/api/v1/teams/512"
+        },
+        "date": "2025-07-31",
+        "effectiveDate": "2025-07-31",
+        "resolutionDate": "2025-07-31",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Toledo Mud Hens."
+      },
+      {
+        "id": 860421,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 140,
+          "name": "Texas Rangers",
+          "link": "/api/v1/teams/140"
+        },
+        "toTeam": {
+          "id": 116,
+          "name": "Detroit Tigers",
+          "link": "/api/v1/teams/116"
+        },
+        "date": "2025-07-31",
+        "effectiveDate": "2025-07-31",
+        "typeCode": "TR",
+        "typeDesc": "Trade",
+        "description": "Texas Rangers traded RHP Codi Heuer to Detroit Tigers for cash."
+      },
+      {
+        "id": 860861,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 512,
+          "name": "Toledo Mud Hens",
+          "link": "/api/v1/teams/512"
+        },
+        "date": "2025-08-01",
+        "effectiveDate": "2025-08-01",
+        "resolutionDate": "2025-08-01",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Toledo Mud Hens activated RHP Codi Heuer."
+      },
+      {
+        "id": 863237,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 512,
+          "name": "Toledo Mud Hens",
+          "link": "/api/v1/teams/512"
+        },
+        "toTeam": {
+          "id": 116,
+          "name": "Detroit Tigers",
+          "link": "/api/v1/teams/116"
+        },
+        "date": "2025-08-08",
+        "effectiveDate": "2025-08-08",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Detroit Tigers recalled RHP Codi Heuer from Toledo Mud Hens."
+      },
+      {
+        "id": 864254,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 116,
+          "name": "Detroit Tigers",
+          "link": "/api/v1/teams/116"
+        },
+        "toTeam": {
+          "id": 512,
+          "name": "Toledo Mud Hens",
+          "link": "/api/v1/teams/512"
+        },
+        "date": "2025-08-13",
+        "effectiveDate": "2025-08-13",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Detroit Tigers optioned RHP Codi Heuer to Toledo Mud Hens."
+      },
+      {
+        "id": 869949,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 116,
+          "name": "Detroit Tigers",
+          "link": "/api/v1/teams/116"
+        },
+        "date": "2025-09-18",
+        "effectiveDate": "2025-09-18",
+        "resolutionDate": "2025-09-18",
+        "typeCode": "REL",
+        "typeDesc": "Released",
+        "description": "Detroit Tigers released RHP Codi Heuer."
+      },
+      {
+        "id": 879472,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2025-12-22",
+        "effectiveDate": "2025-12-22",
+        "resolutionDate": "2025-12-22",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Columbus Clippers."
+      },
+      {
+        "id": 883318,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2025-12-22",
+        "effectiveDate": "2025-12-22",
+        "resolutionDate": "2025-12-22",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "RHP Codi Heuer roster status changed by Cleveland Guardians."
+      },
+      {
+        "id": 879471,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2025-12-22",
+        "effectiveDate": "2025-12-22",
+        "resolutionDate": "2025-12-22",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "Cleveland Guardians signed free agent RHP Codi Heuer to a minor league contract and invited him to spring training."
+      },
+      {
+        "id": 894459,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-03-22",
+        "effectiveDate": "2026-03-22",
+        "resolutionDate": "2026-03-22",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Columbus Clippers activated RHP Codi Heuer."
+      },
+      {
+        "id": 892894,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2026-03-22",
+        "effectiveDate": "2026-03-22",
+        "typeCode": "SE",
+        "typeDesc": "Selected",
+        "description": "Cleveland Guardians selected the contract of RHP Codi Heuer from Columbus Clippers."
+      },
+      {
+        "id": 892895,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-03-22",
+        "effectiveDate": "2026-03-22",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Cleveland Guardians optioned RHP Codi Heuer to Columbus Clippers."
+      },
+      {
+        "id": 894463,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 402,
+          "name": "Akron RubberDucks",
+          "link": "/api/v1/teams/402"
+        },
+        "date": "2026-03-26",
+        "effectiveDate": "2026-03-26",
+        "resolutionDate": "2026-03-26",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Akron RubberDucks activated RHP Codi Heuer."
+      },
+      {
+        "id": 894462,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 402,
+          "name": "Akron RubberDucks",
+          "link": "/api/v1/teams/402"
+        },
+        "date": "2026-03-27",
+        "effectiveDate": "2026-03-27",
+        "resolutionDate": "2026-03-27",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Akron RubberDucks."
+      },
+      {
+        "id": 895322,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 402,
+          "name": "Akron RubberDucks",
+          "link": "/api/v1/teams/402"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-03-31",
+        "effectiveDate": "2026-03-31",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Codi Heuer assigned to Columbus Clippers from Akron RubberDucks."
+      },
+      {
+        "id": 908359,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2026-05-13",
+        "effectiveDate": "2026-05-13",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Cleveland Guardians recalled RHP Codi Heuer from Columbus Clippers."
+      },
+      {
+        "id": 909986,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-05-18",
+        "effectiveDate": "2026-05-18",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Cleveland Guardians optioned RHP Codi Heuer to Columbus Clippers."
+      },
+      {
+        "id": 910319,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2026-05-19",
+        "effectiveDate": "2026-05-19",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Cleveland Guardians recalled RHP Codi Heuer from Columbus Clippers."
+      },
+      {
+        "id": 910974,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-05-22",
+        "effectiveDate": "2026-05-22",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Cleveland Guardians optioned RHP Codi Heuer to Columbus Clippers."
+      },
+      {
+        "id": 911479,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2026-05-25",
+        "effectiveDate": "2026-05-25",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Cleveland Guardians recalled RHP Codi Heuer from Columbus Clippers."
+      },
+      {
+        "id": 919275,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-06-11",
+        "effectiveDate": "2026-06-11",
+        "resolutionDate": "2026-06-11",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Columbus Clippers activated RHP Codi Heuer."
+      },
+      {
+        "id": 917634,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-06-11",
+        "effectiveDate": "2026-06-11",
+        "resolutionDate": "2026-06-11",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "RHP Codi Heuer roster status changed by Columbus Clippers."
+      },
+      {
+        "id": 918260,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-06-11",
+        "effectiveDate": "2026-06-11",
+        "resolutionDate": "2026-06-11",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Columbus Clippers activated RHP Codi Heuer."
+      },
+      {
+        "id": 917546,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-06-11",
+        "effectiveDate": "2026-06-11",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Cleveland Guardians optioned RHP Codi Heuer to Columbus Clippers."
+      },
+      {
+        "id": 926372,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "toTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "date": "2026-07-09",
+        "effectiveDate": "2026-07-09",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Cleveland Guardians recalled RHP Codi Heuer from Columbus Clippers."
+      },
+      {
+        "id": 929559,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-07-18",
+        "effectiveDate": "2026-07-18",
+        "resolutionDate": "2026-07-18",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Columbus Clippers activated RHP Codi Heuer."
+      },
+      {
+        "id": 928730,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 445,
+          "name": "Columbus Clippers",
+          "link": "/api/v1/teams/445"
+        },
+        "date": "2026-07-18",
+        "effectiveDate": "2026-07-18",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Cleveland Guardians optioned RHP Codi Heuer to Columbus Clippers."
+      },
+      {
+        "id": 934043,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 158,
+          "name": "Milwaukee Brewers",
+          "link": "/api/v1/teams/158"
+        },
+        "toTeam": {
+          "id": 556,
+          "name": "Nashville Sounds",
+          "link": "/api/v1/teams/556"
+        },
+        "date": "2026-08-01",
+        "effectiveDate": "2026-08-02",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Milwaukee Brewers optioned RHP Codi Heuer to Nashville Sounds."
+      },
+      {
+        "id": 933817,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 114,
+          "name": "Cleveland Guardians",
+          "link": "/api/v1/teams/114"
+        },
+        "toTeam": {
+          "id": 158,
+          "name": "Milwaukee Brewers",
+          "link": "/api/v1/teams/158"
+        },
+        "date": "2026-08-01",
+        "effectiveDate": "2026-08-01",
+        "typeCode": "TR",
+        "typeDesc": "Trade",
+        "description": "Cleveland Guardians traded C Bo Naylor and RHP Codi Heuer to Milwaukee Brewers for CF Blake Perkins and RHP Craig Yoho."
+      },
+      {
+        "id": 934398,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 158,
+          "name": "Milwaukee Brewers",
+          "link": "/api/v1/teams/158"
+        },
+        "toTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "date": "2026-08-03",
+        "effectiveDate": "2026-08-03",
+        "typeCode": "TR",
+        "typeDesc": "Trade",
+        "description": "Milwaukee Brewers traded RHP Codi Heuer to Baltimore Orioles for cash."
+      },
+      {
+        "id": 935090,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "date": "2026-08-04",
+        "effectiveDate": "2026-08-04",
+        "resolutionDate": "2026-08-04",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "Norfolk Tides activated RHP Codi Heuer."
+      },
+      {
+        "id": 934899,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "date": "2026-08-04",
+        "effectiveDate": "2026-08-04",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Baltimore Orioles optioned RHP Codi Heuer to Norfolk Tides."
+      },
+      {
+        "id": 942311,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "toTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "date": "2026-09-14",
+        "effectiveDate": "2026-09-14",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Baltimore Orioles recalled RHP Codi Heuer from Norfolk Tides."
+      },
+      {
+        "id": 943118,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "date": "2026-09-18",
+        "effectiveDate": "2026-09-18",
+        "typeCode": "OPT",
+        "typeDesc": "Optioned",
+        "description": "Baltimore Orioles optioned RHP Codi Heuer to Norfolk Tides."
+      },
+      {
+        "id": 944351,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "toTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "date": "2026-09-28",
+        "effectiveDate": "2026-09-28",
+        "typeCode": "CU",
+        "typeDesc": "Recalled",
+        "description": "Baltimore Orioles recalled RHP Codi Heuer from Norfolk Tides."
+      },
+      {
+        "id": 947564,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "fromTeam": {
+          "id": 110,
+          "name": "Baltimore Orioles",
+          "link": "/api/v1/teams/110"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "date": "2026-10-31",
+        "effectiveDate": "2026-10-31",
+        "typeCode": "OUT",
+        "typeDesc": "Outrighted",
+        "description": "Baltimore Orioles sent RHP Codi Heuer outright to Norfolk Tides."
+      },
+      {
+        "id": 948997,
+        "person": {
+          "id": 676051,
+          "fullName": "Codi Heuer",
+          "link": "/api/v1/people/676051",
+          "nameSlug": "codi-heuer-676051"
+        },
+        "toTeam": {
+          "id": 568,
+          "name": "Norfolk Tides",
+          "link": "/api/v1/teams/568"
+        },
+        "date": "2026-11-02",
+        "effectiveDate": "2026-11-02",
+        "resolutionDate": "2026-11-02",
+        "typeCode": "DFA",
+        "typeDesc": "Declared Free Agency",
+        "description": "RHP Codi Heuer elected free agency."
+      }
+    ],
+    "684725": [
+      {
+        "id": 388155,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 5415,
+          "name": "Virginia Cavaliers",
+          "link": "/api/v1/teams/5415"
+        },
+        "date": "2019-02-14",
+        "effectiveDate": "2019-02-14",
+        "resolutionDate": "2019-02-14",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Virginia Cavaliers."
+      },
+      {
+        "id": 611956,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2022-03-21",
+        "effectiveDate": "2022-03-21",
+        "resolutionDate": "2022-03-21",
+        "typeCode": "SC",
+        "typeDesc": "Status Change",
+        "description": "RHP Zach Messinger roster status changed by New York Yankees."
+      },
+      {
+        "id": 607667,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2022-03-21",
+        "effectiveDate": "2022-03-21",
+        "resolutionDate": "2022-03-21",
+        "typeCode": "SFA",
+        "typeDesc": "Signed as Free Agent",
+        "description": "New York Yankees signed free agent RHP Zach Messinger to a minor league contract."
+      },
+      {
+        "id": 607668,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 475,
+          "name": "FCL Yankees",
+          "link": "/api/v1/teams/475"
+        },
+        "date": "2022-03-21",
+        "effectiveDate": "2022-03-21",
+        "resolutionDate": "2022-03-21",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to FCL Yankees."
+      },
+      {
+        "id": 610184,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 587,
+          "name": "Tampa Tarpons",
+          "link": "/api/v1/teams/587"
+        },
+        "date": "2022-04-04",
+        "effectiveDate": "2022-04-04",
+        "resolutionDate": "2022-04-04",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Tampa Tarpons."
+      },
+      {
+        "id": 673427,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2023-02-26",
+        "effectiveDate": "2023-02-26",
+        "resolutionDate": "2023-02-26",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger, ,  and  assigned to New York Yankees."
+      },
+      {
+        "id": 680728,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 587,
+          "name": "Tampa Tarpons",
+          "link": "/api/v1/teams/587"
+        },
+        "toTeam": {
+          "id": 537,
+          "name": "Hudson Valley Renegades",
+          "link": "/api/v1/teams/537"
+        },
+        "date": "2023-04-02",
+        "effectiveDate": "2023-04-02",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Hudson Valley Renegades from Tampa Tarpons."
+      },
+      {
+        "id": 724513,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 537,
+          "name": "Hudson Valley Renegades",
+          "link": "/api/v1/teams/537"
+        },
+        "toTeam": {
+          "id": 1956,
+          "name": "Somerset Patriots",
+          "link": "/api/v1/teams/1956"
+        },
+        "date": "2023-09-12",
+        "effectiveDate": "2023-09-12",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Somerset Patriots from Hudson Valley Renegades."
+      },
+      {
+        "id": 752140,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2024-02-27",
+        "effectiveDate": "2024-02-27",
+        "resolutionDate": "2024-02-27",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to New York Yankees."
+      },
+      {
+        "id": 817106,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2025-02-24",
+        "effectiveDate": "2025-02-24",
+        "resolutionDate": "2025-02-24",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to New York Yankees."
+      },
+      {
+        "id": 822823,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 1956,
+          "name": "Somerset Patriots",
+          "link": "/api/v1/teams/1956"
+        },
+        "toTeam": {
+          "id": 531,
+          "name": "Scranton/Wilkes-Barre Highlanders",
+          "link": "/api/v1/teams/531"
+        },
+        "date": "2025-03-28",
+        "effectiveDate": "2025-03-28",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Scranton/Wilkes-Barre RailRiders from Somerset Patriots."
+      },
+      {
+        "id": 866786,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 531,
+          "name": "Scranton/Wilkes-Barre Highlanders",
+          "link": "/api/v1/teams/531"
+        },
+        "toTeam": {
+          "id": 1956,
+          "name": "Somerset Patriots",
+          "link": "/api/v1/teams/1956"
+        },
+        "date": "2025-08-28",
+        "effectiveDate": "2025-08-28",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Somerset Patriots from Scranton/Wilkes-Barre RailRiders."
+      },
+      {
+        "id": 886801,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "date": "2026-02-20",
+        "effectiveDate": "2026-02-20",
+        "resolutionDate": "2026-02-20",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to New York Yankees."
+      },
+      {
+        "id": 893802,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 1956,
+          "name": "Somerset Patriots",
+          "link": "/api/v1/teams/1956"
+        },
+        "toTeam": {
+          "id": 531,
+          "name": "Scranton/Wilkes-Barre Highlanders",
+          "link": "/api/v1/teams/531"
+        },
+        "date": "2026-03-26",
+        "effectiveDate": "2026-03-26",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Scranton/Wilkes-Barre RailRiders from Somerset Patriots."
+      },
+      {
+        "id": 952231,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "toTeam": {
+          "id": 342,
+          "name": "Albuquerque Isotopes",
+          "link": "/api/v1/teams/342"
+        },
+        "date": "2026-12-09",
+        "effectiveDate": "2026-12-09",
+        "resolutionDate": "2026-12-09",
+        "typeCode": "ASG",
+        "typeDesc": "Assigned",
+        "description": "RHP Zach Messinger assigned to Albuquerque Isotopes."
+      },
+      {
+        "id": 952227,
+        "person": {
+          "id": 684725,
+          "fullName": "Zach Messinger",
+          "link": "/api/v1/people/684725",
+          "nameSlug": "zach-messinger-684725"
+        },
+        "fromTeam": {
+          "id": 147,
+          "name": "New York Yankees",
+          "link": "/api/v1/teams/147"
+        },
+        "toTeam": {
+          "id": 115,
+          "name": "Colorado Rockies",
+          "link": "/api/v1/teams/115"
+        },
+        "date": "2026-12-09",
+        "effectiveDate": "2026-12-09",
+        "typeCode": "R5M",
+        "typeDesc": "Rule 5 Draft Minors",
+        "description": "Colorado Rockies purchased contract of RHP Zach Messinger  in the Rule 5 Draft, AAA Phase."
+      }
+    ]
+  }
+}

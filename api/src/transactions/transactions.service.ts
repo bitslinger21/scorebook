@@ -6,6 +6,7 @@ import { LeagueStatusService } from '../league/league-status.service';
 import { direction } from './transactions.classify';
 import {
   IL_TYPES,
+  LEGACY_TX_TYPES,
   TX_TYPES,
   type IlType,
   type Level,
@@ -186,6 +187,7 @@ export function deriveInjuredList(
       .filter(
         (r) =>
           (r.type != null &&
+            (LEGACY_TX_TYPES as readonly string[]).includes(r.type) &&
             !(r.type === 'injury' && r.statusAction == null)) ||
           r.statusAction === 'activated',
       )
@@ -260,9 +262,10 @@ export class TransactionsService {
   }
 
   async listLeague(q: LeagueQuery): Promise<TransactionListDto> {
+    // Defaults stay the original types (the new ones are opt-in).
     const types = parseTypes(
       q.types,
-      TX_TYPES.filter((t) => t !== 'injury'),
+      LEGACY_TX_TYPES.filter((t) => t !== 'injury'),
     );
     const mlbOnly = parseBool(q.mlbOnly, true);
     const limit = parseLimit(q.limit);
@@ -291,7 +294,7 @@ export class TransactionsService {
   }
 
   async listTeam(teamId: number, q: TeamQuery): Promise<TransactionListDto> {
-    const types = parseTypes(q.types, TX_TYPES);
+    const types = parseTypes(q.types, LEGACY_TX_TYPES);
     const limit = parseLimit(q.limit);
     const season =
       q.season != null && q.season !== ''

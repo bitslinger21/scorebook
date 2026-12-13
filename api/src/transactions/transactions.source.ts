@@ -53,6 +53,31 @@ export class TransactionsSource {
     return data.teams as MlbTeam[];
   }
 
+  /** One player's whole career of moves (no date range: MLB returns all of it). */
+  async fetchPlayerTransactions(mlbId: number): Promise<MlbTransaction[]> {
+    const data = await getJson(`${base()}/v1/transactions?playerId=${mlbId}`);
+    if (!Array.isArray(data.transactions)) {
+      throw new Error('MLB transactions: no transactions array');
+    }
+    return data.transactions as MlbTransaction[];
+  }
+
+  /**
+   * One player with his roster history and draft record; null when MLB
+   * doesn't know the id (404).
+   */
+  async fetchPerson(mlbId: number): Promise<MlbPersonWithRoster | null> {
+    const url = `${base()}/v1/people/${mlbId}?hydrate=rosterEntries,draft`;
+    const res = await fetch(url, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    });
+    if (res.status === 404) return null;
+    if (!res.ok) throw new Error(`MLB ${res.status} for ${url}`);
+    const data = (await res.json()) as { people?: MlbPersonWithRoster[] };
+    return data.people?.[0] ?? null;
+  }
+
   /** People with their roster history (40-man status and level by date). */
   async fetchPeople(ids: readonly number[]): Promise<MlbPersonWithRoster[]> {
     const out: MlbPersonWithRoster[] = [];

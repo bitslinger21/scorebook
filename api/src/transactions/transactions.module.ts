@@ -3,6 +3,8 @@ import { TypeOrmModule } from '@nestjs/typeorm';
 import { BullModule } from '@nestjs/bullmq';
 import { Transaction } from '../persistence/entities/transaction.entity';
 import { AppSetting } from '../persistence/entities/app-setting.entity';
+import { PlayerTransactionsSync } from '../persistence/entities/player-transactions-sync.entity';
+import { PlayerTransactionsService } from './player-transactions.service';
 import { LeagueModule } from '../league/league.module';
 import { TransactionsController } from './transactions.controller';
 import { TransactionsService } from './transactions.service';
@@ -16,10 +18,17 @@ import {
 
 /** The endpoints (§4). */
 @Module({
-  imports: [TypeOrmModule.forFeature([Transaction]), LeagueModule],
+  imports: [
+    TypeOrmModule.forFeature([Transaction, PlayerTransactionsSync]),
+    LeagueModule,
+  ],
   controllers: [TransactionsController],
-  providers: [TransactionsService],
-  exports: [TransactionsService],
+  providers: [
+    TransactionsService,
+    PlayerTransactionsService,
+    TransactionsSource,
+  ],
+  exports: [TransactionsService, PlayerTransactionsService],
 })
 export class TransactionsModule {}
 
@@ -42,9 +51,13 @@ export class TransactionsIngestModule implements OnModuleInit {
   constructor(
     private readonly ingest: TransactionsIngestService,
     private readonly endpoints: TransactionsService,
+    private readonly players: PlayerTransactionsService,
   ) {}
 
   onModuleInit(): void {
-    this.ingest.onWrite = () => this.endpoints.invalidate();
+    this.ingest.onWrite = () => {
+      this.endpoints.invalidate();
+      this.players.invalidate();
+    };
   }
 }

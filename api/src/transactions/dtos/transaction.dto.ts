@@ -100,3 +100,34 @@ export class InjuredListDto {
   @ApiProperty({ type: [InjuredListEntryDto] })
   items: InjuredListEntryDto[] = [];
 }
+
+// ── Player endpoint (PROMPT_api_player_moves.md §4) ──────────────────────────
+
+export class PlayerTransactionDto extends TransactionDto {
+  @ApiProperty({
+    enum: ['mlb', 'minors'],
+    enumName: 'TransactionScope',
+    description:
+      "'mlb' for a major-league move (the row is MLB-relevant), else 'minors'",
+  })
+  scope: 'mlb' | 'minors' = 'minors';
+}
+
+export class PlayerTransactionsPlayerDto {
+  @ApiProperty() mlbId: number = 0;
+  @ApiProperty() name: string = '';
+}
+
+export class PlayerTransactionsDto {
+  @ApiProperty({ type: PlayerTransactionsPlayerDto })
+  player: PlayerTransactionsPlayerDto = new PlayerTransactionsPlayerDto();
+
+  @ApiProperty({
+    type: [PlayerTransactionDto],
+    description: 'The whole career, newest first; no pagination',
+  })
+  items: PlayerTransactionDto[] = [];
+
+  @ApiProperty({ description: 'ISO datetime of the last fetch from MLB' })
+  fetchedAt: string = '';
+}

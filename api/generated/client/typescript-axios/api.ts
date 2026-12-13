@@ -4269,6 +4269,117 @@ export interface PlayerTeamDto {
 /**
  * 
  * @export
+ * @interface PlayerTransactionDto
+ */
+export interface PlayerTransactionDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof PlayerTransactionDto
+     */
+    'id': string;
+    /**
+     * ISO date: MLB\'s effectiveDate (its `date` when absent)
+     * @type {string}
+     * @memberof PlayerTransactionDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {TransactionType}
+     * @memberof PlayerTransactionDto
+     */
+    'type': TransactionType;
+    /**
+     * 
+     * @type {TransactionPlayerDto}
+     * @memberof PlayerTransactionDto
+     */
+    'player': TransactionPlayerDto;
+    /**
+     * 
+     * @type {TransactionDtoFromTeam}
+     * @memberof PlayerTransactionDto
+     */
+    'fromTeam': TransactionDtoFromTeam | null;
+    /**
+     * 
+     * @type {TransactionDtoFromTeam}
+     * @memberof PlayerTransactionDto
+     */
+    'toTeam': TransactionDtoFromTeam | null;
+    /**
+     * Team endpoint only, relative to :teamId
+     * @type {TransactionDirection}
+     * @memberof PlayerTransactionDto
+     */
+    'direction'?: TransactionDirection;
+    /**
+     * MLB\'s sentence, verbatim
+     * @type {string}
+     * @memberof PlayerTransactionDto
+     */
+    'description': string;
+    /**
+     * a substring of description for the UI to bold
+     * @type {string}
+     * @memberof PlayerTransactionDto
+     */
+    'emphasis': string | null;
+    /**
+     * \'mlb\' for a major-league move (the row is MLB-relevant), else \'minors\'
+     * @type {TransactionScope}
+     * @memberof PlayerTransactionDto
+     */
+    'scope': TransactionScope;
+}
+/**
+ * 
+ * @export
+ * @interface PlayerTransactionsDto
+ */
+export interface PlayerTransactionsDto {
+    /**
+     * 
+     * @type {PlayerTransactionsPlayerDto}
+     * @memberof PlayerTransactionsDto
+     */
+    'player': PlayerTransactionsPlayerDto;
+    /**
+     * The whole career, newest first; no pagination
+     * @type {Array<PlayerTransactionDto>}
+     * @memberof PlayerTransactionsDto
+     */
+    'items': Array<PlayerTransactionDto>;
+    /**
+     * ISO datetime of the last fetch from MLB
+     * @type {string}
+     * @memberof PlayerTransactionsDto
+     */
+    'fetchedAt': string;
+}
+/**
+ * 
+ * @export
+ * @interface PlayerTransactionsPlayerDto
+ */
+export interface PlayerTransactionsPlayerDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof PlayerTransactionsPlayerDto
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof PlayerTransactionsPlayerDto
+     */
+    'name': string;
+}
+/**
+ * 
+ * @export
  * @interface PostseasonBracketDto
  */
 export interface PostseasonBracketDto {
@@ -6092,6 +6203,20 @@ export interface TransactionPlayerDto {
     'number': string | null;
 }
 /**
+ * \'mlb\' for a major-league move (the row is MLB-relevant), else \'minors\'
+ * @export
+ * @enum {string}
+ */
+
+export const TransactionScope = {
+    Mlb: 'mlb',
+    Minors: 'minors'
+} as const;
+
+export type TransactionScope = typeof TransactionScope[keyof typeof TransactionScope];
+
+
+/**
  * 
  * @export
  * @interface TransactionTeamDto
@@ -6127,7 +6252,9 @@ export const TransactionType = {
     Signing: 'signing',
     Roster: 'roster',
     Updown: 'updown',
-    Injury: 'injury'
+    Injury: 'injury',
+    Assignment: 'assignment',
+    Draft: 'draft'
 } as const;
 
 export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
@@ -9705,7 +9832,7 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
          * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
          * @param {string} [from] YYYY-MM-DD
          * @param {string} [to] YYYY-MM-DD
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {boolean} [mlbOnly] 
          * @param {number} [limit] 
          * @param {string} [cursor] 
@@ -9762,10 +9889,54 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
+         * @summary A player\'s whole career of moves, newest first, no pagination. Defaults: every type except injury, scope=all. The first request for a player fetches his career from MLB (about 1–2 s); 503 if that fails, 404 for an id MLB doesn\'t know.
+         * @param {number} mlbId 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
+         * @param {'all' | 'mlb'} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetPlayer: async (mlbId: number, types?: string, scope?: 'all' | 'mlb', options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'mlbId' is not null or undefined
+            assertParamExists('transactionsGetPlayer', 'mlbId', mlbId)
+            const localVarPath = `/player/{mlbId}/transactions`
+                .replace(`{${"mlbId"}}`, encodeURIComponent(String(mlbId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (types !== undefined) {
+                localVarQueryParameter['types'] = types;
+            }
+
+            if (scope !== undefined) {
+                localVarQueryParameter['scope'] = scope;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {number} [limit] 
          * @param {string} [cursor] 
          * @param {*} [options] Override http request option.
@@ -9840,7 +10011,7 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
          * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
          * @param {string} [from] YYYY-MM-DD
          * @param {string} [to] YYYY-MM-DD
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {boolean} [mlbOnly] 
          * @param {number} [limit] 
          * @param {string} [cursor] 
@@ -9853,10 +10024,23 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary A player\'s whole career of moves, newest first, no pagination. Defaults: every type except injury, scope=all. The first request for a player fetches his career from MLB (about 1–2 s); 503 if that fails, 404 for an id MLB doesn\'t know.
+         * @param {number} mlbId 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
+         * @param {'all' | 'mlb'} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetPlayer(mlbId: number, types?: string, scope?: 'all' | 'mlb', options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<PlayerTransactionsDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetPlayer(mlbId, types, scope, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {number} [limit] 
          * @param {string} [cursor] 
          * @param {*} [options] Override http request option.
@@ -9891,7 +10075,7 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
          * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
          * @param {string} [from] YYYY-MM-DD
          * @param {string} [to] YYYY-MM-DD
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {boolean} [mlbOnly] 
          * @param {number} [limit] 
          * @param {string} [cursor] 
@@ -9903,10 +10087,22 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
         },
         /**
          * 
+         * @summary A player\'s whole career of moves, newest first, no pagination. Defaults: every type except injury, scope=all. The first request for a player fetches his career from MLB (about 1–2 s); 503 if that fails, 404 for an id MLB doesn\'t know.
+         * @param {number} mlbId 
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
+         * @param {'all' | 'mlb'} [scope] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetPlayer(mlbId: number, types?: string, scope?: 'all' | 'mlb', options?: any): AxiosPromise<PlayerTransactionsDto> {
+            return localVarFp.transactionsGetPlayer(mlbId, types, scope, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
-         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+         * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
          * @param {number} [limit] 
          * @param {string} [cursor] 
          * @param {*} [options] Override http request option.
@@ -9942,7 +10138,7 @@ export class TransactionsApi extends BaseAPI {
      * @summary League-wide transactions, newest first. Defaults: mlbOnly=true, every type except injury, limit 50 (max 200).
      * @param {string} [from] YYYY-MM-DD
      * @param {string} [to] YYYY-MM-DD
-     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
      * @param {boolean} [mlbOnly] 
      * @param {number} [limit] 
      * @param {string} [cursor] 
@@ -9956,10 +10152,24 @@ export class TransactionsApi extends BaseAPI {
 
     /**
      * 
+     * @summary A player\'s whole career of moves, newest first, no pagination. Defaults: every type except injury, scope=all. The first request for a player fetches his career from MLB (about 1–2 s); 503 if that fails, 404 for an id MLB doesn\'t know.
+     * @param {number} mlbId 
+     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
+     * @param {'all' | 'mlb'} [scope] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetPlayer(mlbId: number, types?: string, scope?: 'all' | 'mlb', options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetPlayer(mlbId, types, scope, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
      * @param {number} teamId 
      * @param {number} [season] 
-     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury
+     * @param {string} [types] Comma-separated: trade, signing, roster, updown, injury, assignment, draft
      * @param {number} [limit] 
      * @param {string} [cursor] 
      * @param {*} [options] Override http request option.

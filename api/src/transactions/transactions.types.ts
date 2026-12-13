@@ -9,8 +9,22 @@ export const TX_TYPES = [
   'roster',
   'updown',
   'injury',
+  'assignment', // between minor-league levels/affiliates (PROMPT_api_player_moves §3)
+  'draft', // draft-pick signings (player endpoint) and Rule 5 picks
 ] as const;
 export type TxType = (typeof TX_TYPES)[number];
+
+/**
+ * The types the league and team endpoints served before the player
+ * endpoint: their defaults stay exactly these (§3, "additive").
+ */
+export const LEGACY_TX_TYPES: readonly TxType[] = [
+  'trade',
+  'signing',
+  'roster',
+  'updown',
+  'injury',
+];
 
 // MLB's injured lists. The 7-day list is MLB's concussion IL (also the
 // minor-league IL); the spec listed only 10/15/60 + day-to-day.
@@ -67,6 +81,8 @@ export type MlbRosterEntry = {
 /** One person of GET /api/v1/people?personIds=…&hydrate=rosterEntries */
 export type MlbPersonWithRoster = {
   id: number;
+  /** with hydrate=draft (player endpoint only) */
+  drafts?: { year?: string; team?: { id: number } }[];
   fullName?: string;
   primaryNumber?: string;
   primaryPosition?: { abbreviation?: string };

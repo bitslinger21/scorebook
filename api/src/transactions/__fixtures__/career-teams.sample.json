@@ -1,0 +1,6051 @@
+{
+  "teamsBySeason": {
+    "2014": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 581,
+        "name": "Great Falls Voyagers",
+        "abbreviation": "GTF",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Yankees",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 137,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 119,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 413,
+        "name": "Greeneville Astros",
+        "abbreviation": "GRN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees1",
+        "abbreviation": "G-YA1",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2015": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 133,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 581,
+        "name": "Great Falls Voyagers",
+        "abbreviation": "GTF",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Yankees",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 413,
+        "name": "Greeneville Astros",
+        "abbreviation": "GRN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees1",
+        "abbreviation": "G-YA1",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2016": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 133,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 581,
+        "name": "Great Falls Voyagers",
+        "abbreviation": "GTF",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Yankees",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 413,
+        "name": "Greeneville Astros",
+        "abbreviation": "GRN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees East",
+        "abbreviation": "G-YAE",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2017": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 133,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 581,
+        "name": "Great Falls Voyagers",
+        "abbreviation": "GTF",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Yankees",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Buies Creek Astros",
+        "abbreviation": "BC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 413,
+        "name": "Greeneville Astros",
+        "abbreviation": "GRN",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees East",
+        "abbreviation": "G-YAE",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2018": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 133,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 581,
+        "name": "Great Falls Voyagers",
+        "abbreviation": "GTF",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Buies Creek Astros",
+        "abbreviation": "BC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 413,
+        "name": "Greeneville Reds",
+        "abbreviation": "GRN",
+        "parentOrgId": 113,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees East",
+        "abbreviation": "G-YAE",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2019": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 120,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees East",
+        "abbreviation": "G-YAE",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2020": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 120,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "AZL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "GCL Astros",
+        "abbreviation": "G-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "GCL Yankees East",
+        "abbreviation": "G-YAE",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 491,
+        "name": "Lancaster JetHawks",
+        "abbreviation": "LAN",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 13
+        }
+      }
+    ],
+    "2021": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Indians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Skeeters",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros",
+        "abbreviation": "F-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ],
+    "2022": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Space Cowboys",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros Blue",
+        "abbreviation": "F-ASB",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ],
+    "2023": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Space Cowboys",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros",
+        "abbreviation": "F-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ],
+    "2024": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Oakland Athletics",
+        "abbreviation": "OAK",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Space Cowboys",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros",
+        "abbreviation": "F-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ],
+    "2025": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Athletics",
+        "abbreviation": "ATH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Space Cowboys",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros",
+        "abbreviation": "F-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ],
+    "2026": [
+      {
+        "id": 512,
+        "name": "Toledo Mud Hens",
+        "abbreviation": "TOL",
+        "parentOrgId": 116,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 531,
+        "name": "Scranton/Wilkes-Barre RailRiders",
+        "abbreviation": "SWB",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 537,
+        "name": "Hudson Valley Renegades",
+        "abbreviation": "HV",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 556,
+        "name": "Nashville Sounds",
+        "abbreviation": "NAS",
+        "parentOrgId": 158,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 565,
+        "name": "Quad Cities River Bandits",
+        "abbreviation": "QC",
+        "parentOrgId": 118,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 568,
+        "name": "Norfolk Tides",
+        "abbreviation": "NOR",
+        "parentOrgId": 110,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 580,
+        "name": "Winston-Salem Dash",
+        "abbreviation": "WS",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 13
+        }
+      },
+      {
+        "id": 587,
+        "name": "Tampa Tarpons",
+        "abbreviation": "TAM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 102,
+        "name": "Round Rock Express",
+        "abbreviation": "RR",
+        "parentOrgId": 140,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 109,
+        "name": "Arizona Diamondbacks",
+        "abbreviation": "AZ",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 110,
+        "name": "Baltimore Orioles",
+        "abbreviation": "BAL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 111,
+        "name": "Boston Red Sox",
+        "abbreviation": "BOS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 112,
+        "name": "Chicago Cubs",
+        "abbreviation": "CHC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 114,
+        "name": "Cleveland Guardians",
+        "abbreviation": "CLE",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 115,
+        "name": "Colorado Rockies",
+        "abbreviation": "COL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 116,
+        "name": "Detroit Tigers",
+        "abbreviation": "DET",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 117,
+        "name": "Houston Astros",
+        "abbreviation": "HOU",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 118,
+        "name": "Kansas City Royals",
+        "abbreviation": "KC",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 120,
+        "name": "Washington Nationals",
+        "abbreviation": "WSH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 121,
+        "name": "New York Mets",
+        "abbreviation": "NYM",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 3712,
+        "name": "Fayetteville Woodpeckers",
+        "abbreviation": "FAY",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 133,
+        "name": "Athletics",
+        "abbreviation": "ATH",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 136,
+        "name": "Seattle Mariners",
+        "abbreviation": "SEA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 139,
+        "name": "Tampa Bay Rays",
+        "abbreviation": "TB",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 140,
+        "name": "Texas Rangers",
+        "abbreviation": "TEX",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 141,
+        "name": "Toronto Blue Jays",
+        "abbreviation": "TOR",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 142,
+        "name": "Minnesota Twins",
+        "abbreviation": "MIN",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 143,
+        "name": "Philadelphia Phillies",
+        "abbreviation": "PHI",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 144,
+        "name": "Atlanta Braves",
+        "abbreviation": "ATL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 145,
+        "name": "Chicago White Sox",
+        "abbreviation": "CWS",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 146,
+        "name": "Miami Marlins",
+        "abbreviation": "MIA",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 158,
+        "name": "Milwaukee Brewers",
+        "abbreviation": "MIL",
+        "parentOrgId": null,
+        "sport": {
+          "id": 1
+        }
+      },
+      {
+        "id": 247,
+        "name": "Birmingham Barons",
+        "abbreviation": "BIR",
+        "parentOrgId": 145,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 259,
+        "name": "Fresno Grizzlies",
+        "abbreviation": "FRE",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 14
+        }
+      },
+      {
+        "id": 5434,
+        "name": "Sugar Land Space Cowboys",
+        "abbreviation": "SUG",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 342,
+        "name": "Albuquerque Isotopes",
+        "abbreviation": "ABQ",
+        "parentOrgId": 115,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 402,
+        "name": "Akron RubberDucks",
+        "abbreviation": "AKR",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 404,
+        "name": "ACL Angels",
+        "abbreviation": "A-ANG",
+        "parentOrgId": 108,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 1956,
+        "name": "Somerset Patriots",
+        "abbreviation": "SOM",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 12
+        }
+      },
+      {
+        "id": 445,
+        "name": "Columbus Clippers",
+        "abbreviation": "COL",
+        "parentOrgId": 114,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 451,
+        "name": "Iowa Cubs",
+        "abbreviation": "IOW",
+        "parentOrgId": 112,
+        "sport": {
+          "id": 11
+        }
+      },
+      {
+        "id": 1998,
+        "name": "FCL Astros",
+        "abbreviation": "F-AST",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 475,
+        "name": "FCL Yankees",
+        "abbreviation": "F-YAN",
+        "parentOrgId": 147,
+        "sport": {
+          "id": 16
+        }
+      },
+      {
+        "id": 482,
+        "name": "Corpus Christi Hooks",
+        "abbreviation": "CC",
+        "parentOrgId": 117,
+        "sport": {
+          "id": 12
+        }
+      }
+    ]
+  }
+}

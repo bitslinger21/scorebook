@@ -954,7 +954,8 @@ paths:
         - name: types
           required: false
           in: query
-          description: "Comma-separated: trade, signing, roster, updown, injury"
+          description: "Comma-separated: trade, signing, roster, updown, injury,
+            assignment, draft"
           schema:
             type: string
         - name: mlbOnly
@@ -1000,7 +1001,8 @@ paths:
         - name: types
           required: false
           in: query
-          description: "Comma-separated: trade, signing, roster, updown, injury"
+          description: "Comma-separated: trade, signing, roster, updown, injury,
+            assignment, draft"
           schema:
             type: string
         - name: limit
@@ -1042,10 +1044,46 @@ paths:
       summary: One club's current injured list, ordered 60-day, 15-day, 10-day, 7-day,
         day-to-day.
       tags: *a11
+  /player/{mlbId}/transactions:
+    get:
+      operationId: Transactions_getPlayer
+      parameters:
+        - name: mlbId
+          required: true
+          in: path
+          schema:
+            type: number
+        - name: types
+          required: false
+          in: query
+          description: "Comma-separated: trade, signing, roster, updown, injury,
+            assignment, draft"
+          schema:
+            type: string
+        - name: scope
+          required: false
+          in: query
+          schema:
+            enum:
+              - all
+              - mlb
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlayerTransactionsDto"
+      summary: "A player's whole career of moves, newest first, no pagination.
+        Defaults: every type except injury, scope=all. The first request for a
+        player fetches his career from MLB (about 1–2 s); 503 if that fails, 404
+        for an id MLB doesn't know."
+      tags: *a11
 info:
   title: Baseball Realtime API
   description: API for baseball-realtime
-  version: 1.0.57
+  version: 1.0.58
   contact: {}
 tags: []
 servers: []
@@ -4358,6 +4396,8 @@ components:
         - roster
         - updown
         - injury
+        - assignment
+        - draft
     TransactionPlayerDto:
       type: object
       properties:
@@ -4518,3 +4558,85 @@ components:
             $ref: "#/components/schemas/InjuredListEntryDto"
       required:
         - items
+    PlayerTransactionsPlayerDto:
+      type: object
+      properties:
+        mlbId:
+          type: number
+        name:
+          type: string
+      required:
+        - mlbId
+        - name
+    TransactionScope:
+      type: string
+      enum:
+        - mlb
+        - minors
+      description: "'mlb' for a major-league move (the row is MLB-relevant), else 'minors'"
+    PlayerTransactionDto:
+      type: object
+      properties:
+        id:
+          type: string
+          example: 934237-623211
+        date:
+          type: string
+          description: "ISO date: MLB's effectiveDate (its `date` when absent)"
+          example: 2026-08-03
+        type:
+          allOf:
+            - $ref: "#/components/schemas/TransactionType"
+        player:
+          $ref: "#/components/schemas/TransactionPlayerDto"
+        fromTeam:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/TransactionTeamDto"
+        toTeam:
+          nullable: true
+          allOf:
+            - $ref: "#/components/schemas/TransactionTeamDto"
+        direction:
+          description: Team endpoint only, relative to :teamId
+          allOf:
+            - $ref: "#/components/schemas/TransactionDirection"
+        description:
+          type: string
+          description: MLB's sentence, verbatim
+        emphasis:
+          type: string
+          nullable: true
+          description: a substring of description for the UI to bold
+        scope:
+          description: "'mlb' for a major-league move (the row is MLB-relevant), else
+            'minors'"
+          allOf:
+            - $ref: "#/components/schemas/TransactionScope"
+      required:
+        - id
+        - date
+        - type
+        - player
+        - fromTeam
+        - toTeam
+        - description
+        - emphasis
+        - scope
+    PlayerTransactionsDto:
+      type: object
+      properties:
+        player:
+          $ref: "#/components/schemas/PlayerTransactionsPlayerDto"
+        items:
+          description: The whole career, newest first; no pagination
+          type: array
+          items:
+            $ref: "#/components/schemas/PlayerTransactionDto"
+        fetchedAt:
+          type: string
+          description: ISO datetime of the last fetch from MLB
+      required:
+        - player
+        - items
+        - fetchedAt

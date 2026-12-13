@@ -18,6 +18,8 @@ const CHIP: Record<TransactionDto["type"], string> = {
   roster: "Roster",
   updown: "Majors ⇄ minors",
   injury: "Injury", // never requested on Home
+  assignment: "Minors", // player endpoint only
+  draft: "Draft", // player endpoint only
 };
 
 // Nothing under the filter (§6).

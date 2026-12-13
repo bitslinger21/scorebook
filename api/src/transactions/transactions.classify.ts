@@ -37,7 +37,8 @@ export const TYPE_CODE_MAP: Readonly<Record<string, CodeRule>> = {
   OUT: 'updown', // Outrighted
   SE: 'updown', // Selected (contract selected from the minors)
   SC: 'by-description', // Status Change: injured list, or no bucket
-  ASG: 'by-description', // Assigned: rehab assignment, or no bucket
+  ASG: 'by-description', // Assigned: rehab assignment (injury), else assignment
+  R5M: 'draft', // Rule 5 Draft, minor-league ("AAA") phase
   NUM: null, // Number Change
   SU: null, // Suspension
   LON: null, // Loan (between foreign-league clubs)
@@ -55,6 +56,7 @@ const ORG_LEVEL_CODES = new Set([
   'SGN',
   'CLW',
   'RTN',
+  'R5M',
 ]);
 
 // ── Fixed description phrases (listed in the PR report) ───────────────────
@@ -95,6 +97,8 @@ const EMPHASIS: Readonly<Record<TxType, readonly RegExp[]>> = {
     /\brehab assignment\b/i,
     /\binjured list\b/i,
   ],
+  assignment: [/\bassigned\b/i, /\bpromoted\b/i, /\binvited non-roster\b/i],
+  draft: [/\bRule 5 Draft\b/i, /\bdrafted\b/i, /\bsigned\b/i],
 };
 
 const POSITIONS = 'RHP|LHP|SHP|TWP|C|1B|2B|3B|SS|OF|LF|CF|RF|DH|IF|INF|UT|P';
@@ -156,6 +160,15 @@ export type ClassifyContext = {
   people: ReadonlyMap<number, MlbPersonWithRoster>;
   /** Called once per row whose typeCode isn't in TYPE_CODE_MAP. */
   onUnmapped?: (typeCode: string, typeDesc: string | null) => void;
+  /**
+   * How many days before the move a roster entry may have ended and still
+   * place the player on the side he left (default 1: the day before, the
+   * league ingest's rule). MLB sometimes ends a traded player's entry a few
+   * days early (Kyle Tucker's Astros entry ends Dec 11, 2024; the trade is
+   * Dec 13); the career fetch uses 7, matching the 7 days the receiving side
+   * already looks ahead.
+   */
+  fromLookbackDays?: number;
 };
 
 /** Row key: MLB reuses one transaction id for every player in a trade. */
@@ -190,6 +203,15 @@ function covers(e: MlbRosterEntry, ymd: string): boolean {
     e.startDate != null &&
     e.startDate <= ymd &&
     (e.endDate == null || ymd <= e.endDate)
+  );
+}
+
+/** The entry overlaps [from, to] (inclusive). */
+function overlaps(e: MlbRosterEntry, from: string, to: string): boolean {
+  return (
+    e.startDate != null &&
+    e.startDate <= to &&
+    (e.endDate == null || e.endDate >= from)
   );
 }
 
@@ -232,7 +254,10 @@ function parseInjury(description: string): string | null {
   return rest.length > 0 ? rest : null;
 }
 
-function emphasisOf(type: TxType | null, description: string): string | null {
+export function emphasisOf(
+  type: TxType | null,
+  description: string,
+): string | null {
   if (type == null) return null;
   for (const re of EMPHASIS[type]) {
     const m = re.exec(description);
@@ -303,6 +328,8 @@ export function classifyTransaction(
       }
     } else if (rehab) {
       type = 'injury';
+    } else {
+      type = 'assignment';
     }
   } else {
     type = rule;
@@ -317,10 +344,11 @@ export function classifyTransaction(
   // with his old club ends the day before the trade).
   const entries = person?.rosterEntries ?? [];
   const prevDay = addDays(moveDate, -1);
+  const lookFrom = addDays(moveDate, -Math.max(1, ctx.fromLookbackDays ?? 1));
   const onFortyMan = entries.some(
     (e) =>
       e.isActiveFortyMan === true &&
-      (covers(e, moveDate) || covers(e, prevDay)),
+      (covers(e, moveDate) || overlaps(e, lookFrom, prevDay)),
   );
 
   // Levels
@@ -337,12 +365,16 @@ export function classifyTransaction(
     const placesHim = (e: MlbRosterEntry): boolean =>
       levelOf(e) !== 'MLB' || e.isActiveFortyMan === true;
     if (from != null) {
-      const before = entries.find(
-        (e) =>
-          entryOrg(e, ctx.teams) === from.orgId &&
-          covers(e, prevDay) &&
-          placesHim(e),
-      );
+      const before = entries
+        .filter(
+          (e) =>
+            entryOrg(e, ctx.teams) === from.orgId &&
+            overlaps(e, lookFrom, prevDay) &&
+            placesHim(e),
+        )
+        .sort((a, b) =>
+          (b.endDate ?? '9999').localeCompare(a.endDate ?? '9999'),
+        )[0];
       fromLevel = before != null ? levelOf(before) : fallback(from);
     }
     if (to != null) {
@@ -363,7 +395,14 @@ export function classifyTransaction(
   // MLB relevance (§3)
   let mlbRelevant: boolean;
   if (rehab) mlbRelevant = false;
-  else if (t.typeCode === 'SFA') {
+  else if (t.typeCode === 'R5M') {
+    // the Rule 5 Draft's minor-league phase: never a major-league move
+    mlbRelevant = false;
+  } else if (type === 'assignment') {
+    // between levels: major-league only with a side at the MLB level, not
+    // because he's on the 40-man (PROMPT_api_player_moves §3)
+    mlbRelevant = fromLevel === 'MLB' || toLevel === 'MLB';
+  } else if (t.typeCode === 'SFA') {
     mlbRelevant = !RE_MINOR_LEAGUE_CONTRACT.test(description);
     if (!mlbRelevant) toLevel = toLevel === 'MLB' ? null : toLevel;
   } else {
@@ -509,4 +548,52 @@ export function direction(r: DirectionInput, teamId: number): Direction {
     default:
       return 'none';
   }
+}
+
+/**
+ * The one-off re-classification of rows stored before `assignment` and
+ * `draft` existed (PROMPT_api_player_moves.md §3), from stored fields only
+ * (no MLB calls), matching what classifyTransaction now produces:
+ *  - ASG rows left untyped (non-rehab) → `assignment`; major-league only
+ *    with a side at the MLB level.
+ *  - R5M rows → `draft`, never major-league. Their stored levels were the
+ *    parent clubs' (MLB → MLB); the real levels would need each player's
+ *    roster history, so they're cleared rather than guessed.
+ * `query` runs one SQL statement with `?` parameters (MySQL and sqlite).
+ */
+export async function reclassifyStoredRows(
+  query: (sql: string, params?: unknown[]) => Promise<unknown>,
+): Promise<{ assignment: number; draft: number }> {
+  const rows = (await query(
+    "SELECT `id`, `typeCode`, `description`, `fromLevel`, `toLevel` FROM `transaction` WHERE `type` IS NULL AND `typeCode` IN ('ASG', 'R5M')",
+  )) as {
+    id: string;
+    typeCode: string;
+    description: string;
+    fromLevel: string | null;
+    toLevel: string | null;
+  }[];
+  const counts = { assignment: 0, draft: 0 };
+  for (const r of rows) {
+    if (r.typeCode === 'ASG') {
+      if (RE_REHAB.test(r.description)) continue; // already `injury`
+      await query(
+        'UPDATE `transaction` SET `type` = ?, `mlbRelevant` = ?, `emphasis` = ? WHERE `id` = ?',
+        [
+          'assignment',
+          r.fromLevel === 'MLB' || r.toLevel === 'MLB' ? 1 : 0,
+          emphasisOf('assignment', r.description),
+          r.id,
+        ],
+      );
+      counts.assignment++;
+    } else {
+      await query(
+        'UPDATE `transaction` SET `type` = ?, `mlbRelevant` = 0, `fromLevel` = NULL, `toLevel` = NULL, `emphasis` = ? WHERE `id` = ?',
+        ['draft', emphasisOf('draft', r.description), r.id],
+      );
+      counts.draft++;
+    }
+  }
+  return counts;
 }

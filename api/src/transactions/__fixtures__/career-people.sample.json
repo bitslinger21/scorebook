@@ -1,0 +1,573 @@
+{
+  "people": [
+    {
+      "id": 663656,
+      "fullName": "Kyle Tucker",
+      "primaryNumber": "23",
+      "primaryPosition": {
+        "abbreviation": "RF"
+      },
+      "rosterEntries": [
+        {
+          "jerseyNumber": "23",
+          "team": {
+            "id": 119,
+            "parentOrgId": null
+          },
+          "startDate": "2026-01-21",
+          "endDate": null,
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "30",
+          "team": {
+            "id": 112,
+            "parentOrgId": null
+          },
+          "startDate": "2024-12-13",
+          "endDate": "2025-11-02",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "30",
+          "team": {
+            "id": 117,
+            "parentOrgId": null
+          },
+          "startDate": "2018-07-07",
+          "endDate": "2024-12-11",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "30",
+          "team": {
+            "id": 102,
+            "parentOrgId": 117
+          },
+          "startDate": "2019-03-12",
+          "endDate": "2019-09-02",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "32",
+          "team": {
+            "id": 259,
+            "parentOrgId": 117
+          },
+          "startDate": "2018-08-21",
+          "endDate": "2018-09-16",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "12",
+          "team": {
+            "id": 482,
+            "parentOrgId": 117
+          },
+          "startDate": "2017-05-30",
+          "endDate": "2018-03-30",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "29",
+          "team": {
+            "id": 555,
+            "parentOrgId": 117
+          },
+          "startDate": "2017-10-10",
+          "endDate": "2017-12-31",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "30",
+          "team": {
+            "id": 3712,
+            "parentOrgId": 117
+          },
+          "startDate": "2017-04-04",
+          "endDate": "2017-05-30",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "31",
+          "team": {
+            "id": 491,
+            "parentOrgId": 117
+          },
+          "startDate": "2016-08-17",
+          "endDate": "2016-10-03",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "19",
+          "team": {
+            "id": 565,
+            "parentOrgId": 117
+          },
+          "startDate": "2016-04-05",
+          "endDate": "2016-08-17",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "9",
+          "team": {
+            "id": 413,
+            "parentOrgId": 117
+          },
+          "startDate": "2015-08-01",
+          "endDate": "2016-04-05",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "45",
+          "team": {
+            "id": 1998,
+            "parentOrgId": 117
+          },
+          "startDate": "2015-06-21",
+          "endDate": "2015-08-01",
+          "isActiveFortyMan": false
+        }
+      ],
+      "drafts": [
+        {
+          "year": "2015",
+          "team": {
+            "id": 117
+          }
+        }
+      ]
+    },
+    {
+      "id": 665161,
+      "fullName": "Jeremy Peña",
+      "primaryNumber": "3",
+      "primaryPosition": {
+        "abbreviation": "SS"
+      },
+      "rosterEntries": [
+        {
+          "jerseyNumber": "3",
+          "team": {
+            "id": 117,
+            "parentOrgId": null
+          },
+          "startDate": "2021-11-19",
+          "endDate": null,
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "7",
+          "team": {
+            "id": 5434,
+            "parentOrgId": 117
+          },
+          "startDate": "2026-07-07",
+          "endDate": "2026-07-09",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "3",
+          "team": {
+            "id": 482,
+            "parentOrgId": 117
+          },
+          "startDate": "2026-05-12",
+          "endDate": "2026-05-17",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "21",
+          "team": {
+            "id": 669,
+            "parentOrgId": 117
+          },
+          "startDate": "2020-11-15",
+          "endDate": "2022-01-27",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "22",
+          "team": {
+            "id": 1998,
+            "parentOrgId": 117
+          },
+          "startDate": "2021-08-16",
+          "endDate": "2021-08-26",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 3252,
+            "parentOrgId": 117
+          },
+          "startDate": "2021-03-31",
+          "endDate": "2021-05-06",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "2",
+          "team": {
+            "id": 3712,
+            "parentOrgId": 117
+          },
+          "startDate": "2019-06-27",
+          "endDate": "2020-09-06",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "1",
+          "team": {
+            "id": 565,
+            "parentOrgId": 117
+          },
+          "startDate": "2019-03-27",
+          "endDate": "2019-06-27",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "33",
+          "team": {
+            "id": 577,
+            "parentOrgId": 117
+          },
+          "startDate": "2018-06-14",
+          "endDate": "2018-08-31",
+          "isActiveFortyMan": false
+        }
+      ],
+      "drafts": [
+        {
+          "year": "2015",
+          "team": {
+            "id": 144
+          }
+        },
+        {
+          "year": "2018",
+          "team": {
+            "id": 117
+          }
+        }
+      ]
+    },
+    {
+      "id": 660271,
+      "fullName": "Shohei Ohtani",
+      "primaryNumber": "17",
+      "primaryPosition": {
+        "abbreviation": "TWP"
+      },
+      "rosterEntries": [
+        {
+          "jerseyNumber": "17",
+          "team": {
+            "id": 119,
+            "parentOrgId": null
+          },
+          "startDate": "2023-12-11",
+          "endDate": null,
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "17",
+          "team": {
+            "id": 108,
+            "parentOrgId": null
+          },
+          "startDate": "2018-03-28",
+          "endDate": "2023-11-02",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 404,
+            "parentOrgId": 108
+          },
+          "startDate": "2017-12-09",
+          "endDate": "2018-03-28",
+          "isActiveFortyMan": true
+        }
+      ],
+      "drafts": []
+    },
+    {
+      "id": 676051,
+      "fullName": "Codi Heuer",
+      "primaryNumber": "59",
+      "primaryPosition": {
+        "abbreviation": "P"
+      },
+      "rosterEntries": [
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 568,
+            "parentOrgId": 110
+          },
+          "startDate": "2026-10-31",
+          "endDate": "2026-11-02",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "21",
+          "team": {
+            "id": 556,
+            "parentOrgId": 158
+          },
+          "startDate": "2026-08-02",
+          "endDate": "2026-08-02",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 158,
+            "parentOrgId": null
+          },
+          "startDate": "2026-08-01",
+          "endDate": "2026-08-01",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "39",
+          "team": {
+            "id": 445,
+            "parentOrgId": 114
+          },
+          "startDate": "2026-07-18",
+          "endDate": "2026-07-31",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "50",
+          "team": {
+            "id": 114,
+            "parentOrgId": null
+          },
+          "startDate": "2026-03-22",
+          "endDate": "2026-07-30",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 402,
+            "parentOrgId": 114
+          },
+          "startDate": "2026-03-26",
+          "endDate": "2026-03-30",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "57",
+          "team": {
+            "id": 116,
+            "parentOrgId": null
+          },
+          "startDate": "2025-07-31",
+          "endDate": "2025-09-18",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "25",
+          "team": {
+            "id": 512,
+            "parentOrgId": 116
+          },
+          "startDate": "2025-08-13",
+          "endDate": "2025-09-18",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "26",
+          "team": {
+            "id": 102,
+            "parentOrgId": 140
+          },
+          "startDate": "2025-06-04",
+          "endDate": "2025-07-30",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "54",
+          "team": {
+            "id": 140,
+            "parentOrgId": null
+          },
+          "startDate": "2025-06-01",
+          "endDate": "2025-07-29",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "12",
+          "team": {
+            "id": 112,
+            "parentOrgId": null
+          },
+          "startDate": "2021-07-30",
+          "endDate": "2023-11-17",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "12",
+          "team": {
+            "id": 451,
+            "parentOrgId": 112
+          },
+          "startDate": "2023-05-06",
+          "endDate": "2023-06-24",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "65",
+          "team": {
+            "id": 145,
+            "parentOrgId": null
+          },
+          "startDate": "2020-07-23",
+          "endDate": "2021-07-29",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 3306,
+            "parentOrgId": 145
+          },
+          "startDate": "2020-07-17",
+          "endDate": "2020-07-23",
+          "isActiveFortyMan": true
+        },
+        {
+          "jerseyNumber": "12",
+          "team": {
+            "id": 247,
+            "parentOrgId": 145
+          },
+          "startDate": "2019-06-20",
+          "endDate": "2020-07-17",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "20",
+          "team": {
+            "id": 580,
+            "parentOrgId": 145
+          },
+          "startDate": "2019-04-04",
+          "endDate": "2019-06-20",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "21",
+          "team": {
+            "id": 581,
+            "parentOrgId": 145
+          },
+          "startDate": "2018-06-15",
+          "endDate": "2019-04-04",
+          "isActiveFortyMan": false
+        }
+      ],
+      "drafts": [
+        {
+          "year": "2018",
+          "team": {
+            "id": 145
+          }
+        }
+      ]
+    },
+    {
+      "id": 684725,
+      "fullName": "Zach Messinger",
+      "primaryNumber": null,
+      "primaryPosition": {
+        "abbreviation": "P"
+      },
+      "rosterEntries": [
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 342,
+            "parentOrgId": 115
+          },
+          "startDate": "2026-12-09",
+          "endDate": null,
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "88",
+          "team": {
+            "id": 147,
+            "parentOrgId": null
+          },
+          "startDate": "2026-02-20",
+          "endDate": "2026-12-08",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "29",
+          "team": {
+            "id": 531,
+            "parentOrgId": 147
+          },
+          "startDate": "2026-03-26",
+          "endDate": "2026-12-07",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "32",
+          "team": {
+            "id": 1956,
+            "parentOrgId": 147
+          },
+          "startDate": "2025-08-28",
+          "endDate": "2026-03-25",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "27",
+          "team": {
+            "id": 537,
+            "parentOrgId": 147
+          },
+          "startDate": "2023-04-02",
+          "endDate": "2023-09-11",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": "29",
+          "team": {
+            "id": 587,
+            "parentOrgId": 147
+          },
+          "startDate": "2022-04-04",
+          "endDate": "2023-04-01",
+          "isActiveFortyMan": false
+        },
+        {
+          "jerseyNumber": null,
+          "team": {
+            "id": 475,
+            "parentOrgId": 147
+          },
+          "startDate": "2022-03-21",
+          "endDate": "2022-04-02",
+          "isActiveFortyMan": false
+        }
+      ],
+      "drafts": [
+        {
+          "year": "2021",
+          "team": {
+            "id": 147
+          }
+        }
+      ]
+    }
+  ]
+}
