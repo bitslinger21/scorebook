@@ -7,6 +7,7 @@ import {
   Query,
 } from '@nestjs/common';
 import {
+  ApiExtraModels,
   ApiOkResponse,
   ApiOperation,
   ApiQuery,
@@ -19,7 +20,10 @@ import {
   InjuredListDto,
   PlayerStatusDto,
   PlayerTransactionsDto,
+  PlayerStatusEventDto,
   TransactionListDto,
+  TransactionsNewEventDto,
+  TransactionsSinceDto,
   UnavailableCountDto,
 } from './dtos/transaction.dto';
 
@@ -33,6 +37,8 @@ const TYPES_DOC =
   'Comma-separated: trade, signing, roster, updown, injury, assignment, draft';
 
 @ApiTags('Transactions')
+// The socket payloads, so the client package carries their types.
+@ApiExtraModels(TransactionsNewEventDto, PlayerStatusEventDto)
 @Controller()
 export class TransactionsController {
   constructor(
@@ -62,6 +68,17 @@ export class TransactionsController {
     @Query('cursor') cursor?: string,
   ): Promise<TransactionListDto> {
     return this.svc.listLeague({ from, to, types, mlbOnly, limit, cursor });
+  }
+
+  @Get('transactions/since')
+  @ApiOperation({
+    summary:
+      'Catch-up for follow alerts after being offline: the moves the `transactions:new` socket event carries (major-league-relevant moves, injuries and away-list moves), stored or updated since `at` (at most 7 days back), newest first. The live events are `transactions:new` ({ items, at }) and `player:status` ({ mlbId, status, at }) on /realtime.',
+  })
+  @ApiQuery({ name: 'at', required: true, description: 'ISO datetime' })
+  @ApiOkResponse({ type: TransactionsSinceDto })
+  getSince(@Query('at') at?: string): Promise<TransactionsSinceDto> {
+    return this.svc.since(at);
   }
 
   @Get('team/:teamId/transactions')

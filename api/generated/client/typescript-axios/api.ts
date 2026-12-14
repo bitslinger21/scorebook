@@ -352,6 +352,21 @@ export interface AwardWinnerDto {
     'teamId': number | null;
 }
 /**
+ * type \'away\' only: which list
+ * @export
+ * @enum {string}
+ */
+
+export const AwayList = {
+    Paternity: 'paternity',
+    Bereavement: 'bereavement',
+    Restricted: 'restricted'
+} as const;
+
+export type AwayList = typeof AwayList[keyof typeof AwayList];
+
+
+/**
  * 
  * @export
  * @interface BatterLastGameDto
@@ -4753,6 +4768,31 @@ export interface PlayerStatusDtoEntry {
 /**
  * 
  * @export
+ * @interface PlayerStatusEventDto
+ */
+export interface PlayerStatusEventDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof PlayerStatusEventDto
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {PlayerStatusDto}
+     * @memberof PlayerStatusEventDto
+     */
+    'status': PlayerStatusDto;
+    /**
+     * ISO datetime the event was sent
+     * @type {string}
+     * @memberof PlayerStatusEventDto
+     */
+    'at': string;
+}
+/**
+ * 
+ * @export
  * @enum {string}
  */
 
@@ -4822,11 +4862,17 @@ export interface PlayerTransactionDto {
      */
     'date': string;
     /**
-     * 
+     * \'away\' (paternity / bereavement / restricted list) only in the follow-alert event and GET /transactions/since
      * @type {TransactionType}
      * @memberof PlayerTransactionDto
      */
     'type': TransactionType;
+    /**
+     * type \'away\' only: which list
+     * @type {AwayList}
+     * @memberof PlayerTransactionDto
+     */
+    'awayList'?: AwayList | null;
     /**
      * 
      * @type {TransactionPlayerDto}
@@ -6618,11 +6664,17 @@ export interface TransactionDto {
      */
     'date': string;
     /**
-     * 
+     * \'away\' (paternity / bereavement / restricted list) only in the follow-alert event and GET /transactions/since
      * @type {TransactionType}
      * @memberof TransactionDto
      */
     'type': TransactionType;
+    /**
+     * type \'away\' only: which list
+     * @type {AwayList}
+     * @memberof TransactionDto
+     */
+    'awayList'?: AwayList | null;
     /**
      * 
      * @type {TransactionPlayerDto}
@@ -6775,7 +6827,7 @@ export interface TransactionTeamDto {
     'level': Level | null;
 }
 /**
- * 
+ * \'away\' (paternity / bereavement / restricted list) only in the follow-alert event and GET /transactions/since
  * @export
  * @enum {string}
  */
@@ -6787,12 +6839,57 @@ export const TransactionType = {
     Updown: 'updown',
     Injury: 'injury',
     Assignment: 'assignment',
-    Draft: 'draft'
+    Draft: 'draft',
+    Away: 'away'
 } as const;
 
 export type TransactionType = typeof TransactionType[keyof typeof TransactionType];
 
 
+/**
+ * 
+ * @export
+ * @interface TransactionsNewEventDto
+ */
+export interface TransactionsNewEventDto {
+    /**
+     * newest first, at most 200 (one ingest can send several)
+     * @type {Array<TransactionDto>}
+     * @memberof TransactionsNewEventDto
+     */
+    'items': Array<TransactionDto>;
+    /**
+     * ISO datetime the event was sent
+     * @type {string}
+     * @memberof TransactionsNewEventDto
+     */
+    'at': string;
+}
+/**
+ * 
+ * @export
+ * @interface TransactionsSinceDto
+ */
+export interface TransactionsSinceDto {
+    /**
+     * moves stored or updated since `from`, newest first (the event filter); a device drops ids it has already seen
+     * @type {Array<TransactionDto>}
+     * @memberof TransactionsSinceDto
+     */
+    'items': Array<TransactionDto>;
+    /**
+     * the effective start (`at`, or 7 days ago if older)
+     * @type {string}
+     * @memberof TransactionsSinceDto
+     */
+    'from': string;
+    /**
+     * server time now: pass it as `at` next time
+     * @type {string}
+     * @memberof TransactionsSinceDto
+     */
+    'at': string;
+}
 /**
  * 
  * @export
@@ -11247,6 +11344,43 @@ export const TransactionsApiAxiosParamCreator = function (configuration?: Config
         },
         /**
          * 
+         * @summary Catch-up for follow alerts after being offline: the moves the `transactions:new` socket event carries (major-league-relevant moves, injuries and away-list moves), stored or updated since `at` (at most 7 days back), newest first. The live events are `transactions:new` ({ items, at }) and `player:status` ({ mlbId, status, at }) on /realtime.
+         * @param {string} at ISO datetime
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetSince: async (at: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'at' is not null or undefined
+            assertParamExists('transactionsGetSince', 'at', at)
+            const localVarPath = `/transactions/since`;
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (at !== undefined) {
+                localVarQueryParameter['at'] = at;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
@@ -11373,6 +11507,17 @@ export const TransactionsApiFp = function(configuration?: Configuration) {
         },
         /**
          * 
+         * @summary Catch-up for follow alerts after being offline: the moves the `transactions:new` socket event carries (major-league-relevant moves, injuries and away-list moves), stored or updated since `at` (at most 7 days back), newest first. The live events are `transactions:new` ({ items, at }) and `player:status` ({ mlbId, status, at }) on /realtime.
+         * @param {string} at ISO datetime
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async transactionsGetSince(at: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<TransactionsSinceDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.transactionsGetSince(at, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @summary One club\'s moves at every level, injury moves included, with direction relative to the club.
          * @param {number} teamId 
          * @param {number} [season] 
@@ -11452,6 +11597,16 @@ export const TransactionsApiFactory = function (configuration?: Configuration, b
          */
         transactionsGetPlayerStatus(mlbId: number, options?: any): AxiosPromise<PlayerStatusDto> {
             return localVarFp.transactionsGetPlayerStatus(mlbId, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Catch-up for follow alerts after being offline: the moves the `transactions:new` socket event carries (major-league-relevant moves, injuries and away-list moves), stored or updated since `at` (at most 7 days back), newest first. The live events are `transactions:new` ({ items, at }) and `player:status` ({ mlbId, status, at }) on /realtime.
+         * @param {string} at ISO datetime
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        transactionsGetSince(at: string, options?: any): AxiosPromise<TransactionsSinceDto> {
+            return localVarFp.transactionsGetSince(at, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -11542,6 +11697,18 @@ export class TransactionsApi extends BaseAPI {
      */
     public transactionsGetPlayerStatus(mlbId: number, options?: AxiosRequestConfig) {
         return TransactionsApiFp(this.configuration).transactionsGetPlayerStatus(mlbId, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Catch-up for follow alerts after being offline: the moves the `transactions:new` socket event carries (major-league-relevant moves, injuries and away-list moves), stored or updated since `at` (at most 7 days back), newest first. The live events are `transactions:new` ({ items, at }) and `player:status` ({ mlbId, status, at }) on /realtime.
+     * @param {string} at ISO datetime
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TransactionsApi
+     */
+    public transactionsGetSince(at: string, options?: AxiosRequestConfig) {
+        return TransactionsApiFp(this.configuration).transactionsGetSince(at, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

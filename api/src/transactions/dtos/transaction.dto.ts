@@ -1,10 +1,16 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IL_TYPES, LEVELS, TX_TYPES } from '../transactions.types';
+import {
+  IL_TYPES,
+  LEVELS,
+  SERVED_TX_TYPES,
+  type AwayList,
+  type ServedTxType,
+} from '../transactions.types';
 import {
   UNAVAILABLE_LISTS,
   type UnavailableList,
 } from '../availability.compute';
-import type { IlType, Level, TxType } from '../transactions.types';
+import type { IlType, Level } from '../transactions.types';
 
 export class TransactionPlayerDto {
   @ApiProperty() mlbId: number = 0;
@@ -36,8 +42,21 @@ export class TransactionDto {
   })
   date: string = '';
 
-  @ApiProperty({ enum: TX_TYPES, enumName: 'TransactionType' })
-  type: TxType = 'roster';
+  @ApiProperty({
+    enum: SERVED_TX_TYPES,
+    enumName: 'TransactionType',
+    description:
+      "'away' (paternity / bereavement / restricted list) only in the follow-alert event and GET /transactions/since",
+  })
+  type: ServedTxType = 'roster';
+
+  @ApiPropertyOptional({
+    enum: ['paternity', 'bereavement', 'restricted'],
+    enumName: 'AwayList',
+    nullable: true,
+    description: "type 'away' only: which list",
+  })
+  awayList?: AwayList | null;
 
   @ApiProperty({ type: TransactionPlayerDto })
   player: TransactionPlayerDto = new TransactionPlayerDto();
@@ -226,4 +245,41 @@ export class PlayerTransactionsDto {
 
   @ApiProperty({ description: 'ISO datetime of the last fetch from MLB' })
   fetchedAt: string = '';
+}
+
+// ── Follow-alert socket events (PROMPT_api_follow_alerts.md §1) ─────────────
+// Payloads of `transactions:new` and `player:status` on /realtime, and of
+// GET /transactions/since. Declared here so the client package has the types.
+
+export class TransactionsNewEventDto {
+  @ApiProperty({
+    type: [TransactionDto],
+    description: 'newest first, at most 200 (one ingest can send several)',
+  })
+  items: TransactionDto[] = [];
+  @ApiProperty({ description: 'ISO datetime the event was sent' }) at: string =
+    '';
+}
+
+export class PlayerStatusEventDto {
+  @ApiProperty() mlbId: number = 0;
+  @ApiProperty({ type: PlayerStatusDto }) status: PlayerStatusDto =
+    new PlayerStatusDto();
+  @ApiProperty({ description: 'ISO datetime the event was sent' }) at: string =
+    '';
+}
+
+export class TransactionsSinceDto {
+  @ApiProperty({
+    type: [TransactionDto],
+    description:
+      'moves stored or updated since `from`, newest first (the event filter); a device drops ids it has already seen',
+  })
+  items: TransactionDto[] = [];
+  @ApiProperty({
+    description: 'the effective start (`at`, or 7 days ago if older)',
+  })
+  from: string = '';
+  @ApiProperty({ description: 'server time now: pass it as `at` next time' })
+  at: string = '';
 }

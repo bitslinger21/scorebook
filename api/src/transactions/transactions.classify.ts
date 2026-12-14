@@ -655,3 +655,12 @@ export async function backfillAwayLists(
   }
   return n;
 }
+
+/** The phrase to bold in an away-list move: "paternity list" etc., as written. */
+export function awayEmphasis(r: {
+  awayList: string | null;
+  description: string;
+}): string | null {
+  if (r.awayList == null) return null;
+  return RE_AWAY_LIST.exec(r.description)?.[0] ?? null;
+}

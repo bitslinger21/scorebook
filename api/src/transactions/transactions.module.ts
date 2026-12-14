@@ -6,6 +6,7 @@ import { AppSetting } from '../persistence/entities/app-setting.entity';
 import { PlayerTransactionsSync } from '../persistence/entities/player-transactions-sync.entity';
 import { PlayerTransactionsService } from './player-transactions.service';
 import { AvailabilityService } from './availability.service';
+import { FollowAlertsGateway } from './follow-alerts.gateway';
 import { LeagueModule } from '../league/league.module';
 import { TransactionsController } from './transactions.controller';
 import { TransactionsService } from './transactions.service';
@@ -51,6 +52,7 @@ export class TransactionsModule {}
     TransactionsIngestService,
     TransactionsIngestScheduler,
     TransactionsIngestProcessor,
+    FollowAlertsGateway,
   ],
 })
 export class TransactionsIngestModule implements OnModuleInit {
@@ -59,9 +61,11 @@ export class TransactionsIngestModule implements OnModuleInit {
     private readonly endpoints: TransactionsService,
     private readonly players: PlayerTransactionsService,
     private readonly availability: AvailabilityService,
+    private readonly alerts: FollowAlertsGateway,
   ) {}
 
   onModuleInit(): void {
+    this.ingest.onNew = (rows) => void this.alerts.publish(rows);
     this.ingest.onWrite = () => {
       this.endpoints.invalidate();
       this.players.invalidate();

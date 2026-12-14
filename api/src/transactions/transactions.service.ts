@@ -3,12 +3,17 @@ import { InjectRepository } from '@nestjs/typeorm';
 import { Brackets, In, Repository } from 'typeorm';
 import { Transaction } from '../persistence/entities/transaction.entity';
 import { LeagueStatusService } from '../league/league-status.service';
-import { direction } from './transactions.classify';
+import { awayEmphasis, direction } from './transactions.classify';
 import { deriveUnavailable, isInjuredList } from './availability.compute';
+import { isAlertable, SINCE_MAX_DAYS } from './follow-alerts';
+
+const SINCE_MAX_ROWS = 1000;
 import {
   LEGACY_TX_TYPES,
   TX_TYPES,
   type Level,
+  type AwayList,
+  type ServedTxType,
   type TxType,
 } from './transactions.types';
 import {
@@ -16,6 +21,7 @@ import {
   UnavailableEntryDto,
   TransactionDto,
   TransactionListDto,
+  TransactionsSinceDto,
 } from './dtos/transaction.dto';
 
 // The transactions endpoints (§4). Read only from rows the ingest stored;
@@ -118,7 +124,7 @@ export function toDto(r: Transaction, teamId?: number): TransactionDto {
   const dto: TransactionDto = {
     id: r.id,
     date: r.moveDate,
-    type: r.type as TxType,
+    type: (r.type ?? (r.awayList != null ? 'away' : null)) as ServedTxType,
     player: player(r),
     fromTeam:
       r.fromTeamId != null
@@ -137,7 +143,10 @@ export function toDto(r: Transaction, teamId?: number): TransactionDto {
           }
         : null,
     description: r.description,
-    emphasis: r.emphasis,
+    emphasis: r.emphasis ?? awayEmphasis(r),
+    ...(r.type == null && r.awayList != null
+      ? { awayList: r.awayList as AwayList }
+      : {}),
   };
   if (teamId != null) {
     dto.direction = direction(
@@ -234,6 +243,50 @@ export class TransactionsService {
       if (to != null) qb.andWhere('t.moveDate <= :to', { to });
       return this.page(qb, limit, cursor);
     });
+  }
+
+  /**
+   * GET /transactions/since?at=ISO (PROMPT_api_follow_alerts.md §1): what a
+   * device that was offline missed — the follow-alert rows stored or updated
+   * since `at` (at most 7 days back), newest first.
+   */
+  async since(
+    atRaw: string | undefined,
+    now: Date = new Date(),
+  ): Promise<TransactionsSinceDto> {
+    const at = atRaw != null && atRaw !== '' ? new Date(atRaw) : null;
+    if (at == null || Number.isNaN(at.getTime())) {
+      throw new BadRequestException('at must be an ISO datetime');
+    }
+    const floor = new Date(now.getTime() - SINCE_MAX_DAYS * 24 * 3600_000);
+    const from = at < floor ? floor : at;
+    const rows = await this.repo
+      .createQueryBuilder('t')
+      .where('t.updatedAt >= :from', { from })
+      .andWhere(
+        new Brackets((b) =>
+          b
+            .where('(t.type IN (:...types) AND t.mlbRelevant = :rel)', {
+              types: LEGACY_TX_TYPES,
+              rel: true,
+            })
+            .orWhere(
+              '(t.type IS NULL AND t.awayList IS NOT NULL AND t.toLevel = :mlb)',
+              {
+                mlb: 'MLB',
+              },
+            ),
+        ),
+      )
+      .orderBy('t.moveDate', 'DESC')
+      .addOrderBy('t.id', 'DESC')
+      .take(SINCE_MAX_ROWS)
+      .getMany();
+    return {
+      items: rows.filter(isAlertable).map((r) => toDto(r)),
+      from: from.toISOString(),
+      at: now.toISOString(),
+    };
   }
 
   async listTeam(teamId: number, q: TeamQuery): Promise<TransactionListDto> {

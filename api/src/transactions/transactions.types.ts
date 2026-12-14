@@ -15,6 +15,15 @@ export const TX_TYPES = [
 export type TxType = (typeof TX_TYPES)[number];
 
 /**
+ * The types a TransactionDto can carry: the stored ones, plus `away` for a
+ * paternity / bereavement / restricted move. Away moves are stored untyped
+ * (the feeds never serve them); only the follow-alert event and
+ * GET /transactions/since do (PROMPT_api_follow_alerts.md §1).
+ */
+export const SERVED_TX_TYPES = [...TX_TYPES, 'away'] as const;
+export type ServedTxType = (typeof SERVED_TX_TYPES)[number];
+
+/**
  * The types the league and team endpoints served before the player
  * endpoint: their defaults stay exactly these (§3, "additive").
  */

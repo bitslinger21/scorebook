@@ -81,6 +81,12 @@ export class TransactionsIngestService {
   private running = false;
   /** Called after every write, to drop endpoint caches. */
   onWrite: (() => void) | null = null;
+  /**
+   * Called after a write with the rows stored for the FIRST time (never
+   * re-upserts of a changed row), for the follow-alert events
+   * (PROMPT_api_follow_alerts.md §1).
+   */
+  onNew: ((rows: readonly ClassifiedTransaction[]) => void) | null = null;
 
   constructor(
     @InjectRepository(Transaction)
@@ -188,6 +194,8 @@ export class TransactionsIngestService {
       );
     }
     if (classified.length > 0 || toDelete.length > 0) this.onWrite?.();
+    const fresh = classified.filter((c) => !storedHash.has(c.id));
+    if (fresh.length > 0) this.onNew?.(fresh);
     const result: WindowResult = {
       start,
       end,

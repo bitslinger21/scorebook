@@ -564,6 +564,29 @@ paths:
         type except injury, limit 50 (max 200)."
       tags: &a4
         - Transactions
+  /transactions/since:
+    get:
+      operationId: Transactions_getSince
+      parameters:
+        - name: at
+          required: true
+          in: query
+          description: ISO datetime
+          schema:
+            type: string
+      responses:
+        "200":
+          description: ""
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TransactionsSinceDto"
+      summary: "Catch-up for follow alerts after being offline: the moves the
+        `transactions:new` socket event carries (major-league-relevant moves,
+        injuries and away-list moves), stored or updated since `at` (at most 7
+        days back), newest first. The live events are `transactions:new` ({
+        items, at }) and `player:status` ({ mlbId, status, at }) on /realtime."
+      tags: *a4
   /team/{teamId}/transactions:
     get:
       operationId: Transactions_getTeam
@@ -1324,7 +1347,7 @@ paths:
 info:
   title: Baseball Realtime API
   description: API for baseball-realtime
-  version: 1.0.62
+  version: 1.0.63
   contact: {}
 tags: []
 servers: []
@@ -3395,6 +3418,16 @@ components:
         - injury
         - assignment
         - draft
+        - away
+      description: "'away' (paternity / bereavement / restricted list) only in the
+        follow-alert event and GET /transactions/since"
+    AwayList:
+      type: string
+      enum:
+        - paternity
+        - bereavement
+        - restricted
+      description: "type 'away' only: which list"
     Level:
       type: string
       enum:
@@ -3448,8 +3481,15 @@ components:
           description: "ISO date: MLB's effectiveDate (its `date` when absent)"
           example: 2026-08-03
         type:
+          description: "'away' (paternity / bereavement / restricted list) only in the
+            follow-alert event and GET /transactions/since"
           allOf:
             - $ref: "#/components/schemas/TransactionType"
+        awayList:
+          nullable: true
+          description: "type 'away' only: which list"
+          allOf:
+            - $ref: "#/components/schemas/AwayList"
         player:
           $ref: "#/components/schemas/TransactionPlayerDto"
         fromTeam:
@@ -3480,6 +3520,34 @@ components:
         - toTeam
         - description
         - emphasis
+    TransactionsNewEventDto:
+      type: object
+      properties:
+        items:
+          description: newest first, at most 200 (one ingest can send several)
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionDto"
+        at:
+          type: string
+          description: ISO datetime the event was sent
+      required:
+        - items
+        - at
+    PlayerStatusEventDto:
+      type: object
+      properties:
+        mlbId:
+          type: number
+        status:
+          $ref: "#/components/schemas/PlayerStatusDto"
+        at:
+          type: string
+          description: ISO datetime the event was sent
+      required:
+        - mlbId
+        - status
+        - at
     TransactionListDto:
       type: object
       properties:
@@ -3493,6 +3561,25 @@ components:
       required:
         - items
         - nextCursor
+    TransactionsSinceDto:
+      type: object
+      properties:
+        items:
+          description: moves stored or updated since `from`, newest first (the event
+            filter); a device drops ids it has already seen
+          type: array
+          items:
+            $ref: "#/components/schemas/TransactionDto"
+        from:
+          type: string
+          description: the effective start (`at`, or 7 days ago if older)
+        at:
+          type: string
+          description: "server time now: pass it as `at` next time"
+      required:
+        - items
+        - from
+        - at
     InjuredListDto:
       type: object
       properties:
@@ -3543,8 +3630,15 @@ components:
           description: "ISO date: MLB's effectiveDate (its `date` when absent)"
           example: 2026-08-03
         type:
+          description: "'away' (paternity / bereavement / restricted list) only in the
+            follow-alert event and GET /transactions/since"
           allOf:
             - $ref: "#/components/schemas/TransactionType"
+        awayList:
+          nullable: true
+          description: "type 'away' only: which list"
+          allOf:
+            - $ref: "#/components/schemas/AwayList"
         player:
           $ref: "#/components/schemas/TransactionPlayerDto"
         fromTeam:
