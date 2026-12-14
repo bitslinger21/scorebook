@@ -9,6 +9,7 @@ import TeamPage from "./pages/TeamPage";
 import TeamsPage from "./pages/TeamsPage";
 import SchedulePage from "./pages/SchedulePage";
 import TeamTransactionsPage from "./pages/TeamTransactionsPage";
+import TeamSpringPage from "./pages/TeamSpringPage";
 import StandingsPage from "./pages/StandingsPage";
 import LeadersPage from "./pages/LeadersPage";
 import HighlightsPage from "./pages/HighlightsPage";
@@ -150,6 +151,7 @@ export default function AppRoutes(): ReactElement {
       <Route path="/team/:teamAbbr" element={<TeamPage />} />
       <Route path="/team/:teamAbbr/schedule" element={<SchedulePage />} />
       <Route path="/team/:teamAbbr/transactions" element={<TeamTransactionsPage />} />
+      <Route path="/team/:teamAbbr/spring" element={<TeamSpringPage />} />
     </Routes>
   );
 }

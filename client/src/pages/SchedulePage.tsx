@@ -11,7 +11,7 @@ import { PageTitle } from '../components/primitives/PageTitle';
 import { BrandHeader } from '../components/primitives/BrandHeader';
 import { ResultChip } from '../components/primitives/ResultChip';
 import { getReturnLabel } from '../utils/backLabel';
-import { RouteTabs } from '../components/primitives/RouteTabs';
+import { TeamTabs } from './team/TeamTabs';
 
 const CURRENT_YEAR = new Date().getFullYear();
 const CURRENT_SEASON = String(CURRENT_YEAR);
@@ -613,14 +613,7 @@ export default function SchedulePage(): ReactElement {
             </div>
           </div>
 
-          <RouteTabs
-            items={[
-              { label: 'Overview', to: `/team/${abbr}` },
-              { label: 'Schedule', to: `/team/${abbr}/schedule` },
-              { label: 'Transactions', to: `/team/${abbr}/transactions` },
-            ]}
-            activeIndex={1}
-          />
+          <TeamTabs abbr={abbr} active="schedule" />
 
           {/* Control bar: month chips only, left-aligned */}
           <div className="sp__bar">

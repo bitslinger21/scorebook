@@ -9,7 +9,7 @@ import { BrandHeader } from '../components/primitives/BrandHeader';
 import { getReturnLabel } from '../utils/backLabel';
 import { LivePill, Pill } from '../components/primitives/Pill';
 import { ResultChip } from '../components/primitives/ResultChip';
-import { RouteTabs } from '../components/primitives/RouteTabs';
+import { TeamTabs } from './team/TeamTabs';
 import { PlayerThumb } from '../components/primitives/PlayerThumb';
 import { FollowButton } from '../components/primitives/FollowButton';
 import { Segmented } from '../components/primitives/Segmented';
@@ -1582,14 +1582,7 @@ export default function TeamPage(): ReactElement {
           </div>
         </div>
 
-        <RouteTabs
-          items={[
-            { label: 'Overview', to: `/team/${abbr}` },
-            { label: 'Schedule', to: `/team/${abbr}/schedule` },
-            { label: 'Transactions', to: `/team/${abbr}/transactions` },
-          ]}
-          activeIndex={0}
-        />
+        <TeamTabs abbr={abbr} active="overview" />
 
         {/* Two-column grid */}
         <div className="tp__cols">

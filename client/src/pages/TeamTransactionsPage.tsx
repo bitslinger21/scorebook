@@ -6,7 +6,7 @@ import { useLocation, useNavigate, useParams, Link } from 'react-router-dom';
 import type { LeagueCalendarEventDto, StandingTeamDto, TransactionDto } from '@bitslinger21/scorebook-client';
 import { standingsApi } from '../api/baseballApiClient';
 import { BrandHeader } from '../components/primitives/BrandHeader';
-import { RouteTabs } from '../components/primitives/RouteTabs';
+import { TeamTabs } from './team/TeamTabs';
 import { FollowButton } from '../components/primitives/FollowButton';
 import { Headshot } from '../components/primitives/Headshot';
 import { TxFrozen, TxSentence } from '../components/transactions/TxShared';
@@ -432,14 +432,7 @@ export default function TeamTransactionsPage(): ReactElement {
           )}
         </div>
 
-        <RouteTabs
-          items={[
-            { label: 'Overview', to: `/team/${abbr}` },
-            { label: 'Schedule', to: `/team/${abbr}/schedule` },
-            { label: 'Transactions', to: `/team/${abbr}/transactions` },
-          ]}
-          activeIndex={2}
-        />
+        <TeamTabs abbr={abbr} active="transactions" />
 
         <div className="txp__bar">
           <div className="txp__seg" role="group" aria-label="Filter moves">
