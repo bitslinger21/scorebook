@@ -857,6 +857,48 @@ function OffSpring({ today, lockout }) {
   );
 }
 
+// OFF-SEASON CALENDAR (Dec 13, item #13): the winter's key dates in one list — done ones
+// ticked and muted, the next one highlighted, postponed ones flagged. From league status
+// `calendar` (the same list that puts the trade-deadline / non-tender markers into the
+// Transactions ledger). REAL dates for 2026–27. `lock` rows exist only once the lockout has
+// begun; `open` rows are what the calendar said before it.
+window.HOME_OFF_CALENDAR = [
+  { date: '2026-11-02', label: 'Free agents can sign with any club' },
+  { date: '2026-11-17', label: 'Rule 5 protection deadline', note: 'Last day to add prospects to the 40-man roster' },
+  { date: '2026-11-20', label: 'Non-tender deadline', note: 'Unsigned players not offered a contract become free agents' },
+  { date: '2026-12-02', label: 'Lockout begins', note: 'Major-league transactions frozen', lock: true },
+  { date: '2026-12-09', label: 'Rule 5 Draft', note: 'Minor-league phase held (61 picks); major-league phase postponed', status: 'Postponed', lock: true },
+  { date: '2026-12-09', label: 'Rule 5 Draft', note: 'Winter Meetings', open: true },
+  { date: '2027-01-19', label: 'Hall of Fame results' },
+  { date: '2027-02-09', label: 'Pitchers & catchers report', approx: true },
+  { date: '2027-02-19', label: 'Spring games begin' },
+  { date: '2027-03-25', label: 'Opening Day' },
+];
+function OffCalendar({ today, lockout }) {
+  const rows = window.HOME_OFF_CALENDAR.filter(r => (lockout ? !r.open : !r.lock));
+  const next = rows.find(r => r.date > today && !r.approx);
+  return (
+    <OffCard eyebrow="Off-season calendar" title="Key dates" right={<span style={{ ...offSmall, fontSize: HS.xs }}>Done dates ticked</span>}>
+      <ol style={{ listStyle: 'none', margin: 0, padding: 0 }}>
+        {rows.map((r, i) => {
+          const done = r.date <= today, isNext = r === next;
+          return (
+            <li key={i} style={{ display: 'grid', gridTemplateColumns: '16px 58px 1fr', gap: 8, alignItems: 'baseline', padding: '6px 0', borderTop: i ? `1px solid ${T.border}` : 'none' }}>
+              <span aria-hidden="true" style={{ fontSize: 12, color: done ? T.textFaint : isNext ? T.accent : T.borderStrong }}>{done ? '✓' : isNext ? '●' : '○'}</span>
+              <span style={{ ...offMono, fontSize: HS.sm, fontWeight: 700, color: done ? T.textFaint : isNext ? T.accent : T.text }}>{r.approx ? '~' : ''}{offMD(r.date)}</span>
+              <span style={{ minWidth: 0 }}>
+                <span style={{ fontFamily: T.sans, fontSize: HS.base, fontWeight: isNext ? 700 : 500, color: done ? T.textMuted : T.text }}>{r.label}</span>
+                {r.status && <span style={{ marginLeft: 7, fontSize: 10, fontWeight: 700, letterSpacing: '.05em', textTransform: 'uppercase', color: '#7a5c0e', background: '#fbf3df', border: '1px solid #e6d3a1', borderRadius: 999, padding: '1px 6px' }}>{r.status}</span>}
+                {r.note && <span style={{ display: 'block', ...offSmall, fontSize: HS.xs, marginTop: 1 }}>{r.note}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </OffCard>
+  );
+}
+
 function offSummary(today, lockout) {
   const L = window.HOME_OFF_LABOR, H = window.HOME_OFF_HOF;
   const next = window.HOME_OFF_SPRING.find(s => !s[2] && s[0] > today);
@@ -874,9 +916,21 @@ function OffSeasonBody({ today, lockout }) {
       <OffAwards />
       <OffHof today={today} />
       <OffSpring today={today} lockout={lockout} />
+      <OffCalendar today={today} lockout={lockout} />
     </div>
   );
 }
+
+// FOLLOWING · STATUS (Dec 13): a followed player off the active roster shows a pill after
+// his name (IL, day-to-day, paternity/bereavement/restricted list, or the minor-league level
+// he was sent to — you keep following him); a followed club shows its IL count when > 0.
+// In season only: the IL is cleared after the season, so off-season rows carry no pill.
+// MOCK — Tucker's injury is INVENTED to show the state; the Astros count matches the team page mock.
+const FOLLOW_STATUS_IN = {
+  'Houston Astros': { status: { kind: 'count', n: 4, title: '4 on the injured list' } },
+  'Kyle Tucker': { status: { kind: 'il', label: '10-day IL', title: '10-day IL · right wrist · eligible Sep 24' },
+    tiles: ['Right wrist · eligible Sep 24', '.311 · 31 HR · 96 RBI'] },
+};
 
 window.HomeAccordionScreen = function HomeAccordionScreen({ initialSeason = 'in', initialLayout = 'A' }) {
   const [season, setSeason] = React.useState(initialSeason); // MOCK — in / off
@@ -890,7 +944,7 @@ window.HomeAccordionScreen = function HomeAccordionScreen({ initialSeason = 'in'
   const follows = React.useMemo(() => {
     const list = season === 'off'
       ? rawFollows.map(f => ({ ...f, live: false, tiles: window.HOME_ACC_FOLLOW_OFF[f.name] || f.tiles }))
-      : rawFollows;
+      : rawFollows.map(f => (FOLLOW_STATUS_IN[f.name] ? { ...f, ...FOLLOW_STATUS_IN[f.name] } : f));
     return list.slice().sort((a, b) => (b.live ? 1 : 0) - (a.live ? 1 : 0));
   }, [rawFollows, season]);
   const [managing, setManaging] = React.useState(false);

@@ -1,6 +1,8 @@
 # Home: Off-season section (frontend)
 
-**Rev 1 · Dec 13, 2026.** Hand this to Claude Code in the **frontend** repo. Adds an **Off-season** section to Home with four cards: Labor talks, Awards, Hall of Fame, Spring training. **Frontend only.**
+**Rev 2 · Dec 13, 2026** (rev 1 earlier today, already built). **Rev 2 adds one card, Key dates (§3e).** If rev 1 is built, do §3e and the order change in §2 only. Needs `handoff_api_offseason` rev 2 (§6).
+
+Hand this to Claude Code in the **frontend** repo. Adds an **Off-season** section to Home with four cards: Labor talks, Awards, Hall of Fame, Spring training. **Frontend only.**
 
 **Depends on `handoff_api_offseason`** (`GET /api/league/offseason`). Build that first and read its report: if Reliever of the Year or vote totals aren't available, follow the report (drop the row / the Unanimous tag), never invent them.
 
@@ -20,7 +22,7 @@ Design: `holistic/home-accordion.jsx` (`OffSeasonBody`, `OffLabor`, `OffAwards`,
 
 ## 2. Layout
 - Grid `repeat(auto-fit, minmax(360px, 1fr))`, gap 16, `align-items: start`.
-- Order: **Labor talks** (only while locked out) · **Awards** (spans 2 columns where there are ≥ 2) · **Hall of Fame** · **Spring training**. A card whose data is null is left out; the section hides if all four are out.
+- Order: **Labor talks** (only while locked out) · **Awards** (spans 2 columns where there are ≥ 2) · **Hall of Fame** · **Spring training** · **Key dates** (rev 2). A card whose data is null is left out; the section hides if all four are out.
 - Card: `surface`, `1px border`, radius `md`, padding `16px 18px 18px`. Header row: eyebrow (xs uppercase `textMuted`) left, a small note (xs `textMuted`) right. Title sans `lg` 700, margin `6px 0 12px`.
 
 ## 3. Cards
@@ -46,6 +48,13 @@ Design: `holistic/home-accordion.jsx` (`OffSeasonBody`, `OffLabor`, `OffAwards`,
 - List of milestones, grid `84px · 1fr · auto`: date mono sm 700 (`~` prefix when approximate; the next milestone in `accent`), label (700 for the next one), right `{n} days` or `varies by club` when approximate.
 - While locked out, under the list: `Dates are MLB's schedule; they hold only if a deal is reached in time.`
 
+### 3e. Key dates (rev 2)
+- Source: `LeagueStatusDto.calendar` entries from the World Series end through Opening Day, oldest first.
+- Eyebrow `Off-season calendar`, title `Key dates`, right note `Done dates ticked`.
+- Row grid `16px · 58px · 1fr`, 1px rules: marker (`✓` done in `textFaint`; `●` the next non-approximate date in `accent`; `○` later), date mono sm 700 (`~` prefix when approximate; done `textFaint`, next `accent`), label (base; 700 for the next one; done `textMuted`) with an optional status tag (`Postponed` / `Canceled`: 10px 700 uppercase, gold `#fbf3df` / `#e6d3a1` / `#7a5c0e`) and the note under it (xs `textMuted`).
+- "Done" = the date is today or earlier (user's local date).
+- The Transactions ledger's markers are unchanged (only entries with `showInLedger`, only over days that have rows).
+
 ## 4. States
 - Loading: section header with summary `Loading…`; cards render once data arrives (no skeleton grid needed).
 - Error: section summary `Couldn't load off-season updates` and a `Try again` link inside; never show stale counts as current.
@@ -68,3 +77,4 @@ Design: `holistic/home-accordion.jsx` (`OffSeasonBody`, `OffLabor`, `OffAwards`,
 - [ ] Awards matched to teams by id; Unanimous only when the data says so; Reliever row only if the backend has it.
 - [ ] Hall of Fame switches from countdown to results after `resultsAt`.
 - [ ] Spring title and list follow the next real (non-approximate) milestone.
+- [ ] (rev 2) Key dates card: done ticked, next highlighted, Postponed tag and notes; ledger markers unchanged.

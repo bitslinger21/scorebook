@@ -1,6 +1,8 @@
 # Backend: off-season data for Home (awards, Hall of Fame, spring dates, labor updates)
 
-**Rev 1 · Dec 13, 2026.** Hand this to Claude Code in the **`baseball-realtime` backend** repo. It adds one read endpoint that feeds Home's new **Off-season** section, plus two small admin endpoints for the parts MLB's API doesn't cover. **Backend only.** The frontend follows in `handoff_home_offseason`.
+**Rev 2 · Dec 13, 2026** (rev 1 earlier today, already built). **Rev 2 adds §6 only: the off-season key-dates calendar.** If rev 1 is built, do §6 alone.
+
+Hand this to Claude Code in the **`baseball-realtime` backend** repo. It adds one read endpoint that feeds Home's new **Off-season** section, plus two small admin endpoints for the parts MLB's API doesn't cover. **Backend only.** The frontend follows in `handoff_home_offseason`.
 
 Builds on the deployed league-status work (`GET /api/league/status`, `PUT /api/league/lockout`, the `x-admin-key` header).
 
@@ -95,3 +97,32 @@ Fixtures from §1, no live calls. Awards mapping incl. a missing award → row w
 - [ ] `GET /api/league/offseason` live, cached, documented.
 - [ ] Admin endpoints live and seeded.
 - [ ] Tests pass; client package regenerated and published; §5 report written.
+- [ ] (rev 2) Calendar entries extended, admin upsert live, seed applied, ledger unchanged.
+
+## §6 (rev 2) Key-dates calendar
+Home's Off-season section gets a **Key dates** card. Its source is the **existing** `LeagueStatusDto.calendar` (the list that already puts trade-deadline and non-tender markers into the Transactions ledger), extended:
+
+```ts
+type CalendarEntry = {
+  id: string;
+  date: string;                 // YYYY-MM-DD
+  label: string;                // 'Rule 5 Draft'
+  note: string | null;          // one line, ≤ 90 chars
+  status: 'postponed' | 'canceled' | null;
+  approximate: boolean;         // e.g. pitchers & catchers (varies by club)
+  showInLedger: boolean;        // true for the markers the Transactions ledger already draws
+};
+// PUT /api/league/calendar/:id   (x-admin-key) upsert · DELETE /api/league/calendar/:id
+```
+- Keep existing entries and the ledger's behaviour unchanged (existing entries get `showInLedger: true`, `note: null`, `status: null`, `approximate: false`).
+- **Seed** (all real, 2026–27; add if missing):
+  - Nov 2 · `Free agents can sign with any club`
+  - Nov 17 · `Rule 5 protection deadline` · note `Last day to add prospects to the 40-man roster`
+  - Nov 20 · `Non-tender deadline` · note `Unsigned players not offered a contract become free agents` (exists; add the note)
+  - Dec 2 · `Lockout begins` · note `Major-league transactions frozen` (only while the lockout record exists; remove or keep as history after it ends: keep)
+  - Dec 9 · `Rule 5 Draft` · note `Minor-league phase held (61 picks); major-league phase postponed` · status `postponed` · `showInLedger: false` (its only rows are minor-league picks, which the ledger excludes)
+  - Jan 19, 2027 · `Hall of Fame results`
+  - Feb 9, 2027 · `Pitchers & catchers report` · approximate · only if §3's pitchers-and-catchers date is set (keep them in sync: one source)
+  - Feb 19 · `Spring games begin`; Mar 25 · `Opening Day` (from the seasons endpoint, §1.3)
+- If the major-league Rule 5 phase is rescheduled or canceled after the lockout, an admin updates that entry's `status`/`note`; no code change.
+- Tests: ledger output unchanged for existing entries (regression); upsert/delete auth; seed idempotent.
