@@ -311,3 +311,88 @@ a.offs__winner-name:hover {
     gap: 0 10px;
   }
 }
+
+/* ── Key dates (rev 2 §3e) ── */
+.offs__keydates {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.offs__kd {
+  display: grid;
+  grid-template-columns: 16px 58px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  padding: 6px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.offs__kd:first-child {
+  border-top: none;
+}
+
+.offs__kd-mark {
+  font-size: 12px;
+  color: var(--color-border-strong);
+}
+
+.offs__kd-date {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.offs__kd-body {
+  min-width: 0;
+}
+
+.offs__kd-label {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.offs__kd-status {
+  margin-left: 7px;
+  padding: 1px 6px;
+  border: 1px solid #e6d3a1;
+  border-radius: 999px;
+  background: #fbf3df;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #7a5c0e;
+}
+
+.offs__kd-note {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+}
+
+.offs__kd--done .offs__kd-mark,
+.offs__kd--done .offs__kd-date {
+  color: var(--color-text-faint);
+}
+
+.offs__kd--done .offs__kd-label {
+  color: var(--color-text-muted);
+}
+
+.offs__kd--next .offs__kd-mark,
+.offs__kd--next .offs__kd-date {
+  color: var(--color-accent);
+}
+
+.offs__kd--next .offs__kd-label {
+  font-weight: 700;
+}

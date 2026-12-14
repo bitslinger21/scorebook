@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { LeagueStatusDto, OffseasonDto } from "@bitslinger21/scorebook-client";
+import type { LeagueCalendarEventDto, LeagueStatusDto, OffseasonDto } from "@bitslinger21/scorebook-client";
+import { monDay } from "../../components/transactions/txPaging";
 import { leagueApi } from "../../api/baseballApiClient";
 
 // Home · Off-season data (PROMPT_home_offseason.md): GET /api/league/offseason,
@@ -120,7 +121,7 @@ export function offseasonSummary(feed: OffseasonFeed, s: LeagueStatusDto | null,
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 
-export type OffseasonCardKey = "labor" | "awards" | "hof" | "spring";
+export type OffseasonCardKey = "labor" | "awards" | "hof" | "spring" | "keydates";
 
 /** Which cards show, in order (§2); empty → the section hides. */
 export function offseasonCardKeys(d: OffseasonDto, s: LeagueStatusDto | null, today: string): OffseasonCardKey[] {
@@ -129,5 +130,30 @@ export function offseasonCardKeys(d: OffseasonDto, s: LeagueStatusDto | null, to
   if (d.awards != null) keys.push("awards");
   if (hallOfFameShown(d, today)) keys.push("hof");
   if (d.spring != null && d.spring.milestones.length > 0) keys.push("spring");
+  if (keyDates(s).length > 0) keys.push("keydates");
   return keys;
+}
+
+/**
+ * The Key dates card's rows (rev 2 §3e): league calendar entries from the
+ * World Series end through the next Opening Day, oldest first.
+ */
+export function keyDates(s: LeagueStatusDto | null): LeagueCalendarEventDto[] {
+  if (s == null) return [];
+  const from = s.dates.lastWorldSeriesEnd ?? s.dates.worldSeriesEnd;
+  if (from == null) return [];
+  const after = s.calendar.filter((e) => e.date > from);
+  const opening = after
+    .filter((e) => e.id.startsWith("opening-day-"))
+    .map((e) => e.date)
+    .sort()[0];
+  return after
+    .filter((e) => opening == null || e.date <= opening)
+    .sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/** A label without a trailing " · Nov 20" for its own date (the card shows the date). */
+export function keyDateLabel(e: LeagueCalendarEventDto): string {
+  const suffix = ` · ${monDay(e.date)}`;
+  return e.label.endsWith(suffix) ? e.label.slice(0, -suffix.length) : e.label;
 }

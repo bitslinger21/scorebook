@@ -1,12 +1,20 @@
 import type { ReactElement, ReactNode } from "react";
 import { Link } from "react-router-dom";
-import type { AwardRowDto, AwardWinnerDto, LeagueStatusDto, OffseasonDto } from "@bitslinger21/scorebook-client";
+import type {
+  AwardRowDto,
+  AwardWinnerDto,
+  LeagueCalendarEventDto,
+  LeagueStatusDto,
+  OffseasonDto,
+} from "@bitslinger21/scorebook-client";
 import { TeamDot } from "../../components/primitives/TeamDot";
 import { monDay } from "../../components/transactions/txPaging";
 import { teamById } from "./transactions";
 import {
   activeLockoutSince,
   daysBetween,
+  keyDateLabel,
+  keyDates,
   localToday,
   lockoutDay,
   nextMilestone,
@@ -261,6 +269,40 @@ function SpringCard({ spring, today, lockedOut }: { spring: NonNullable<Offseaso
   );
 }
 
+const STATUS_LABEL: Record<string, string> = { postponed: "Postponed", canceled: "Canceled" };
+
+/** Key dates (rev 2 §3e): done dates ticked, the next one highlighted. */
+function KeyDatesCard({ rows, today }: { rows: readonly LeagueCalendarEventDto[]; today: string }): ReactElement {
+  const next = rows.find((r) => !r.approximate && r.date > today);
+  return (
+    <Card eyebrow="Off-season calendar" title="Key dates" right={<span className="offs__note">Done dates ticked</span>}>
+      <ol className="offs__keydates">
+        {rows.map((r) => {
+          const done = r.date <= today;
+          const isNext = next != null && r.id === next.id;
+          const cls = done ? " offs__kd--done" : isNext ? " offs__kd--next" : "";
+          return (
+            <li key={r.id} className={`offs__kd${cls}`}>
+              <span className="offs__kd-mark" aria-hidden="true">
+                {done ? "✓" : isNext ? "●" : "○"}
+              </span>
+              <span className="offs__kd-date">
+                {r.approximate ? "~" : ""}
+                {monDay(r.date)}
+              </span>
+              <span className="offs__kd-body">
+                <span className="offs__kd-label">{keyDateLabel(r)}</span>
+                {r.status != null && <span className="offs__kd-status">{STATUS_LABEL[r.status] ?? r.status}</span>}
+                {r.note != null && r.note !== "" && <span className="offs__kd-note">{r.note}</span>}
+              </span>
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
+  );
+}
+
 export function OffseasonBody({
   feed,
   status,
@@ -290,6 +332,7 @@ export function OffseasonBody({
         if (k === "labor" && since != null) return <LaborCard key={k} d={d} since={since} today={today} />;
         if (k === "awards" && d.awards != null) return <AwardsCard key={k} awards={d.awards} />;
         if (k === "hof" && d.hallOfFame != null) return <HallOfFameCard key={k} h={d.hallOfFame} today={today} now={now} />;
+        if (k === "keydates") return <KeyDatesCard key={k} rows={keyDates(status)} today={today} />;
         if (k === "spring" && d.spring != null) {
           return <SpringCard key={k} spring={d.spring} today={today} lockedOut={since != null} />;
         }

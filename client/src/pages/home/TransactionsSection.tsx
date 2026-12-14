@@ -165,12 +165,21 @@ export function TransactionsBody({
 
   // Calendar markers only above shown days that have rows (§4b).
   const inWindow = (d: string): boolean => (win.from == null || d >= win.from) && (win.to == null || d <= win.to);
-  const markers: LeagueCalendarEventDto[] = status.calendar.filter((c) => inWindow(c.date));
+  // Only the ledger's own markers (the Key dates card shows the rest).
+  const markers: LeagueCalendarEventDto[] = status.calendar.filter((c) => c.showInLedger && inWindow(c.date));
   // A lockout that ended in the last week reads as a marker on its day (§5).
   const ended = status.lockout.endedAt;
   let endMarker: LeagueCalendarEventDto | null = null;
   if (!status.lockout.active && ended != null && Date.now() - Date.parse(`${ended}T12:00:00Z`) <= 7 * DAY_MS) {
-    endMarker = { date: ended, label: `New labor agreement · ${monDay(ended)}` };
+    endMarker = {
+      id: `labor-agreement-${ended}`,
+      date: ended,
+      label: `New labor agreement · ${monDay(ended)}`,
+      note: null,
+      status: null,
+      approximate: false,
+      showInLedger: true,
+    };
     markers.push(endMarker);
   }
   const markersFor = (date: string): LeagueCalendarEventDto[] => markers.filter((m) => m.date === date);

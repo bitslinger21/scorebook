@@ -13,7 +13,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@bitslinger21/scorebook-client": "1.0.63",
+    "@bitslinger21/scorebook-client": "1.0.64",
     "@fontsource/dm-sans": "^5.2.8",
     "@fontsource/jetbrains-mono": "^5.2.8",
     "axios": "^1.13.2",

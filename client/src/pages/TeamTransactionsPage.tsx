@@ -297,7 +297,8 @@ export default function TeamTransactionsPage(): ReactElement {
   const frozen = status?.lockout.active === true && status.lockout.since != null ? status.lockout.since : null;
 
   // Calendar markers (§5d): above a shown day with rows, under All only.
-  const calendar: readonly LeagueCalendarEventDto[] = filter === 'all' ? (status?.calendar ?? []) : [];
+  const calendar: readonly LeagueCalendarEventDto[] =
+    filter === 'all' ? (status?.calendar ?? []).filter((c) => c.showInLedger) : [];
   const days = view?.ready === true ? view.shown.flatMap((p) => p.days) : [];
   const seenMonths = new Set<string>();
 
