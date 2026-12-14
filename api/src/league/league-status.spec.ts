@@ -77,7 +77,10 @@ describe('league status', () => {
       lastWorldSeriesEnd: '2026-10-28',
     });
     expect(s.tradeDeadlineWindow).toBe(false);
-    expect(s.calendar.map((e) => e.label)).toEqual([
+    // The ledgers' markers are exactly what they were before Key dates (§6)…
+    expect(
+      s.calendar.filter((e) => e.showInLedger).map((e) => e.label),
+    ).toEqual([
       'Opening Day · Mar 25',
       'All-Star Game · Jul 14',
       'Trade deadline · Aug 3',
@@ -85,6 +88,11 @@ describe('league status', () => {
       '40-man roster deadline · Rule 5 protection',
       'Non-tender deadline · Nov 20',
     ]);
+    // …and the calendar also carries the lockout's start, for Key dates.
+    expect(s.calendar.find((e) => e.id === 'lockout-2026-12-02')).toMatchObject({
+      label: 'Lockout begins',
+      showInLedger: false,
+    });
   });
 
   it('phases across the season', async () => {

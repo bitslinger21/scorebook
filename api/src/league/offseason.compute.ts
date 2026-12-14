@@ -8,6 +8,14 @@ import type {
 } from './dtos/offseason.dto';
 import type { SeasonDates } from './league-status.compute';
 
+/** The editorial records' app-setting keys (shared with league status's calendar). */
+export const OFFSEASON_KEYS = {
+  hallOfFame: 'offseason.hallOfFame',
+  laborUpdates: 'offseason.laborUpdates',
+  pitchersCatchers: 'offseason.pitchersCatchers',
+  unanimous: 'offseason.unanimous',
+} as const;
+
 // Pure parts of GET /league/offseason (PROMPT_api_offseason.md §2), so they
 // can be tested on the §1 fixtures.
 

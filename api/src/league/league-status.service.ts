@@ -14,14 +14,26 @@ import {
   OPENING_WEEK_DAYS_BEFORE,
 } from './league-calendar.config';
 import {
+  calendarEntry,
   computeLeagueStatus,
+  derivedCalendar,
   isTransactionsBusy,
   pickSeason,
   SeasonDates,
   worldSeriesEnd,
   WsGame,
 } from './league-status.compute';
-import { LeagueStatusDto, LockoutDto } from './dtos/league-status.dto';
+import {
+  LeagueCalendarEventDto,
+  LeagueStatusDto,
+  LockoutDto,
+  UpsertCalendarEntryDto,
+} from './dtos/league-status.dto';
+import {
+  OFFSEASON_KEYS,
+  springMilestones,
+  type ScheduleDay,
+} from './offseason.compute';
 
 // GET /league/status (§5). Phase and dates from MLB's seasons data and the
 // World Series schedule; trade deadline and calendar from config; lockout
@@ -30,10 +42,13 @@ import { LeagueStatusDto, LockoutDto } from './dtos/league-status.dto';
 // (→ socket event `league:status`).
 
 const LOCKOUT_KEY = 'league.lockout';
+/** Admin-edited calendar entries, by id (PROMPT_api_offseason.md §6). */
+export const CALENDAR_KEY = 'league.calendar';
 const CACHE_MS = 5 * 60_000;
 const SEASONS_TTL_MS = 6 * 3600_000;
 const WS_TTL_MS = 10 * 60_000;
 const CHECK_MS = 5 * 60_000;
+const DAY_MS = 24 * 3600_000;
 
 function base(): string {
   return (process.env.MLB_API_BASE ?? 'https://statsapi.mlb.com/api').replace(
@@ -68,6 +83,16 @@ export class LeagueStatusService implements OnModuleInit, OnModuleDestroy {
   private readonly wsCache = new Map<
     number,
     { value: string | null; expiresAt: number }
+  >();
+  private readonly springCache = new Map<
+    number,
+    {
+      value: {
+        season: number;
+        milestones: { key: string; date: string }[];
+      } | null;
+      expiresAt: number;
+    }
   >();
   private lastSignature: string | null = null;
   private timer: NodeJS.Timeout | null = null;
@@ -135,6 +160,58 @@ export class LeagueStatusService implements OnModuleInit, OnModuleDestroy {
     };
   }
 
+  /** Drop the cached status (an editorial record the calendar derives from changed). */
+  invalidate(): void {
+    this.cache = null;
+  }
+
+  /** The stored (admin-edited) calendar entries, by id. */
+  async storedCalendar(): Promise<Record<string, LeagueCalendarEventDto>> {
+    const row = await this.settings.findOne({ where: { key: CALENDAR_KEY } });
+    const v = row?.value;
+    return v != null && typeof v === 'object' && !Array.isArray(v)
+      ? (v as Record<string, LeagueCalendarEventDto>)
+      : {};
+  }
+
+  /** PUT /league/calendar/:id: add or replace an entry (it may override a built-in one). */
+  async upsertCalendarEntry(
+    id: string,
+    body: UpsertCalendarEntryDto,
+  ): Promise<LeagueStatusDto> {
+    const stored = await this.storedCalendar();
+    stored[id] = calendarEntry({
+      id,
+      date: body.date,
+      label: body.label,
+      note: body.note ?? null,
+      status: body.status ?? null,
+      approximate: body.approximate ?? false,
+      showInLedger: body.showInLedger ?? false,
+    });
+    await this.settings.save({
+      key: CALENDAR_KEY,
+      value: stored,
+      updatedAt: new Date(),
+    });
+    this.invalidate();
+    return this.getStatus();
+  }
+
+  /** DELETE /league/calendar/:id: remove a stored entry (a built-in one it overrode comes back). */
+  async deleteCalendarEntry(id: string): Promise<LeagueStatusDto | null> {
+    const stored = await this.storedCalendar();
+    if (stored[id] == null) return null;
+    delete stored[id];
+    await this.settings.save({
+      key: CALENDAR_KEY,
+      value: stored,
+      updatedAt: new Date(),
+    });
+    this.invalidate();
+    return this.getStatus();
+  }
+
   /** Admin edit of the lockout flag; announced immediately. */
   async setLockout(v: LockoutDto): Promise<LeagueStatusDto> {
     await this.settings.save({
@@ -191,6 +268,16 @@ export class LeagueStatusService implements OnModuleInit, OnModuleDestroy {
       wsEnd != null && wsEnd <= today
         ? null
         : await this.worldSeriesEnd(season - 1).catch(() => null);
+    const lockout = await this.getLockout();
+    // Next spring: next season's in the off-season, this season's before Opening Day.
+    const offseason = wsEnd != null && today > wsEnd;
+    const preseason =
+      dates.regularSeasonStartDate != null &&
+      today < dates.regularSeasonStartDate;
+    const springSeason = offseason ? season + 1 : preseason ? season : null;
+    const hof = await this.setting<{ classYear: number; resultsAt: string }>(
+      OFFSEASON_KEYS.hallOfFame,
+    );
     return computeLeagueStatus({
       now,
       today,
@@ -199,8 +286,83 @@ export class LeagueStatusService implements OnModuleInit, OnModuleDestroy {
       worldSeriesEnd: wsEnd,
       previousWorldSeriesEnd,
       config: LEAGUE_CALENDAR[season],
-      lockout: await this.getLockout(),
+      lockout,
+      derivedCalendar: derivedCalendar({
+        lockout,
+        hallOfFame: hof,
+        pitchersCatchers: await this.setting<string>(
+          OFFSEASON_KEYS.pitchersCatchers,
+        ),
+        spring:
+          springSeason != null ? await this.nextSpring(springSeason) : null,
+        season,
+      }),
+      storedCalendar: await this.storedCalendar(),
     });
+  }
+
+  private async setting<T>(key: string): Promise<T | null> {
+    const row = await this.settings.findOne({ where: { key } });
+    return row == null ? null : (row.value as T);
+  }
+
+  /** Spring games and Opening Day for a season, from MLB (cached with the seasons). */
+  private async nextSpring(season: number): Promise<{
+    season: number;
+    milestones: { key: string; date: string }[];
+  } | null> {
+    const hit = this.springCache.get(season);
+    if (hit != null && Date.now() < hit.expiresAt) return hit.value;
+    let value: {
+      season: number;
+      milestones: { key: string; date: string }[];
+    } | null = null;
+    try {
+      const d = await this.seasonDates(season);
+      const first = d?.regularSeasonStartDate;
+      let days: ScheduleDay[] = [];
+      if (first != null) {
+        const end = new Date(Date.parse(`${first}T00:00:00Z`) + 6 * DAY_MS)
+          .toISOString()
+          .slice(0, 10);
+        const res = await fetch(
+          `${base()}/v1/schedule?sportId=1&gameType=R&startDate=${first}&endDate=${end}`,
+          { cache: 'no-store' },
+        );
+        if (res.ok) {
+          const data = (await res.json()) as {
+            dates?: {
+              date: string;
+              games?: {
+                teams?: {
+                  away?: { team?: { id?: number } };
+                  home?: { team?: { id?: number } };
+                };
+              }[];
+            }[];
+          };
+          days = (data.dates ?? []).map((day) => {
+            const ids = new Set<number>();
+            for (const g of day.games ?? []) {
+              if (g.teams?.away?.team?.id != null)
+                ids.add(g.teams.away.team.id);
+              if (g.teams?.home?.team?.id != null)
+                ids.add(g.teams.home.team.id);
+            }
+            return { date: day.date, teams: ids.size };
+          });
+        }
+      }
+      value = { season, milestones: springMilestones(d, days, null) };
+    } catch (err: unknown) {
+      this.log.warn(`Spring ${season} dates failed: ${String(err)}`);
+      return hit?.value ?? null;
+    }
+    this.springCache.set(season, {
+      value,
+      expiresAt: Date.now() + SEASONS_TTL_MS,
+    });
+    return value;
   }
 
   private async seasonDates(season: number): Promise<SeasonDates | null> {

@@ -80,3 +80,47 @@ Dec 13, 2026 · backend for Home's Off-season section. Client package **`@bitsli
 - **Admin:** auth 401 / 403 / 403-when-unset; validation for labor text length, dates and URLs, and the Hall of Fame watch limit, datetime and ranges.
 
 **A bug the tests caught:** two labor updates with the same date, added within the same millisecond, could sort either way. Ties now fall back to the order they were stored in. The labor test passed 25 runs in a row after the fix.
+
+## §6 (rev 2) Key-dates calendar
+Client package **1.0.64**.
+
+**What changed.** `LeagueStatusDto.calendar` entries gain `id`, `note`, `status` (`postponed` | `canceled` | null), `approximate` and `showInLedger`.
+- **The existing markers are unchanged:** the same dates and labels, `showInLedger: true`, `note: null`.
+- **The ledgers now draw only `showInLedger` entries:** Home Transactions and the team Transactions tab (client change in this release). A regression test shows they draw exactly what they drew before, with the seed and every derived date present.
+
+**Where each date comes from.** Each fact has one source:
+
+| Entry | Source | In the ledgers |
+|---|---|---|
+| Opening Day, All-Star Game, Postseason begins, Trade deadline (this season) | MLB seasons + config (unchanged) | yes |
+| 40-man roster deadline · Rule 5 protection (Nov 17), Non-tender deadline · Nov 20 | config; the seed adds their notes | yes |
+| Free agents can sign with any club (Nov 2) | seed | no |
+| Rule 5 Draft (Dec 9), `postponed`, "Minor-league phase held (61 picks); major-league phase postponed" | seed | no |
+| Lockout begins (Dec 2), "Major-league transactions frozen" | **the lockout record** (`lockout.since`); kept as history after it ends | no |
+| Hall of Fame results (Jan 19, 2027) | **the Hall of Fame record** (`resultsAt`, Eastern date) | no |
+| Pitchers & catchers report, `approximate` | **the off-season pitchers & catchers date**, only when set; setting or clearing it updates the calendar at once | no |
+| Spring games begin (Feb 19), Opening Day (Mar 25, 2027) | MLB: next season's dates, with Opening Day = first date more than half the clubs play | no |
+
+**Where I followed the ledgers rather than the spec's wording.**
+- **The two existing November markers keep their ledger labels.** They stay "40-man roster deadline · Rule 5 protection" and "Non-tender deadline · Nov 20", not the spec's "Rule 5 protection deadline" / "Non-tender deadline". Changing the labels would change what the ledgers show, and the spec requires those unchanged. An admin can relabel either one with `PUT`.
+- **In the preseason, next spring's Opening Day isn't added.** That season's own ledger marker already covers it. That marker uses MLB's `regularSeasonStartDate`, which for 2027 is Opening Night (Mar 24); it's existing behaviour, left unchanged.
+
+**Admin** (`x-admin-key`; 401 without a key, 403 with a wrong one):
+- **`PUT /api/league/calendar/:id`** adds or replaces an entry.
+  - Body: `{ date, label, note?, status?, approximate?, showInLedger? }`; `showInLedger` defaults to false.
+  - Validation: `note` ≤ 90 characters; `status` must be postponed or canceled; `id` is lowercase letters, digits and dashes.
+  - Using a built-in id overrides it.
+- **`DELETE /api/league/calendar/:id`** removes a stored entry; a built-in entry it overrode comes back. Unknown → 404.
+- **Both return the fresh `LeagueStatusDto`.**
+- **No live push:** calendar edits don't send `league:status` (it fires on phase, deadline-window or lockout changes only), so clients pick them up on their next load.
+
+**Seed:** migration `CalendarSeed1797436800000` adds the four editorial entries to the `league.calendar` setting. It only adds missing entries, so re-running it, or running it after admin edits, changes nothing (tested).
+
+**Tests:** 109 API tests pass, three runs in a row. The 8 new ones cover:
+- the ledger regression;
+- today's Key dates in full;
+- Hall of Fame and pitchers & catchers following their records;
+- the preseason Opening Day rule;
+- upsert, override and delete;
+- seed idempotence;
+- admin auth and validation.

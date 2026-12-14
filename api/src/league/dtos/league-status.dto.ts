@@ -1,5 +1,16 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsBoolean, IsOptional, Matches, ValidateIf } from 'class-validator';
+import {
+  IsBoolean,
+  IsIn,
+  IsOptional,
+  IsString,
+  Matches,
+  MaxLength,
+  MinLength,
+  ValidateIf,
+} from 'class-validator';
+
+const YMD = /^\d{4}-\d{2}-\d{2}$/;
 
 export const LEAGUE_PHASES = [
   'preseason',
@@ -50,9 +61,75 @@ export class LockoutDto {
   endedAt: string | null = null;
 }
 
+export const CALENDAR_STATUSES = ['postponed', 'canceled'] as const;
+export type CalendarStatus = (typeof CALENDAR_STATUSES)[number];
+
+/**
+ * One league date (PROMPT_api_offseason.md §6). The Transactions ledgers
+ * draw only `showInLedger` entries; Home's Key dates card shows them all.
+ */
 export class LeagueCalendarEventDto {
+  @ApiProperty({ example: 'non-tender-2026' }) id: string = '';
   @ApiProperty({ example: '2026-11-20' }) date: string = '';
   @ApiProperty({ example: 'Non-tender deadline · Nov 20' }) label: string = '';
+  @ApiProperty({
+    type: String,
+    nullable: true,
+    description: 'one line, ≤ 90 characters',
+  })
+  note: string | null = null;
+  @ApiProperty({
+    enum: CALENDAR_STATUSES,
+    enumName: 'CalendarStatus',
+    nullable: true,
+  })
+  status: CalendarStatus | null = null;
+  @ApiProperty({ description: 'e.g. pitchers & catchers (varies by club)' })
+  approximate: boolean = false;
+  @ApiProperty({
+    description:
+      'true for the markers the Transactions ledgers draw (the dates that existed before the Key dates card)',
+  })
+  showInLedger: boolean = true;
+}
+
+/** PUT /league/calendar/:id body. */
+export class UpsertCalendarEntryDto {
+  @ApiProperty({ example: '2026-12-09' }) @Matches(YMD) date!: string;
+
+  @ApiProperty({ example: 'Rule 5 Draft' })
+  @IsString()
+  @MinLength(1)
+  @MaxLength(80)
+  label!: string;
+
+  @ApiProperty({ type: String, nullable: true, required: false, maxLength: 90 })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsString()
+  @MaxLength(90)
+  note?: string | null;
+
+  @ApiProperty({
+    enum: CALENDAR_STATUSES,
+    enumName: 'CalendarStatus',
+    nullable: true,
+    required: false,
+  })
+  @IsOptional()
+  @ValidateIf((_, v) => v !== null)
+  @IsIn(CALENDAR_STATUSES)
+  status?: CalendarStatus | null;
+
+  @ApiProperty({ required: false })
+  @IsOptional()
+  @IsBoolean()
+  approximate?: boolean;
+
+  @ApiProperty({ required: false, description: 'default false' })
+  @IsOptional()
+  @IsBoolean()
+  showInLedger?: boolean;
 }
 
 export class LeagueStatusDto {
@@ -74,8 +151,6 @@ export class LeagueStatusDto {
   @ApiProperty({ type: [LeagueCalendarEventDto] })
   calendar: LeagueCalendarEventDto[] = [];
 }
-
-const YMD = /^\d{4}-\d{2}-\d{2}$/;
 
 /** PUT /league/lockout body. */
 export class UpdateLockoutDto {

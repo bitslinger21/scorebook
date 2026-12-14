@@ -1187,6 +1187,20 @@ export interface BullpenPlayerDto {
 /**
  * 
  * @export
+ * @enum {string}
+ */
+
+export const CalendarStatus = {
+    Postponed: 'postponed',
+    Canceled: 'canceled'
+} as const;
+
+export type CalendarStatus = typeof CalendarStatus[keyof typeof CalendarStatus];
+
+
+/**
+ * 
+ * @export
  * @interface CareerRowDto
  */
 export interface CareerRowDto {
@@ -3313,6 +3327,12 @@ export interface LeagueCalendarEventDto {
      * @type {string}
      * @memberof LeagueCalendarEventDto
      */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof LeagueCalendarEventDto
+     */
     'date': string;
     /**
      * 
@@ -3320,6 +3340,30 @@ export interface LeagueCalendarEventDto {
      * @memberof LeagueCalendarEventDto
      */
     'label': string;
+    /**
+     * one line, ≤ 90 characters
+     * @type {string}
+     * @memberof LeagueCalendarEventDto
+     */
+    'note': string | null;
+    /**
+     * 
+     * @type {CalendarStatus}
+     * @memberof LeagueCalendarEventDto
+     */
+    'status': CalendarStatus | null;
+    /**
+     * e.g. pitchers & catchers (varies by club)
+     * @type {boolean}
+     * @memberof LeagueCalendarEventDto
+     */
+    'approximate': boolean;
+    /**
+     * true for the markers the Transactions ledgers draw (the dates that existed before the Key dates card)
+     * @type {boolean}
+     * @memberof LeagueCalendarEventDto
+     */
+    'showInLedger': boolean;
 }
 /**
  * 
@@ -7089,6 +7133,49 @@ export interface UpdateLockoutDto {
 /**
  * 
  * @export
+ * @interface UpsertCalendarEntryDto
+ */
+export interface UpsertCalendarEntryDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'label': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'note'?: string | null;
+    /**
+     * 
+     * @type {CalendarStatus}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'status'?: CalendarStatus | null;
+    /**
+     * 
+     * @type {boolean}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'approximate'?: boolean;
+    /**
+     * default false
+     * @type {boolean}
+     * @memberof UpsertCalendarEntryDto
+     */
+    'showInLedger'?: boolean;
+}
+/**
+ * 
+ * @export
  * @interface VsPlayerDto
  */
 export interface VsPlayerDto {
@@ -9269,6 +9356,47 @@ export const LeagueApiAxiosParamCreator = function (configuration?: Configuratio
     return {
         /**
          * 
+         * @summary Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueDeleteCalendarEntry: async (id: string, xAdminKey: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('leagueDeleteCalendarEntry', 'id', id)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('leagueDeleteCalendarEntry', 'xAdminKey', xAdminKey)
+            const localVarPath = `/league/calendar/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -9334,6 +9462,53 @@ export const LeagueApiAxiosParamCreator = function (configuration?: Configuratio
             let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
             localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
             localVarRequestOptions.data = serializeDataIfNeeded(updateLockoutDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a league calendar entry (Home\'s Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertCalendarEntryDto} upsertCalendarEntryDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueUpsertCalendarEntry: async (id: string, xAdminKey: string, upsertCalendarEntryDto: UpsertCalendarEntryDto, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('leagueUpsertCalendarEntry', 'id', id)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('leagueUpsertCalendarEntry', 'xAdminKey', xAdminKey)
+            // verify required parameter 'upsertCalendarEntryDto' is not null or undefined
+            assertParamExists('leagueUpsertCalendarEntry', 'upsertCalendarEntryDto', upsertCalendarEntryDto)
+            const localVarPath = `/league/calendar/{id}`
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(upsertCalendarEntryDto, localVarRequestOptions, configuration)
 
             return {
                 url: toPathString(localVarUrlObj),
@@ -9673,6 +9848,18 @@ export const LeagueApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async leagueDeleteCalendarEntry(id: string, xAdminKey: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeagueStatusDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.leagueDeleteCalendarEntry(id, xAdminKey, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -9691,6 +9878,19 @@ export const LeagueApiFp = function(configuration?: Configuration) {
          */
         async leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeagueStatusDto>> {
             const localVarAxiosArgs = await localVarAxiosParamCreator.leagueSetLockout(xAdminKey, updateLockoutDto, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a league calendar entry (Home\'s Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertCalendarEntryDto} upsertCalendarEntryDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async leagueUpsertCalendarEntry(id: string, xAdminKey: string, upsertCalendarEntryDto: UpsertCalendarEntryDto, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<LeagueStatusDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.leagueUpsertCalendarEntry(id, xAdminKey, upsertCalendarEntryDto, options);
             return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
         },
         /**
@@ -9798,6 +9998,17 @@ export const LeagueApiFactory = function (configuration?: Configuration, basePat
     return {
         /**
          * 
+         * @summary Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueDeleteCalendarEntry(id: string, xAdminKey: string, options?: any): AxiosPromise<LeagueStatusDto> {
+            return localVarFp.leagueDeleteCalendarEntry(id, xAdminKey, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
          * @param {*} [options] Override http request option.
          * @throws {RequiredError}
@@ -9815,6 +10026,18 @@ export const LeagueApiFactory = function (configuration?: Configuration, basePat
          */
         leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: any): AxiosPromise<LeagueStatusDto> {
             return localVarFp.leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a league calendar entry (Home\'s Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertCalendarEntryDto} upsertCalendarEntryDto 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        leagueUpsertCalendarEntry(id: string, xAdminKey: string, upsertCalendarEntryDto: UpsertCalendarEntryDto, options?: any): AxiosPromise<LeagueStatusDto> {
+            return localVarFp.leagueUpsertCalendarEntry(id, xAdminKey, upsertCalendarEntryDto, options).then((request) => request(axios, basePath));
         },
         /**
          * 
@@ -9913,6 +10136,19 @@ export const LeagueApiFactory = function (configuration?: Configuration, basePat
 export class LeagueApi extends BaseAPI {
     /**
      * 
+     * @summary Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.
+     * @param {string} id 
+     * @param {string} xAdminKey 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public leagueDeleteCalendarEntry(id: string, xAdminKey: string, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).leagueDeleteCalendarEntry(id, xAdminKey, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
      * @summary Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.
      * @param {*} [options] Override http request option.
      * @throws {RequiredError}
@@ -9933,6 +10169,20 @@ export class LeagueApi extends BaseAPI {
      */
     public leagueSetLockout(xAdminKey: string, updateLockoutDto: UpdateLockoutDto, options?: AxiosRequestConfig) {
         return LeagueApiFp(this.configuration).leagueSetLockout(xAdminKey, updateLockoutDto, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: add or replace a league calendar entry (Home\'s Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.
+     * @param {string} id 
+     * @param {string} xAdminKey 
+     * @param {UpsertCalendarEntryDto} upsertCalendarEntryDto 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof LeagueApi
+     */
+    public leagueUpsertCalendarEntry(id: string, xAdminKey: string, upsertCalendarEntryDto: UpsertCalendarEntryDto, options?: AxiosRequestConfig) {
+        return LeagueApiFp(this.configuration).leagueUpsertCalendarEntry(id, xAdminKey, upsertCalendarEntryDto, options).then((request) => request(this.axios, this.basePath));
     }
 
     /**

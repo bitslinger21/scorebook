@@ -6,8 +6,8 @@
 export type SeasonCalendarConfig = {
   /** ISO datetime with zone, or null when not known. */
   tradeDeadline: string | null;
-  /** Display-ready entries, shown as given. */
-  events: { date: string; label: string }[];
+  /** Display-ready entries, shown as given (in the Transactions ledgers too). */
+  events: { id: string; date: string; label: string }[];
 };
 
 export const LEAGUE_CALENDAR: Readonly<Record<number, SeasonCalendarConfig>> = {
@@ -19,10 +19,15 @@ export const LEAGUE_CALENDAR: Readonly<Record<number, SeasonCalendarConfig>> = {
     tradeDeadline: '2026-08-03T18:00:00-04:00',
     events: [
       {
+        id: 'rule5-protection-2026',
         date: '2026-11-17',
         label: '40-man roster deadline · Rule 5 protection',
       },
-      { date: '2026-11-20', label: 'Non-tender deadline · Nov 20' },
+      {
+        id: 'non-tender-2026',
+        date: '2026-11-20',
+        label: 'Non-tender deadline · Nov 20',
+      },
     ],
   },
 };

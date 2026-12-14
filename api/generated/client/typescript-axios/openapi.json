@@ -1233,6 +1233,92 @@
         ]
       }
     },
+    "/league/calendar/{id}": {
+      "put": {
+        "operationId": "League_upsertCalendarEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCalendarEntryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: add or replace a league calendar entry (Home's Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.",
+        "tags": [
+          "League"
+        ]
+      },
+      "delete": {
+        "operationId": "League_deleteCalendarEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
     "/league/offseason": {
       "get": {
         "operationId": "Offseason_get",
@@ -2154,7 +2240,7 @@
   "info": {
     "title": "Baseball Realtime API",
     "description": "API for baseball-realtime",
-    "version": "1.0.63",
+    "version": "1.0.64",
     "contact": {}
   },
   "tags": [],
@@ -5409,9 +5495,20 @@
           "endedAt"
         ]
       },
+      "CalendarStatus": {
+        "type": "string",
+        "enum": [
+          "postponed",
+          "canceled"
+        ]
+      },
       "LeagueCalendarEventDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "example": "non-tender-2026"
+          },
           "date": {
             "type": "string",
             "example": "2026-11-20"
@@ -5419,11 +5516,37 @@
           "label": {
             "type": "string",
             "example": "Non-tender deadline · Nov 20"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "description": "one line, ≤ 90 characters"
+          },
+          "status": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CalendarStatus"
+              }
+            ]
+          },
+          "approximate": {
+            "type": "boolean",
+            "description": "e.g. pitchers & catchers (varies by club)"
+          },
+          "showInLedger": {
+            "type": "boolean",
+            "description": "true for the markers the Transactions ledgers draw (the dates that existed before the Key dates card)"
           }
         },
         "required": [
+          "id",
           "date",
-          "label"
+          "label",
+          "note",
+          "status",
+          "approximate",
+          "showInLedger"
         ]
       },
       "LeagueStatusDto": {
@@ -5483,6 +5606,43 @@
         },
         "required": [
           "active"
+        ]
+      },
+      "UpsertCalendarEntryDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-12-09"
+          },
+          "label": {
+            "type": "string",
+            "example": "Rule 5 Draft"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 90
+          },
+          "status": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CalendarStatus"
+              }
+            ]
+          },
+          "approximate": {
+            "type": "boolean"
+          },
+          "showInLedger": {
+            "type": "boolean",
+            "description": "default false"
+          }
+        },
+        "required": [
+          "date",
+          "label"
         ]
       },
       "OffseasonAward": {

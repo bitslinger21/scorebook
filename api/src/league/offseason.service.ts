@@ -7,6 +7,7 @@ import { LeagueStatusService } from './league-status.service';
 import type { SeasonDates } from './league-status.compute';
 import {
   AWARD_SOURCES,
+  OFFSEASON_KEYS,
   awardsSeason,
   buildAwards,
   latestLaborUpdates,
@@ -33,12 +34,7 @@ const CACHE_MS = 15 * 60_000;
 const DAY_MS = 24 * 3600_000;
 const SEASON_TTL_MS = 6 * 3600_000;
 
-export const OFFSEASON_KEYS = {
-  hallOfFame: 'offseason.hallOfFame',
-  laborUpdates: 'offseason.laborUpdates',
-  pitchersCatchers: 'offseason.pitchersCatchers',
-  unanimous: 'offseason.unanimous',
-} as const;
+export { OFFSEASON_KEYS };
 
 function base(): string {
   return (process.env.MLB_API_BASE ?? 'https://statsapi.mlb.com/api').replace(
@@ -317,10 +313,12 @@ export class OffseasonService {
       updatedAt: new Date(),
     });
     this.invalidate();
+    this.status.invalidate(); // the calendar derives Hall of Fame and pitchers & catchers
   }
 
   private async remove(key: string): Promise<void> {
     await this.settings.delete({ key });
     this.invalidate();
+    this.status.invalidate();
   }
 }

@@ -112,6 +112,7 @@ describe('league off-season', () => {
     current = status();
     const league = {
       getStatus: () => Promise.resolve(current),
+      invalidate: () => undefined,
     } as unknown as LeagueStatusService;
     svc = new OffseasonService(
       ds.getRepository(AppSetting),
