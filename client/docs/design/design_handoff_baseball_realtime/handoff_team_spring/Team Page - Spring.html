@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Houston Astros — Spring</title><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:#f4f1ea;color:#15161a;-webkit-font-smoothing:antialiased}
+a{color:#b8421e;text-decoration:none}a:hover{color:#8f3317}
+.mono{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px 64px}
+.appbar{border-bottom:1px solid #cfc8b4;background:#f4f1ea;position:sticky;top:0;z-index:10}
+.appbar .wrap{padding:0 28px;min-height:62px;display:flex;align-items:stretch;justify-content:space-between;gap:24px}
+.gnav{display:flex;align-items:stretch;gap:26px;margin-left:auto}
+.gnav a{display:flex;align-items:center;font-size:14px;font-weight:600;color:#5c574f;border-bottom:2px solid transparent;margin-bottom:-1px}
+.gnav a:hover{color:#15161a}
+.gnav a[aria-current="page"]{color:#15161a;border-bottom-color:#b8421e}
+.sbtn{width:40px;height:40px;display:grid;place-items:center;padding:0;background:none;border:1px solid #cfc8b4;border-radius:8px;cursor:pointer;color:#15161a}
+.sbtn:hover{background:#efeae0}
+.mark{display:flex;align-items:center;align-self:center}
+.mark img{height:27px;width:auto;display:block}
+.appbar-r{display:flex;align-items:center;gap:10px;align-self:center;position:relative}
+.iqwrap{position:relative;display:flex}
+.iqbtn{width:38px;height:38px;display:grid;place-items:center;padding:0;background:none;border:1px solid #cfc8b4;border-radius:8px;cursor:pointer}
+.iqbtn:hover,.iqbtn[aria-expanded="true"]{background:#fbe9dd;border-color:#b8421e}
+.iqpanel{position:absolute;top:calc(100% + 10px);right:0;width:460px;z-index:80;background:#fcfaf6;border:1px solid #cfc8b4;border-top:2px solid #b8421e;border-radius:0 0 10px 10px;box-shadow:0 14px 40px -12px rgba(21,22,26,.22);display:none}
+.iqpanel[data-open="1"]{display:block}
+.iqhd{display:flex;align-items:center;gap:9px;padding:10px 14px;border-bottom:1px solid #cfc8b4}
+.iqhd b{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b8421e}
+.iqscope{margin-left:auto;font-size:12px;color:#5c574f;white-space:nowrap}
+.iqbd{padding:12px 14px 14px}
+.iqbd input{width:100%;box-sizing:border-box;height:36px;padding:0 12px;background:#f4f1ea;border:1px solid #b4ae9b;border-radius:999px;font-family:inherit;font-size:13.5px;color:#15161a;outline:none}
+.iqsug{display:grid;gap:6px;margin-top:11px}
+.iqsug button{font-family:inherit;font-size:12.5px;font-weight:500;color:#15161a;background:#f4f1ea;border:1px solid #cfc8b4;border-radius:999px;padding:7px 12px;cursor:pointer;text-align:left}
+.iqthink{display:flex;align-items:center;gap:10px;height:30px;margin-top:11px;font-size:13.5px;color:#5c574f}
+.iqthink svg{animation:iqp 1.1s ease-in-out infinite}
+@keyframes iqp{0%,100%{opacity:1}50%{opacity:.4}}
+.iqans{margin-top:13px}
+.iqans .n{font-family:'JetBrains Mono',monospace;font-size:28px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.iqans .u{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#b8421e;margin-left:10px}
+.iqans p{margin:7px 0 0;font-size:13.5px;line-height:1.55;color:#5c574f;text-wrap:pretty}
+.navbd{position:fixed;inset:0;z-index:70;background:rgba(21,22,26,.34);opacity:0;transition:opacity .22s ease}
+.navdr{position:fixed;top:0;right:0;bottom:0;z-index:71;width:288px;background:#fcfaf6;border-left:1px solid #b4ae9b;box-shadow:-12px 0 34px rgba(21,22,26,.16);display:flex;flex-direction:column;transform:translateX(100%);transition:transform .24s cubic-bezier(.22,.7,.3,1)}
+body.nav-open .navbd{opacity:1}
+body.nav-open .navdr{transform:translateX(0)}
+.navdr-hd{display:flex;align-items:center;justify-content:space-between;padding:15px 16px 15px 20px;border-bottom:1px solid #cfc8b4}
+.navdr-x{width:30px;height:30px;font-size:14px;background:none;border:1px solid #cfc8b4;border-radius:8px;cursor:pointer}
+.navdr-list{padding:10px;display:flex;flex-direction:column;gap:2px}
+.navdr-list a{display:flex;align-items:center;gap:11px;padding:12px;border-radius:8px;font-size:14.5px;font-weight:600;color:#15161a}
+.navdr-list a:hover{background:#efeae0}
+.navdr-list a i{width:3px;align-self:stretch;border-radius:2px;background:transparent}
+
+.hero{display:flex;align-items:flex-end;gap:28px;padding:36px 0 26px;border-bottom:1px solid #cfc8b4}
+.hero-logo{width:96px;height:96px;flex-shrink:0}
+.hero-logo img{width:100%;height:100%;object-fit:contain}
+.hero-id{flex:1;min-width:0}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6f685f}
+
+.follow-btn{padding:8px 15px;border-radius:999px;font-family:inherit;font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;background:#fcfaf6;color:#1a1612;border:1px solid #b4ae9b}
+.follow-btn[aria-pressed="true"]{background:#fbe9dd;color:#b8421e;border-color:#b8421e}
+.hero-title{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 14px;margin:6px 0 10px}
+.hero-title .follow-btn{margin-bottom:6px}
+.hero-title .hero-name{margin:0}
+.hero-name{font-size:42px;font-weight:700;line-height:1.02;letter-spacing:-.02em;margin:6px 0 10px}
+.hero-meta{display:flex;align-items:center;gap:10px;font-size:13px;color:#5c574f;font-weight:500}
+.dot{width:3px;height:3px;border-radius:50%;background:#b4ae9b}
+/* Hero stats are TAB-SPECIFIC (same slot rule as PageTitle's `right`): Overview shows the
+   standings line, Schedule shows home/away/remaining, and Transactions shows roster counts —
+   the standing state that this ledger produces. */
+.hero-stats{display:flex;gap:34px;padding-bottom:4px}
+.hstat{display:flex;flex-direction:column;gap:5px}
+.hstat-l{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6f685f}
+.hstat-v{font-size:26px;font-weight:700;line-height:1}
+.hstat-v.warn{color:#7a5c0e}
+.fa-in{color:#3f6b34}.fa-sep{color:#b4ae9b;font-weight:500;margin:0 -.08em}.fa-out{color:#5c574f}
+/* MOCK state switch: native radios at the top of <body>, labels in the bar, sibling
+   selectors only (no :has, no script needed) */
+.st-r{position:fixed;opacity:0;pointer-events:none;width:1px;height:1px}
+.hs-off{display:none}
+#st-off:checked ~ .wrap .lk-off{display:none}
+#st-off:checked ~ .wrap .lk-on{display:block}
+#st-off:checked ~ .wrap .pl.l40 .pl-st{display:inline-block}
+.lk-on{display:none}
+.mockbar{width:max-content;margin:14px 0 0 auto;display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px;background:#fcfaf6;border:1px solid #b4ae9b;border-radius:999px;box-shadow:0 8px 24px -10px rgba(21,22,26,.3);font-size:12px;font-weight:600;color:#5c574f}
+.mockbar b{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6f685f}
+.mockbar label{padding:5px 11px;border-radius:999px;cursor:pointer}
+#st-in:checked ~ .wrap .mockbar label[for="st-in"],#st-off:checked ~ .wrap .mockbar label[for="st-off"]{background:#15161a;color:#fcfaf6}
+.hstat-sub{font-size:12px;color:#5c574f;font-weight:500}
+
+.ttabs{display:flex;border-bottom:1px solid #cfc8b4}
+.ttabs a{padding:9px 0;margin-right:24px;margin-bottom:-1px;font-size:14px;font-weight:600;color:#5c574f;border-bottom:2px solid transparent}
+.ttabs a:hover{color:#15161a}
+.ttabs a[aria-current="page"]{color:#15161a;border-bottom-color:#b8421e}
+
+/* controls — type filter left, month jump right (same bar posture as the Schedule tab) */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid #cfc8b4}
+.seg{display:flex;gap:2px;background:#efeae0;border:1px solid #cfc8b4;border-radius:8px;padding:2px}
+.seg button{font-family:inherit;font-size:12.5px;font-weight:600;color:#5c574f;background:none;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;white-space:nowrap}
+.seg button:hover{color:#15161a}
+.seg button.on{background:#fcfaf6;color:#15161a;box-shadow:0 1px 2px rgba(21,22,26,.08)}
+.months{display:flex;gap:12px;align-items:baseline}
+.months a{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;letter-spacing:.06em;color:#6f685f}
+.months a:hover{color:#15161a}
+.months a.now{color:#15161a}
+
+/* ---- the ledger -------------------------------------------------------------
+   Date in a fixed left gutter, moves to its right: a dated ledger, the form a
+   transactions log has had in print for a century. One date heading per day, not
+   repeated per row, so a five-move deadline day reads as one event. */
+.led{margin-top:26px;max-width:960px}
+.day{display:grid;grid-template-columns:122px 1fr;gap:0 20px;padding:16px 0;border-bottom:1px solid #e0dccd}
+.day:last-child{border-bottom:none}
+.d-date{font-family:'JetBrains Mono',monospace;font-variant-numeric:tabular-nums;font-size:13px;font-weight:700;color:#15161a;padding-top:9px;position:sticky;top:74px;align-self:start}
+.d-dow{display:block;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6f685f;margin-top:3px}
+.d-rows{display:flex;flex-direction:column;gap:2px}
+.tx{display:grid;grid-template-columns:18px 30px 1fr auto;align-items:start;gap:12px;padding:8px 10px 8px 0;border-radius:8px}
+.tx:hover{background:#fcfaf6}
+/* direction: does this move ADD a player to the active roster or REMOVE one. The single
+   most-asked question of any move, so it gets the leftmost column and a colour, not words. */
+.dir{font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;line-height:20px;text-align:center;padding-top:5px}
+.dir.in{color:#3f6b34}
+.dir.out{color:#6f685f}
+/* headshot: the same rule as everywhere else (shared Headshot) — the player's MLB photo when
+   there is one, otherwise his initials; the club-colour band on top either way. The <img>
+   removes itself on error, so a missing photo falls back to the initials underneath. */
+.shot{position:relative;width:30px;height:38px;border-radius:5px;overflow:hidden;background:#efeae0;border:1px solid #cfc8b4;display:grid;place-items:center;margin-top:1px}
+.shot b{font-size:10px;font-weight:700;letter-spacing:-.02em;color:#6f685f}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.shot::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--club,#b8421e);z-index:1}
+.tx-b{min-width:0}
+.tx-n{font-size:14.5px;font-weight:700;line-height:1.25}
+.tx-m{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6f685f;margin-top:2px}
+.tx-d{font-size:13.5px;line-height:1.5;color:#5c574f;margin-top:5px;text-wrap:pretty}
+.tx-d b{color:#15161a;font-weight:600}
+/* type tag: the colour is carried by the WHOLE chip — tinted ground, matching border, ink in
+   the type's own colour — so the four types are told apart at a glance, from the side of the
+   page. A 6px dot on an otherwise identical neutral chip was not enough difference to read.
+   Roster stays the neutral chip on purpose: it is the most common and least newsworthy type,
+   so it is the baseline the other three read as departures from. All four text colours are
+   the AA-hardened tokens (gold uses `highlightText`, never raw `highlight`). */
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:4px 11px;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;margin-top:3px;background:#efeae0;border:1px solid #cfc8b4;color:#5c574f}
+.tag.injury{background:#fbf3df;border-color:#e6d3a1;color:#7a5c0e}
+.tag.trade{background:#e9edf5;border-color:#bcc8dd;color:#2c4a78}
+.tag.signing{background:#eaf1e6;border-color:#c0d3b6;color:#3f6b34}
+/* league-calendar marker — a deadline is not a transaction, it is the reason for the five
+   above it. Drawn as a rule across the ledger, with the brand diamond on it. */
+.marker{display:flex;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid #e0dccd}
+.marker::after{content:"";flex:1;height:1px;background:#cfc8b4}
+.marker svg{flex-shrink:0}
+.marker span{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6f685f}
+.foot{margin-top:20px;font-size:12px;color:#6f685f;font-weight:500}
+.empty{display:none;padding:40px 0;font-size:13.5px;color:#5c574f}
+@media (max-width:820px){.hero{flex-wrap:wrap}.hero-stats{gap:24px}.day{grid-template-columns:1fr;gap:8px}.d-date{position:static;padding-top:0;display:flex;align-items:baseline;gap:8px}.d-dow{margin-top:0}}
+.sitefoot{border-top:1px solid #cfc8b4;margin-top:8px}
+.sitefoot .wrap{padding-top:18px;padding-bottom:26px;display:flex;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.sitefoot p{margin:0;font-family:'DM Sans',sans-serif;font-size:12px;line-height:1.55;color:#6f685f}
+.sitefoot .sf-l{flex:1 1 420px;min-width:0}
+.sitefoot .sf-r{white-space:nowrap}
+
+/* ===== SPRING tab (Dec 13, item #15) ===== */
+.sp-note{margin:18px 0 0;padding:12px 16px;border:1px solid #e6d3a1;background:#fbf3df;border-radius:8px;font-size:13.5px;line-height:1.5;color:#15161a;max-width:960px}
+.sp-note b{color:#7a5c0e}
+.sp-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;margin-top:22px;align-items:start}
+.grp{margin-bottom:22px}
+.grp-h{display:flex;align-items:baseline;gap:10px;padding-bottom:8px;border-bottom:1px solid #cfc8b4;margin-bottom:10px}
+.grp-h b{font-size:15px;font-weight:700}
+.grp-h span{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5c574f}
+.pls{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.pl{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;padding:7px 10px 7px 7px;background:#fcfaf6;border:1px solid #e0dccd;border-radius:8px}
+.pl.nri{background:transparent;border-style:dashed;border-color:#b4ae9b}
+.pl .ishot{width:30px;height:38px}
+.pl-n{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pl-m{font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#6f685f;margin-top:2px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tg{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;white-space:nowrap}
+.tg.nri{border:1px dashed #b4ae9b;color:#5c574f}
+.tg.top{background:#fbe9dd;border:1px solid #e9b9a3;color:#9a3818}
+.pl-st{display:none;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:1px 6px;border-radius:999px;background:#efeae0;border:1px solid #cfc8b4;color:#5c574f}
+.side{display:grid;gap:16px}
+.box{background:#fcfaf6;border:1px solid #cfc8b4;border-radius:10px;padding:14px 16px 16px}
+.box-h{font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#6f685f}
+.box-t{font-size:16px;font-weight:700;margin:5px 0 10px}
+.bt{padding:9px 0;border-top:1px solid #e0dccd}
+.bt:first-of-type{border-top:none}
+.bt-h{font-size:13.5px;font-weight:700}
+.bt-c{font-size:12.5px;color:#5c574f;margin-top:3px;line-height:1.5}
+.kd{display:grid;grid-template-columns:62px 1fr;gap:8px;padding:6px 0;border-top:1px solid #e0dccd;font-size:13px}
+.kd:first-of-type{border-top:none}
+.kd .mono{font-weight:700;font-size:12px}
+.legend{font-size:12px;color:#6f685f;margin-top:4px}
+@media (max-width:980px){.sp-grid{grid-template-columns:1fr}}
+.ishot{position:relative;border-radius:5px;overflow:hidden;background:#efeae0;border:1px solid #cfc8b4;display:grid;place-items:center;flex-shrink:0}
+.ishot b{font-size:10px;font-weight:700;color:#6f685f}
+.ishot::after{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:#002D62}
+</style></head><body>
+<input class="st-r" type="radio" name="st" id="st-in" checked aria-label="No lockout"><input class="st-r" type="radio" name="st" id="st-off" aria-label="Locked out">
+
+<div class="appbar"><div class="wrap">
+<div class="mark"><img src="assets/logo-wordmark-light.png" alt="Scorebook"></div>
+<nav class="gnav"><a href="Home.html">Home</a><a href="index.html">Games</a><a href="Teams.html" aria-current="page">Teams</a><a href="Standings.html">Standings</a><a href="League Leaders.html">Leaders</a></nav>
+<div class="appbar-r"><span class="iqwrap"><button class="iqbtn" data-iq type="button" aria-label="Ask Baseball IQ" aria-expanded="false"><svg width="19" height="19" viewBox="0 0 24 24" overflow="visible" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#b8421e" stroke-width="2" stroke-linejoin="round"/><path d="M9.8 15.8 L14.2 15.8 L14.2 18 L12 20.2 L9.8 18 Z" fill="none" stroke="#b8421e" stroke-width="1.4" stroke-linejoin="miter"/><path d="M12 22 H22.5" stroke="#b8421e" stroke-width="2" stroke-linecap="round"/></svg></button><div class="iqpanel" data-iq-panel><div class="iqhd"><svg width="14" height="14" viewBox="0 0 24 24" overflow="visible" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#b8421e" stroke-width="2" stroke-linejoin="round"/><path d="M9.8 15.8 L14.2 15.8 L14.2 18 L12 20.2 L9.8 18 Z" fill="none" stroke="#b8421e" stroke-width="1.4" stroke-linejoin="miter"/><path d="M12 22 H22.5" stroke="#b8421e" stroke-width="2" stroke-linecap="round"/></svg><b>Baseball IQ</b><span class="iqscope">Houston Astros · transactions</span></div><div class="iqbd"><input type="text" placeholder="Ask about this page, or anything in baseball…"><div class="iqsug"><button type="button">How did the Astros do against the AL West this year?</button><button type="button">What is the club’s longest winning streak?</button><button type="button">Who leads the team in WAR?</button></div></div></div></span><button class="sbtn" aria-label="Search"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="7.5" r="5.4"/><path d="M11.6 11.6 16 16"/></svg></button><button class="sbtn" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="2.6"/><path d="M9 1.6v2M9 14.4v2M2.8 2.8l1.4 1.4M13.8 13.8l1.4 1.4M1.6 9h2M14.4 9h2M2.8 15.2l1.4-1.4M13.8 4.2l1.4-1.4"/></svg></button></div>
+</div></div>
+
+<div class="wrap">
+
+<div class="mockbar" role="radiogroup" aria-label="Mock lockout state"><b>Mock · lockout</b><label for="st-in">No lockout</label><label for="st-off">Locked out</label></div>
+
+<div class="hero">
+<div class="hero-logo"><img src="assets/mlb/team-logos/117.svg" alt="Houston Astros"></div>
+<div class="hero-id">
+<div class="hero-title"><h1 class="hero-name">Houston Astros</h1><button class="follow-btn" type="button" aria-pressed="false" data-follow>+ Follow</button></div>
+<div class="hero-meta"><span class="eyebrow">American League West</span><span class="dot"></span><span>Daikin Park · Houston, TX</span><span class="dot"></span><span>Est. 1962</span></div>
+</div>
+<!-- Hero stats by SEASON PHASE (league status `phase`), never inferred from roster counts.
+     regular / postseason: Active roster · 40-man · On the IL · Moves (this month).
+     offseason / preseason (World Series → Opening Day): 40-man · Free agency · Moves (since
+     the World Series). Active roster and On the IL are removed: there is no 26-man roster
+     until Opening Day, and the IL is cleared after the season. MOCK numbers. -->
+<!-- Spring hero stats: in camp · non-roster invitees · 40-man (open spots) · first spring game. MOCK numbers. -->
+<div class="hero-stats">
+<div class="hstat"><div class="hstat-l">In camp</div><div class="hstat-v mono">64</div><div class="hstat-sub">players invited</div></div>
+<div class="hstat"><div class="hstat-l">Invitees</div><div class="hstat-v mono">24</div><div class="hstat-sub">non-roster</div></div>
+<div class="hstat"><div class="hstat-l">40-man</div><div class="hstat-v mono">40</div><div class="hstat-sub mono">0 open</div></div>
+<div class="hstat"><div class="hstat-l">First game</div><div class="hstat-v mono">Feb 19</div><div class="hstat-sub">vs WSH · West Palm Beach</div></div>
+</div>
+</div>
+
+<div class="ttabs"><a href="Team Page - Overview v2.html">Overview</a><a href="Team Page - Schedule.html">Schedule</a><a href="Team Page - Transactions.html">Transactions</a><a href="#" aria-current="page">Spring</a></div>
+
+<!-- SPRING tab (Dec 13, item #15). Shown from the first non-roster invitations (January) to
+     Opening Day; hidden in season. Camp roster = 40-man roster + non-roster invitees, grouped by
+     position; invitees dashed. Right column: roster battles (editorial) and camp dates.
+     MOCK — the sample shows a few players per group; invitee names (Whitaker, Ocampo, Pell,
+     Reyna, Lind, Barrow, Halley) are FICTIONAL; counts are illustrative. -->
+<div class="sp-note lk-on"><b>Lockout.</b> Until a new labor deal, only non-roster invitees and minor leaguers can report. Players on the 40-man roster are locked out of camp, and spring games are on hold.</div>
+
+<div class="sp-grid">
+<div>
+<section class="grp"><div class="grp-h"><b>Pitchers</b><span>36 in camp · 13 invitees</span></div><div class="pls"><div class="pl l40"><span class="ishot" aria-hidden="true"><b>HB</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Hunter Brown</a></div><div class="pl-m">RHP · #58<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>CJ</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Cristian Javier</a></div><div class="pl-m">RHP · #53<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>SA</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Spencer Arrighetti</a></div><div class="pl-m">RHP · #41<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>CG</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Colton Gordon</a></div><div class="pl-m">LHP · #54<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>JH</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Josh Hader</a></div><div class="pl-m">LHP · #71<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>BA</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Bryan Abreu</a></div><div class="pl-m">RHP · #52<span class="pl-st">Locked out</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>DW</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Dane Whitaker</a></div><div class="pl-m">RHP<span class="tg nri">Invitee</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>LO</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Luis Ocampo</a></div><div class="pl-m">RHP<span class="tg nri">Invitee</span><span class="tg top">Top-30 prospect</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>GP</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Grant Pell</a></div><div class="pl-m">LHP<span class="tg nri">Invitee</span></div></div></div></div></section>
+<section class="grp"><div class="grp-h"><b>Catchers</b><span>7 in camp · 3 invitees</span></div><div class="pls"><div class="pl l40"><span class="ishot" aria-hidden="true"><b>YD</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Yainer Diaz</a></div><div class="pl-m">C · #21<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>CS</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">César Salazar</a></div><div class="pl-m">C · #18<span class="pl-st">Locked out</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>TR</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Tomás Reyna</a></div><div class="pl-m">C<span class="tg nri">Invitee</span></div></div></div></div></section>
+<section class="grp"><div class="grp-h"><b>Infielders</b><span>12 in camp · 5 invitees</span></div><div class="pls"><div class="pl l40"><span class="ishot" aria-hidden="true"><b>JA</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Jose Altuve</a></div><div class="pl-m">2B · #27<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>JP</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Jeremy Peña</a></div><div class="pl-m">SS · #3<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>CW</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Christian Walker</a></div><div class="pl-m">1B · #8<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>ZD</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Zach Dezenzo</a></div><div class="pl-m">INF · #38<span class="pl-st">Locked out</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>ML</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Mateo Lind</a></div><div class="pl-m">SS<span class="tg nri">Invitee</span><span class="tg top">Top-30 prospect</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>CB</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Cole Barrow</a></div><div class="pl-m">3B<span class="tg nri">Invitee</span></div></div></div></div></section>
+<section class="grp"><div class="grp-h"><b>Outfielders</b><span>9 in camp · 3 invitees</span></div><div class="pls"><div class="pl l40"><span class="ishot" aria-hidden="true"><b>YA</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Yordan Alvarez</a></div><div class="pl-m">DH/LF · #44<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>JM</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Jake Meyers</a></div><div class="pl-m">CF · #6<span class="pl-st">Locked out</span></div></div></div><div class="pl l40"><span class="ishot" aria-hidden="true"><b>CS</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Cam Smith</a></div><div class="pl-m">RF · #11<span class="pl-st">Locked out</span></div></div></div><div class="pl nri"><span class="ishot" aria-hidden="true"><b>DH</b></span><div style="min-width:0"><div class="pl-n"><a href="#" style="color:inherit">Drew Halley</a></div><div class="pl-m">OF<span class="tg nri">Invitee</span></div></div></div></div></section>
+<div class="legend">Showing a sample of each group. Dashed = non-roster invitee (on a minor-league deal, invited to big-league camp).</div>
+</div>
+<aside class="side">
+<div class="box">
+<div class="box-h">Roster battles</div>
+<div class="box-t">Spots up for grabs</div>
+<div class="bt"><div class="bt-h">5th starter</div><div class="bt-c">Spencer Arrighetti · Colton Gordon · Dane Whitaker <span class="tg nri">Invitee</span></div></div>
+<div class="bt"><div class="bt-h">Backup catcher</div><div class="bt-c">César Salazar · Tomás Reyna <span class="tg nri">Invitee</span></div></div>
+<div class="bt"><div class="bt-h">Last bench spot</div><div class="bt-c">Zach Dezenzo · Mateo Lind <span class="tg nri">Invitee</span></div></div>
+</div>
+<div class="box">
+<div class="box-h">Camp dates</div>
+<div class="box-t">West Palm Beach, FL</div>
+<div class="kd"><span class="mono">~Feb 9</span><span>Pitchers &amp; catchers report</span></div>
+<div class="kd"><span class="mono">~Feb 14</span><span>Full squad reports</span></div>
+<div class="kd"><span class="mono">Feb 19</span><span>First spring game</span></div>
+<div class="kd"><span class="mono">Mar 22</span><span>Final spring game</span></div>
+<div class="kd"><span class="mono">Mar 25</span><span>Opening Day</span></div>
+<div class="legend lk-on" style="margin-top:8px">These dates hold only if a deal is reached in time.</div>
+</div>
+</aside>
+</div>
+</div>
+
+<!-- SITE FOOTER: on every page; mirrors window.SiteFooter in shared.jsx. Keep in step. -->
+<footer class="sitefoot" role="contentinfo"><div class="wrap"><div class="sf-l"><p>Data © 2026 MLB Advanced Media, L.P. Not affiliated with or endorsed by Major League Baseball or MLB Advanced Media.</p><p>Team names, logos and player images are trademarks of their respective owners.</p></div><p class="sf-r">© 2026 Scorebook</p></div></footer>
+
+<div class="navbd" id="navbd" hidden></div>
+<aside class="navdr" id="navdr" hidden aria-label="Navigation">
+<div class="navdr-hd"><div class="eyebrow">Go to</div><button class="navdr-x" id="navx" aria-label="Close navigation">✕</button></div>
+<nav class="navdr-list"><a href="Home.html"><i></i>Home</a><a href="index.html"><i></i>Games</a><a href="Teams.html"><i></i>Teams</a><a href="Standings.html"><i></i>Standings</a><a href="League Leaders.html"><i></i>Leaders</a><a href="#"><i></i>Settings</a></nav>
+</aside>
+<script>
+(function(){var bd=document.getElementById('navbd'),dr=document.getElementById('navdr');
+function close(){document.body.classList.remove('nav-open');setTimeout(function(){bd.hidden=true;dr.hidden=true},240);}
+document.getElementById('navx').addEventListener('click',close);
+bd.addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});})();
+/* Type filter. Filtering hides ROWS, then hides any day (and the deadline marker) left with
+   nothing under it — a dangling date with no moves under it reads as a data error. */
+(function(){var seg=document.getElementById('tseg');if(!seg)return;
+seg.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+[].forEach.call(seg.children,function(x){x.classList.toggle('on',x===b)});
+var t=b.dataset.t,any=false;
+document.querySelectorAll('#led .tx').forEach(function(r){r.hidden=t!=='all'&&r.dataset.t!==t});
+document.querySelectorAll('#led .day').forEach(function(d){var vis=[].some.call(d.querySelectorAll('.tx'),function(r){return !r.hidden});d.hidden=!vis;if(vis)any=true});
+document.querySelectorAll('#led .marker').forEach(function(m){m.hidden=t!=='all'});
+document.getElementById('empty').style.display=any?'none':'block';});})();
+</script>
+<script>
+/* Follow control — the gesture that populates Home's Following section. Device-local
+   for now; an account record later. Followed state swaps the label to "Unfollow" on
+   hover so the destructive action is never a surprise click. */
+document.querySelectorAll('[data-follow]').forEach(function(b){
+  function paint(){var on=b.getAttribute('aria-pressed')==='true';b.textContent=on?(b.dataset.hov==='1'?'Unfollow':'Following'):'+ Follow';}
+  b.addEventListener('click',function(){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');paint();});
+  b.addEventListener('mouseenter',function(){b.dataset.hov='1';paint();});
+  b.addEventListener('mouseleave',function(){b.dataset.hov='0';paint();});
+});
+</script>
+<script>
+/* Baseball IQ — the global ask. Mirrors window.BaseballIQButton in shared.jsx; these three
+   team pages are hand-built static HTML, so the control is reproduced here. Keep in step. */
+(function(){var b=document.querySelector('[data-iq]'),p=document.querySelector('[data-iq-panel]');if(!b||!p)return;
+function set(o){p.setAttribute('data-open',o?'1':'0');b.setAttribute('aria-expanded',o?'true':'false');if(o){var i=p.querySelector('input');i&&i.focus();}}
+b.addEventListener('click',function(e){e.stopPropagation();set(p.getAttribute('data-open')!=='1');});
+/* idle → thinking → answered, mirroring the atom. Canned answer is MOCK. */
+var bd=p.querySelector('.iqbd'),sug=p.querySelector('.iqsug'),inp=p.querySelector('input');
+var DIA='<svg width="16" height="16" viewBox="0 0 24 24" overflow="visible" aria-hidden="true"><path d="M12 2 L22 12 L12 22 L2 12 Z" fill="none" stroke="#b8421e" stroke-width="2" stroke-linejoin="round"/><path d="M9.8 15.8 L14.2 15.8 L14.2 18 L12 20.2 L9.8 18 Z" fill="none" stroke="#b8421e" stroke-width="1.4" stroke-linejoin="miter"/><path d="M12 22 H22.5" stroke="#b8421e" stroke-width="2" stroke-linecap="round"/></svg>';
+function ask(t){inp.value=t;sug.style.display='none';var old=bd.querySelector('.iqthink,.iqans');if(old)old.remove();
+  var th=document.createElement('div');th.className='iqthink';th.innerHTML=DIA+'<span>Reading the record…</span>';bd.appendChild(th);
+  setTimeout(function(){th.remove();var a=document.createElement('div');a.className='iqans';
+    a.innerHTML='<span class="n">26</span><span class="u">games</span><p>Sample answer — the generator supplies the real one. A headline number, a short plain-language read, and the scope it was answered under.</p>';
+    bd.appendChild(a);},1400);}
+Array.prototype.forEach.call(p.querySelectorAll('.iqsug button'),function(q){q.addEventListener('click',function(){ask(q.textContent);});});
+inp.addEventListener('keydown',function(e){if(e.key==='Enter'&&inp.value.trim())ask(inp.value);});
+inp.addEventListener('input',function(){if(!inp.value){sug.style.display='';var o=bd.querySelector('.iqthink,.iqans');if(o)o.remove();}});
+document.addEventListener('mousedown',function(e){if(!p.contains(e.target)&&!b.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false);});
+})();
+</script>
+</body></html>
