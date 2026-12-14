@@ -20,6 +20,7 @@ const CHIP: Record<TransactionDto["type"], string> = {
   injury: "Injury", // never requested on Home
   assignment: "Minors", // player endpoint only
   draft: "Draft", // player endpoint only
+  away: "Away list", // follow-alert event / since only
 };
 
 // Nothing under the filter (§6).

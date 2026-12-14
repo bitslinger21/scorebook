@@ -75,6 +75,7 @@ const TAG: Record<TransactionDto['type'], { label: string; cls: string }> = {
   // not in the team endpoint's defaults (player endpoint types)
   assignment: { label: 'Minors', cls: 'roster' },
   draft: { label: 'Draft', cls: 'roster' },
+  away: { label: 'Away list', cls: 'roster' }, // follow-alert event / since only
 };
 
 // ── rows ─────────────────────────────────────────────────────────────────────
