@@ -1,0 +1,1614 @@
+{
+  "_about": "Trimmed MLB Stats API responses saved Dec 14, 2026 (PROMPT_api_spring.md §1): nonRosterInvitees season=2025 for Houston (117) and the Dodgers (119); Toronto (141) 40Man now, nonRosterInvitees season=2027, springVenue, spring schedule 2027.",
+  "nri2025": {
+    "117": [
+      {
+        "person": {
+          "id": 676345,
+          "fullName": "Aaron Brown"
+        },
+        "jerseyNumber": "65",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 813844,
+          "fullName": "Will Bush"
+        },
+        "jerseyNumber": "91",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 800067,
+          "fullName": "Jose Fleury"
+        },
+        "jerseyNumber": "88",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 668877,
+          "fullName": "Ray Gaither"
+        },
+        "jerseyNumber": "91",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 680810,
+          "fullName": "Quincy Hamilton"
+        },
+        "jerseyNumber": "82",
+        "position": {
+          "abbreviation": "CF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 621529,
+          "fullName": "Joe Hudson"
+        },
+        "jerseyNumber": "31",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 681526,
+          "fullName": "Bryan Lavastida"
+        },
+        "jerseyNumber": "80",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 657248,
+          "fullName": "Glenn Otto Jr."
+        },
+        "jerseyNumber": "38",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 682692,
+          "fullName": "Miguel Palma"
+        },
+        "jerseyNumber": "81",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 805672,
+          "fullName": "Collin Price"
+        },
+        "jerseyNumber": "83",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 690474,
+          "fullName": "Tommy Sacco Jr."
+        },
+        "jerseyNumber": "87",
+        "position": {
+          "abbreviation": "SS"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 691012,
+          "fullName": "Alex Santos II"
+        },
+        "jerseyNumber": "90",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 685377,
+          "fullName": "Misael Tamarez"
+        },
+        "jerseyNumber": "79",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 699044,
+          "fullName": "Miguel Ullola"
+        },
+        "jerseyNumber": "78",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 676620,
+          "fullName": "Blake Weiman"
+        },
+        "jerseyNumber": "70",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      }
+    ],
+    "119": [
+      {
+        "person": {
+          "id": 623520,
+          "fullName": "David Bote"
+        },
+        "jerseyNumber": "12",
+        "position": {
+          "abbreviation": "3B"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 672277,
+          "fullName": "Sam Carlson"
+        },
+        "jerseyNumber": "90",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 800543,
+          "fullName": "Josue De Paula"
+        },
+        "jerseyNumber": "95",
+        "position": {
+          "abbreviation": "RF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 701328,
+          "fullName": "Jackson Ferris"
+        },
+        "jerseyNumber": "93",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 606149,
+          "fullName": "Giovanny Gallegos"
+        },
+        "jerseyNumber": "65",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 702789,
+          "fullName": "Austin Gauthier"
+        },
+        "jerseyNumber": "82",
+        "position": {
+          "abbreviation": "SS"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 669796,
+          "fullName": "Jose E. Hernandez"
+        },
+        "jerseyNumber": "52",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 682210,
+          "fullName": "Kody Hoese"
+        },
+        "jerseyNumber": "47",
+        "position": {
+          "abbreviation": "3B"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 814307,
+          "fullName": "Zyhir Hope"
+        },
+        "jerseyNumber": "94",
+        "position": {
+          "abbreviation": "CF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 680691,
+          "fullName": "Justin Jarvis"
+        },
+        "jerseyNumber": "89",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 689042,
+          "fullName": "Jared Karros"
+        },
+        "jerseyNumber": "58",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 674976,
+          "fullName": "Griffin Lockwood-Powell"
+        },
+        "jerseyNumber": "92",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 608360,
+          "fullName": "Chris Okey"
+        },
+        "jerseyNumber": "46",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 692064,
+          "fullName": "José Rodríguez"
+        },
+        "jerseyNumber": "97",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 669899,
+          "fullName": "Ryan Ward"
+        },
+        "jerseyNumber": "56",
+        "position": {
+          "abbreviation": "LF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      }
+    ]
+  },
+  "toronto": {
+    "forty": [
+      {
+        "person": {
+          "id": 680718,
+          "fullName": "Addison Barger"
+        },
+        "jerseyNumber": "47",
+        "position": {
+          "abbreviation": "RF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 670970,
+          "fullName": "Adrian Morejon"
+        },
+        "jerseyNumber": "50",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 672386,
+          "fullName": "Alejandro Kirk"
+        },
+        "jerseyNumber": "30",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 665926,
+          "fullName": "Andrés Giménez"
+        },
+        "jerseyNumber": "0",
+        "position": {
+          "abbreviation": "SS"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 623993,
+          "fullName": "Anthony Santander"
+        },
+        "jerseyNumber": "25",
+        "position": {
+          "abbreviation": "RF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 670102,
+          "fullName": "Bowden Francis"
+        },
+        "jerseyNumber": "44",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 678218,
+          "fullName": "Brandon Valenzuela"
+        },
+        "jerseyNumber": "16",
+        "position": {
+          "abbreviation": "C"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 680755,
+          "fullName": "Braydon Fisher"
+        },
+        "jerseyNumber": "63",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 663893,
+          "fullName": "Brendon Little"
+        },
+        "jerseyNumber": "54",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 703520,
+          "fullName": "Brett Bateman"
+        },
+        "jerseyNumber": "5",
+        "position": {
+          "abbreviation": "CF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 693313,
+          "fullName": "Carson Seymour"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 689149,
+          "fullName": "Chad Dallas"
+        },
+        "jerseyNumber": "37",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 807727,
+          "fullName": "Charles McAdoo"
+        },
+        "jerseyNumber": "21",
+        "position": {
+          "abbreviation": "2B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 664074,
+          "fullName": "Cody Ponce"
+        },
+        "jerseyNumber": "66",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 806413,
+          "fullName": "Daniel Guerra"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 656302,
+          "fullName": "Dylan Cease"
+        },
+        "jerseyNumber": "84",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 676391,
+          "fullName": "Ernie Clement"
+        },
+        "jerseyNumber": "22",
+        "position": {
+          "abbreviation": "2B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 814005,
+          "fullName": "Jake Bloss"
+        },
+        "jerseyNumber": "28",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 665862,
+          "fullName": "Jazz Chisholm Jr."
+        },
+        "jerseyNumber": "3",
+        "position": {
+          "abbreviation": "2B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 804619,
+          "fullName": "John Klein"
+        },
+        "jerseyNumber": "65",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 682729,
+          "fullName": "Jonatan Clase"
+        },
+        "jerseyNumber": "8",
+        "position": {
+          "abbreviation": "LF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 621244,
+          "fullName": "José Berríos"
+        },
+        "jerseyNumber": "17",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 692064,
+          "fullName": "José Rodríguez"
+        },
+        "jerseyNumber": "64",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 667755,
+          "fullName": "José Soriano"
+        },
+        "jerseyNumber": "40",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 669701,
+          "fullName": "Josh Smith"
+        },
+        "jerseyNumber": "9",
+        "position": {
+          "abbreviation": "2B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 838343,
+          "fullName": "Kaima Taira"
+        },
+        "jerseyNumber": "61",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 672960,
+          "fullName": "Kazuma Okamoto"
+        },
+        "jerseyNumber": "7",
+        "position": {
+          "abbreviation": "3B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 686973,
+          "fullName": "Louis Varland"
+        },
+        "jerseyNumber": "77",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 689254,
+          "fullName": "Mason Fluharty"
+        },
+        "jerseyNumber": "68",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 664770,
+          "fullName": "Nathan Lukes"
+        },
+        "jerseyNumber": "38",
+        "position": {
+          "abbreviation": "RF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 804526,
+          "fullName": "Nolan Perry"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 702302,
+          "fullName": "RJ Schreck"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "LF"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 694357,
+          "fullName": "Ricky Tiedemann"
+        },
+        "jerseyNumber": "33",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 815873,
+          "fullName": "Sean Keys"
+        },
+        "jerseyNumber": "20",
+        "position": {
+          "abbreviation": "DH"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 681293,
+          "fullName": "Spencer Arrighetti"
+        },
+        "jerseyNumber": "45",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 693686,
+          "fullName": "Spencer Miles"
+        },
+        "jerseyNumber": "62",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 702056,
+          "fullName": "Trey Yesavage"
+        },
+        "jerseyNumber": "39",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 643511,
+          "fullName": "Tyler Rogers"
+        },
+        "jerseyNumber": "71",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 665489,
+          "fullName": "Vladimir Guerrero Jr."
+        },
+        "jerseyNumber": "27",
+        "position": {
+          "abbreviation": "1B"
+        },
+        "status": {
+          "code": "A"
+        }
+      },
+      {
+        "person": {
+          "id": 682818,
+          "fullName": "Yohendrick Piñango"
+        },
+        "jerseyNumber": "24",
+        "position": {
+          "abbreviation": "LF"
+        },
+        "status": {
+          "code": "A"
+        }
+      }
+    ],
+    "nri2027": [
+      {
+        "person": {
+          "id": 692478,
+          "fullName": "Victor Arias"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "LF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 681751,
+          "fullName": "Lazaro Estrada"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 657675,
+          "fullName": "Rudy Martin Jr."
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "RF"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      },
+      {
+        "person": {
+          "id": 695776,
+          "fullName": "Josh Stephan"
+        },
+        "jerseyNumber": "",
+        "position": {
+          "abbreviation": "P"
+        },
+        "status": {
+          "code": "NRI"
+        }
+      }
+    ],
+    "venue": {
+      "teams": [
+        {
+          "springVenue": {
+            "name": "TD Ballpark",
+            "location": {
+              "city": "Dunedin",
+              "stateAbbrev": "FL"
+            }
+          }
+        }
+      ]
+    },
+    "spring2027": {
+      "dates": [
+        {
+          "date": "2027-02-19",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 134,
+                    "name": "Pittsburgh Pirates"
+                  }
+                }
+              }
+            },
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 147,
+                    "name": "New York Yankees"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-20",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 143,
+                    "name": "Philadelphia Phillies"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-21",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 116,
+                    "name": "Detroit Tigers"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-22",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 134,
+                    "name": "Pittsburgh Pirates"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-23",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 110,
+                    "name": "Baltimore Orioles"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-24",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 142,
+                    "name": "Minnesota Twins"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-26",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 116,
+                    "name": "Detroit Tigers"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-27",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 147,
+                    "name": "New York Yankees"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-02-28",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 144,
+                    "name": "Atlanta Braves"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-01",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 134,
+                    "name": "Pittsburgh Pirates"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-02",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 147,
+                    "name": "New York Yankees"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-03",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 139,
+                    "name": "Tampa Bay Rays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-04",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 134,
+                    "name": "Pittsburgh Pirates"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-05",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 116,
+                    "name": "Detroit Tigers"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-06",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 143,
+                    "name": "Philadelphia Phillies"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-07",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 111,
+                    "name": "Boston Red Sox"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-09",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 142,
+                    "name": "Minnesota Twins"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-10",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 110,
+                    "name": "Baltimore Orioles"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-11",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 134,
+                    "name": "Pittsburgh Pirates"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-12",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 147,
+                    "name": "New York Yankees"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-13",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 116,
+                    "name": "Detroit Tigers"
+                  }
+                }
+              }
+            },
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 143,
+                    "name": "Philadelphia Phillies"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-14",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 111,
+                    "name": "Boston Red Sox"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-16",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 143,
+                    "name": "Philadelphia Phillies"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-17",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 116,
+                    "name": "Detroit Tigers"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-18",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 110,
+                    "name": "Baltimore Orioles"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-19",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 144,
+                    "name": "Atlanta Braves"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-20",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 139,
+                    "name": "Tampa Bay Rays"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        {
+          "date": "2027-03-21",
+          "games": [
+            {
+              "teams": {
+                "away": {
+                  "team": {
+                    "id": 143,
+                    "name": "Philadelphia Phillies"
+                  }
+                },
+                "home": {
+                  "team": {
+                    "id": 141,
+                    "name": "Toronto Blue Jays"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -993,6 +993,25 @@ export interface BatterOverviewTodayDtoLastGame {
 /**
  * 
  * @export
+ * @interface BattleCandidateDto
+ */
+export interface BattleCandidateDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof BattleCandidateDto
+     */
+    'mlbId'?: number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof BattleCandidateDto
+     */
+    'name': string;
+}
+/**
+ * 
+ * @export
  * @interface BenchPlayerDto
  */
 export interface BenchPlayerDto {
@@ -1198,6 +1217,339 @@ export const CalendarStatus = {
 export type CalendarStatus = typeof CalendarStatus[keyof typeof CalendarStatus];
 
 
+/**
+ * 
+ * @export
+ * @interface CampBattleDto
+ */
+export interface CampBattleDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampBattleDto
+     */
+    'id': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampBattleDto
+     */
+    'title': string;
+    /**
+     * 
+     * @type {Array<BattleCandidateDto>}
+     * @memberof CampBattleDto
+     */
+    'candidates': Array<BattleCandidateDto>;
+}
+/**
+ * 
+ * @export
+ * @interface CampCountsDto
+ */
+export interface CampCountsDto {
+    /**
+     * 40-man players plus invitees
+     * @type {number}
+     * @memberof CampCountsDto
+     */
+    'inCamp': number;
+    /**
+     * 
+     * @type {number}
+     * @memberof CampCountsDto
+     */
+    'invitees': number;
+    /**
+     * the 40-man (60-day IL players don\'t count)
+     * @type {number}
+     * @memberof CampCountsDto
+     */
+    'fortyMan': number;
+    /**
+     * 40 − fortyMan
+     * @type {number}
+     * @memberof CampCountsDto
+     */
+    'fortyManOpen': number;
+}
+/**
+ * 
+ * @export
+ * @interface CampDateDto
+ */
+export interface CampDateDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDateDto
+     */
+    'date': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDateDto
+     */
+    'label': string;
+    /**
+     * editorial report dates
+     * @type {boolean}
+     * @memberof CampDateDto
+     */
+    'approximate': boolean;
+}
+/**
+ * 
+ * @export
+ * @interface CampDto
+ */
+export interface CampDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof CampDto
+     */
+    'season': number;
+    /**
+     * 
+     * @type {CampDtoSite}
+     * @memberof CampDto
+     */
+    'site': CampDtoSite | null;
+    /**
+     * 
+     * @type {CampCountsDto}
+     * @memberof CampDto
+     */
+    'counts': CampCountsDto;
+    /**
+     * 
+     * @type {Array<CampGroupDto>}
+     * @memberof CampDto
+     */
+    'groups': Array<CampGroupDto>;
+    /**
+     * report dates (editorial, approximate), first and last spring game, Opening Day; oldest first
+     * @type {Array<CampDateDto>}
+     * @memberof CampDto
+     */
+    'dates': Array<CampDateDto>;
+    /**
+     * 
+     * @type {Array<CampBattleDto>}
+     * @memberof CampDto
+     */
+    'battles': Array<CampBattleDto>;
+    /**
+     * 
+     * @type {CampDtoFirstGame}
+     * @memberof CampDto
+     */
+    'firstGame': CampDtoFirstGame | null;
+}
+/**
+ * the first spring game; null until the spring schedule is out
+ * @export
+ * @interface CampDtoFirstGame
+ */
+export interface CampDtoFirstGame {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDtoFirstGame
+     */
+    'date': string;
+    /**
+     * MLB team id; null for a club outside MLB\'s list (e.g. a college)
+     * @type {number}
+     * @memberof CampDtoFirstGame
+     */
+    'opponentId': number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDtoFirstGame
+     */
+    'opponentName': string;
+    /**
+     * true when this club is the home team
+     * @type {boolean}
+     * @memberof CampDtoFirstGame
+     */
+    'home': boolean;
+}
+/**
+ * 
+ * @export
+ * @interface CampDtoSite
+ */
+export interface CampDtoSite {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDtoSite
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampDtoSite
+     */
+    'city': string;
+}
+/**
+ * 
+ * @export
+ * @interface CampFirstGameDto
+ */
+export interface CampFirstGameDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampFirstGameDto
+     */
+    'date': string;
+    /**
+     * MLB team id; null for a club outside MLB\'s list (e.g. a college)
+     * @type {number}
+     * @memberof CampFirstGameDto
+     */
+    'opponentId': number | null;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampFirstGameDto
+     */
+    'opponentName': string;
+    /**
+     * true when this club is the home team
+     * @type {boolean}
+     * @memberof CampFirstGameDto
+     */
+    'home': boolean;
+}
+/**
+ * 
+ * @export
+ * @interface CampGroupDto
+ */
+export interface CampGroupDto {
+    /**
+     * 
+     * @type {CampGroupKey}
+     * @memberof CampGroupDto
+     */
+    'key': CampGroupKey;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampGroupDto
+     */
+    'label': string;
+    /**
+     * 40-man first (by number), then invitees (by name)
+     * @type {Array<CampPlayerDto>}
+     * @memberof CampGroupDto
+     */
+    'players': Array<CampPlayerDto>;
+}
+/**
+ * 
+ * @export
+ * @enum {string}
+ */
+
+export const CampGroupKey = {
+    P: 'P',
+    C: 'C',
+    If: 'IF',
+    Of: 'OF'
+} as const;
+
+export type CampGroupKey = typeof CampGroupKey[keyof typeof CampGroupKey];
+
+
+/**
+ * 
+ * @export
+ * @interface CampPlayerDto
+ */
+export interface CampPlayerDto {
+    /**
+     * 
+     * @type {number}
+     * @memberof CampPlayerDto
+     */
+    'mlbId': number;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampPlayerDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampPlayerDto
+     */
+    'pos': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampPlayerDto
+     */
+    'number': string | null;
+    /**
+     * non-roster invitee
+     * @type {boolean}
+     * @memberof CampPlayerDto
+     */
+    'invitee': boolean;
+    /**
+     * always null: MLB\'s Stats API has no prospect rankings
+     * @type {number}
+     * @memberof CampPlayerDto
+     */
+    'prospectRank': number | null;
+}
+/**
+ * 
+ * @export
+ * @interface CampReportDatesDto
+ */
+export interface CampReportDatesDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampReportDatesDto
+     */
+    'pitchersCatchers'?: string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampReportDatesDto
+     */
+    'fullSquad'?: string;
+}
+/**
+ * 
+ * @export
+ * @interface CampSiteDto
+ */
+export interface CampSiteDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof CampSiteDto
+     */
+    'name': string;
+    /**
+     * 
+     * @type {string}
+     * @memberof CampSiteDto
+     */
+    'city': string;
+}
 /**
  * 
  * @export
@@ -7133,6 +7485,25 @@ export interface UpdateLockoutDto {
 /**
  * 
  * @export
+ * @interface UpsertBattleDto
+ */
+export interface UpsertBattleDto {
+    /**
+     * 
+     * @type {string}
+     * @memberof UpsertBattleDto
+     */
+    'title': string;
+    /**
+     * 
+     * @type {Array<BattleCandidateDto>}
+     * @memberof UpsertBattleDto
+     */
+    'candidates': Array<BattleCandidateDto>;
+}
+/**
+ * 
+ * @export
  * @interface UpsertCalendarEntryDto
  */
 export interface UpsertCalendarEntryDto {
@@ -11078,6 +11449,203 @@ export const TeamsApiAxiosParamCreator = function (configuration?: Configuration
     return {
         /**
          * 
+         * @summary Admin: remove a roster battle.
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campDeleteBattle: async (teamId: number, id: string, xAdminKey: string, season?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('campDeleteBattle', 'teamId', teamId)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('campDeleteBattle', 'id', id)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('campDeleteBattle', 'xAdminKey', xAdminKey)
+            const localVarPath = `/team/{teamId}/camp/battles/{id}`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'DELETE', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (season !== undefined) {
+                localVarQueryParameter['season'] = season;
+            }
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary A club\'s spring training camp: the 40-man and non-roster invitees by position, counts, spring site, key dates and editorial roster battles. Available from Jan 1 (or the club\'s first invitee) through Opening Day, 404 otherwise. Cached 1 h.
+         * @param {number} teamId 
+         * @param {string} [season] default: the coming spring
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campGet: async (teamId: number, season?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('campGet', 'teamId', teamId)
+            const localVarPath = `/team/{teamId}/camp`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'GET', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (season !== undefined) {
+                localVarQueryParameter['season'] = season;
+            }
+
+
+    
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: set the report dates (shown as approximate).
+         * @param {number} teamId 
+         * @param {string} xAdminKey 
+         * @param {CampReportDatesDto} campReportDatesDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campSetReportDates: async (teamId: number, xAdminKey: string, campReportDatesDto: CampReportDatesDto, season?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('campSetReportDates', 'teamId', teamId)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('campSetReportDates', 'xAdminKey', xAdminKey)
+            // verify required parameter 'campReportDatesDto' is not null or undefined
+            assertParamExists('campSetReportDates', 'campReportDatesDto', campReportDatesDto)
+            const localVarPath = `/team/{teamId}/camp/report-dates`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (season !== undefined) {
+                localVarQueryParameter['season'] = season;
+            }
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(campReportDatesDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a roster battle (≤ 4 per club, ≤ 4 candidates).
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertBattleDto} upsertBattleDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campUpsertBattle: async (teamId: number, id: string, xAdminKey: string, upsertBattleDto: UpsertBattleDto, season?: string, options: AxiosRequestConfig = {}): Promise<RequestArgs> => {
+            // verify required parameter 'teamId' is not null or undefined
+            assertParamExists('campUpsertBattle', 'teamId', teamId)
+            // verify required parameter 'id' is not null or undefined
+            assertParamExists('campUpsertBattle', 'id', id)
+            // verify required parameter 'xAdminKey' is not null or undefined
+            assertParamExists('campUpsertBattle', 'xAdminKey', xAdminKey)
+            // verify required parameter 'upsertBattleDto' is not null or undefined
+            assertParamExists('campUpsertBattle', 'upsertBattleDto', upsertBattleDto)
+            const localVarPath = `/team/{teamId}/camp/battles/{id}`
+                .replace(`{${"teamId"}}`, encodeURIComponent(String(teamId)))
+                .replace(`{${"id"}}`, encodeURIComponent(String(id)));
+            // use dummy base URL string because the URL constructor only accepts absolute URLs.
+            const localVarUrlObj = new URL(localVarPath, DUMMY_BASE_URL);
+            let baseOptions;
+            if (configuration) {
+                baseOptions = configuration.baseOptions;
+            }
+
+            const localVarRequestOptions = { method: 'PUT', ...baseOptions, ...options};
+            const localVarHeaderParameter = {} as any;
+            const localVarQueryParameter = {} as any;
+
+            if (season !== undefined) {
+                localVarQueryParameter['season'] = season;
+            }
+
+            if (xAdminKey != null) {
+                localVarHeaderParameter['x-admin-key'] = String(xAdminKey);
+            }
+
+
+    
+            localVarHeaderParameter['Content-Type'] = 'application/json';
+
+            setSearchParams(localVarUrlObj, localVarQueryParameter);
+            let headersFromBaseOptions = baseOptions && baseOptions.headers ? baseOptions.headers : {};
+            localVarRequestOptions.headers = {...localVarHeaderParameter, ...headersFromBaseOptions, ...options.headers};
+            localVarRequestOptions.data = serializeDataIfNeeded(upsertBattleDto, localVarRequestOptions, configuration)
+
+            return {
+                url: toPathString(localVarUrlObj),
+                options: localVarRequestOptions,
+            };
+        },
+        /**
+         * 
          * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
@@ -11231,6 +11799,61 @@ export const TeamsApiFp = function(configuration?: Configuration) {
     return {
         /**
          * 
+         * @summary Admin: remove a roster battle.
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async campDeleteBattle(teamId: number, id: string, xAdminKey: string, season?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CampBattleDto>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.campDeleteBattle(teamId, id, xAdminKey, season, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary A club\'s spring training camp: the 40-man and non-roster invitees by position, counts, spring site, key dates and editorial roster battles. Available from Jan 1 (or the club\'s first invitee) through Opening Day, 404 otherwise. Cached 1 h.
+         * @param {number} teamId 
+         * @param {string} [season] default: the coming spring
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async campGet(teamId: number, season?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CampDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.campGet(teamId, season, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: set the report dates (shown as approximate).
+         * @param {number} teamId 
+         * @param {string} xAdminKey 
+         * @param {CampReportDatesDto} campReportDatesDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async campSetReportDates(teamId: number, xAdminKey: string, campReportDatesDto: CampReportDatesDto, season?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<CampReportDatesDto>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.campSetReportDates(teamId, xAdminKey, campReportDatesDto, season, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a roster battle (≤ 4 per club, ≤ 4 candidates).
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertBattleDto} upsertBattleDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        async campUpsertBattle(teamId: number, id: string, xAdminKey: string, upsertBattleDto: UpsertBattleDto, season?: string, options?: AxiosRequestConfig): Promise<(axios?: AxiosInstance, basePath?: string) => AxiosPromise<Array<CampBattleDto>>> {
+            const localVarAxiosArgs = await localVarAxiosParamCreator.campUpsertBattle(teamId, id, xAdminKey, upsertBattleDto, season, options);
+            return createRequestFunction(localVarAxiosArgs, globalAxios, BASE_PATH, configuration);
+        },
+        /**
+         * 
          * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
@@ -11284,6 +11907,57 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
     return {
         /**
          * 
+         * @summary Admin: remove a roster battle.
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campDeleteBattle(teamId: number, id: string, xAdminKey: string, season?: string, options?: any): AxiosPromise<Array<CampBattleDto>> {
+            return localVarFp.campDeleteBattle(teamId, id, xAdminKey, season, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary A club\'s spring training camp: the 40-man and non-roster invitees by position, counts, spring site, key dates and editorial roster battles. Available from Jan 1 (or the club\'s first invitee) through Opening Day, 404 otherwise. Cached 1 h.
+         * @param {number} teamId 
+         * @param {string} [season] default: the coming spring
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campGet(teamId: number, season?: string, options?: any): AxiosPromise<CampDto> {
+            return localVarFp.campGet(teamId, season, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: set the report dates (shown as approximate).
+         * @param {number} teamId 
+         * @param {string} xAdminKey 
+         * @param {CampReportDatesDto} campReportDatesDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campSetReportDates(teamId: number, xAdminKey: string, campReportDatesDto: CampReportDatesDto, season?: string, options?: any): AxiosPromise<CampReportDatesDto> {
+            return localVarFp.campSetReportDates(teamId, xAdminKey, campReportDatesDto, season, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
+         * @summary Admin: add or replace a roster battle (≤ 4 per club, ≤ 4 candidates).
+         * @param {number} teamId 
+         * @param {string} id 
+         * @param {string} xAdminKey 
+         * @param {UpsertBattleDto} upsertBattleDto 
+         * @param {string} [season] 
+         * @param {*} [options] Override http request option.
+         * @throws {RequiredError}
+         */
+        campUpsertBattle(teamId: number, id: string, xAdminKey: string, upsertBattleDto: UpsertBattleDto, season?: string, options?: any): AxiosPromise<Array<CampBattleDto>> {
+            return localVarFp.campUpsertBattle(teamId, id, xAdminKey, upsertBattleDto, season, options).then((request) => request(axios, basePath));
+        },
+        /**
+         * 
          * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.
          * @param {number} teamId 
          * @param {*} [options] Override http request option.
@@ -11331,6 +12005,65 @@ export const TeamsApiFactory = function (configuration?: Configuration, basePath
  * @extends {BaseAPI}
  */
 export class TeamsApi extends BaseAPI {
+    /**
+     * 
+     * @summary Admin: remove a roster battle.
+     * @param {number} teamId 
+     * @param {string} id 
+     * @param {string} xAdminKey 
+     * @param {string} [season] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApi
+     */
+    public campDeleteBattle(teamId: number, id: string, xAdminKey: string, season?: string, options?: AxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).campDeleteBattle(teamId, id, xAdminKey, season, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary A club\'s spring training camp: the 40-man and non-roster invitees by position, counts, spring site, key dates and editorial roster battles. Available from Jan 1 (or the club\'s first invitee) through Opening Day, 404 otherwise. Cached 1 h.
+     * @param {number} teamId 
+     * @param {string} [season] default: the coming spring
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApi
+     */
+    public campGet(teamId: number, season?: string, options?: AxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).campGet(teamId, season, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: set the report dates (shown as approximate).
+     * @param {number} teamId 
+     * @param {string} xAdminKey 
+     * @param {CampReportDatesDto} campReportDatesDto 
+     * @param {string} [season] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApi
+     */
+    public campSetReportDates(teamId: number, xAdminKey: string, campReportDatesDto: CampReportDatesDto, season?: string, options?: AxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).campSetReportDates(teamId, xAdminKey, campReportDatesDto, season, options).then((request) => request(this.axios, this.basePath));
+    }
+
+    /**
+     * 
+     * @summary Admin: add or replace a roster battle (≤ 4 per club, ≤ 4 candidates).
+     * @param {number} teamId 
+     * @param {string} id 
+     * @param {string} xAdminKey 
+     * @param {UpsertBattleDto} upsertBattleDto 
+     * @param {string} [season] 
+     * @param {*} [options] Override http request option.
+     * @throws {RequiredError}
+     * @memberof TeamsApi
+     */
+    public campUpsertBattle(teamId: number, id: string, xAdminKey: string, upsertBattleDto: UpsertBattleDto, season?: string, options?: AxiosRequestConfig) {
+        return TeamsApiFp(this.configuration).campUpsertBattle(teamId, id, xAdminKey, upsertBattleDto, season, options).then((request) => request(this.axios, this.basePath));
+    }
+
     /**
      * 
      * @summary MLB\'s active and 40-man counts for one club. active is null when MLB has no separate active roster (World Series → spring). Cached 5 min.

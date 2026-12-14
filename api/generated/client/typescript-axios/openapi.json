@@ -466,6 +466,227 @@
         ]
       }
     },
+    "/team/{teamId}/camp": {
+      "get": {
+        "operationId": "Camp_get",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "description": "default: the coming spring",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "A club's spring training camp: the 40-man and non-roster invitees by position, counts, spring site, key dates and editorial roster battles. Available from Jan 1 (or the club's first invitee) through Opening Day, 404 otherwise. Cached 1 h.",
+        "tags": [
+          "Teams"
+        ]
+      }
+    },
+    "/team/{teamId}/camp/battles/{id}": {
+      "put": {
+        "operationId": "Camp_upsertBattle",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertBattleDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CampBattleDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: add or replace a roster battle (≤ 4 per club, ≤ 4 candidates).",
+        "tags": [
+          "Teams"
+        ]
+      },
+      "delete": {
+        "operationId": "Camp_deleteBattle",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CampBattleDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: remove a roster battle.",
+        "tags": [
+          "Teams"
+        ]
+      }
+    },
+    "/team/{teamId}/camp/report-dates": {
+      "put": {
+        "operationId": "Camp_setReportDates",
+        "parameters": [
+          {
+            "name": "teamId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "season",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CampReportDatesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CampReportDatesDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: set the report dates (shown as approximate).",
+        "tags": [
+          "Teams"
+        ]
+      }
+    },
     "/boxscore/{providerGameId}": {
       "get": {
         "operationId": "BoxScore_get",
@@ -493,6 +714,446 @@
         },
         "tags": [
           "boxscore"
+        ]
+      }
+    },
+    "/league/status": {
+      "get": {
+        "operationId": "League_getStatus",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/lockout": {
+      "put": {
+        "operationId": "League_setLockout",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLockoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/calendar/{id}": {
+      "put": {
+        "operationId": "League_upsertCalendarEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpsertCalendarEntryDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: add or replace a league calendar entry (Home's Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.",
+        "tags": [
+          "League"
+        ]
+      },
+      "delete": {
+        "operationId": "League_deleteCalendarEntry",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LeagueStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason": {
+      "get": {
+        "operationId": "Offseason_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Home's Off-season section: the season's award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason/hall-of-fame": {
+      "put": {
+        "operationId": "Offseason_setHallOfFame",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/HallOfFameDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: replace the Hall of Fame record.",
+        "tags": [
+          "League"
+        ]
+      },
+      "delete": {
+        "operationId": "Offseason_clearHallOfFame",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: clear the Hall of Fame record.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason/labor-updates": {
+      "post": {
+        "operationId": "Offseason_addLaborUpdate",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddLaborUpdateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: add a labor update (text ≤ 140 chars).",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason/labor-updates/{id}": {
+      "delete": {
+        "operationId": "Offseason_deleteLaborUpdate",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: remove a labor update.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason/pitchers-catchers": {
+      "put": {
+        "operationId": "Offseason_setPitchersCatchers",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetDateDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: set the approximate league-wide pitchers & catchers report date.",
+        "tags": [
+          "League"
+        ]
+      },
+      "delete": {
+        "operationId": "Offseason_clearPitchersCatchers",
+        "parameters": [
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: clear the pitchers & catchers date.",
+        "tags": [
+          "League"
+        ]
+      }
+    },
+    "/league/offseason/awards/{award}/unanimous": {
+      "put": {
+        "operationId": "Offseason_setUnanimous",
+        "parameters": [
+          {
+            "name": "award",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "x-admin-key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetUnanimousDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OffseasonDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Admin: set an award's unanimous flag (MLB's API has no vote totals).",
+        "tags": [
+          "League"
         ]
       }
     },
@@ -1170,446 +1831,6 @@
         ]
       }
     },
-    "/league/status": {
-      "get": {
-        "operationId": "League_getStatus",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeagueStatusDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Season phase, key dates, trade-deadline window, lockout flag and league calendar (cached 5 min). Changes also arrive as the `league:status` socket event on /realtime.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/lockout": {
-      "put": {
-        "operationId": "League_setLockout",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpdateLockoutDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeagueStatusDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: set the lockout flag. Requires the x-admin-key header to match ADMIN_KEY; disabled when ADMIN_KEY is unset.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/calendar/{id}": {
-      "put": {
-        "operationId": "League_upsertCalendarEntry",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/UpsertCalendarEntryDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeagueStatusDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: add or replace a league calendar entry (Home's Key dates; PROMPT_api_offseason.md §6). An id the league already builds (e.g. non-tender-2026) is overridden. Requires x-admin-key.",
-        "tags": [
-          "League"
-        ]
-      },
-      "delete": {
-        "operationId": "League_deleteCalendarEntry",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LeagueStatusDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: remove a stored calendar entry (a built-in entry it overrode comes back). Requires x-admin-key.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason": {
-      "get": {
-        "operationId": "Offseason_get",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Home's Off-season section: the season's award winners and spring dates (MLB), the Hall of Fame vote and labor updates (editorial). Cached 15 min.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason/hall-of-fame": {
-      "put": {
-        "operationId": "Offseason_setHallOfFame",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/HallOfFameDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: replace the Hall of Fame record.",
-        "tags": [
-          "League"
-        ]
-      },
-      "delete": {
-        "operationId": "Offseason_clearHallOfFame",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: clear the Hall of Fame record.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason/labor-updates": {
-      "post": {
-        "operationId": "Offseason_addLaborUpdate",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/AddLaborUpdateDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: add a labor update (text ≤ 140 chars).",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason/labor-updates/{id}": {
-      "delete": {
-        "operationId": "Offseason_deleteLaborUpdate",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: remove a labor update.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason/pitchers-catchers": {
-      "put": {
-        "operationId": "Offseason_setPitchersCatchers",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetDateDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: set the approximate league-wide pitchers & catchers report date.",
-        "tags": [
-          "League"
-        ]
-      },
-      "delete": {
-        "operationId": "Offseason_clearPitchersCatchers",
-        "parameters": [
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: clear the pitchers & catchers date.",
-        "tags": [
-          "League"
-        ]
-      }
-    },
-    "/league/offseason/awards/{award}/unanimous": {
-      "put": {
-        "operationId": "Offseason_setUnanimous",
-        "parameters": [
-          {
-            "name": "award",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "x-admin-key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SetUnanimousDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OffseasonDto"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Admin: set an award's unanimous flag (MLB's API has no vote totals).",
-        "tags": [
-          "League"
-        ]
-      }
-    },
     "/standings": {
       "get": {
         "operationId": "Standings_getStandings",
@@ -2240,7 +2461,7 @@
   "info": {
     "title": "Baseball Realtime API",
     "description": "API for baseball-realtime",
-    "version": "1.0.64",
+    "version": "1.0.66",
     "contact": {}
   },
   "tags": [],
@@ -3429,6 +3650,299 @@
           "fortyMan"
         ]
       },
+      "CampSiteDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "CACTI Park of the Palm Beaches"
+          },
+          "city": {
+            "type": "string",
+            "example": "West Palm Beach, FL"
+          }
+        },
+        "required": [
+          "name",
+          "city"
+        ]
+      },
+      "CampCountsDto": {
+        "type": "object",
+        "properties": {
+          "inCamp": {
+            "type": "number",
+            "description": "40-man players plus invitees"
+          },
+          "invitees": {
+            "type": "number"
+          },
+          "fortyMan": {
+            "type": "number",
+            "description": "the 40-man (60-day IL players don't count)"
+          },
+          "fortyManOpen": {
+            "type": "number",
+            "description": "40 − fortyMan"
+          }
+        },
+        "required": [
+          "inCamp",
+          "invitees",
+          "fortyMan",
+          "fortyManOpen"
+        ]
+      },
+      "CampGroupKey": {
+        "type": "string",
+        "enum": [
+          "P",
+          "C",
+          "IF",
+          "OF"
+        ]
+      },
+      "CampPlayerDto": {
+        "type": "object",
+        "properties": {
+          "mlbId": {
+            "type": "number"
+          },
+          "name": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "string",
+            "example": "RHP"
+          },
+          "number": {
+            "type": "string",
+            "nullable": true
+          },
+          "invitee": {
+            "type": "boolean",
+            "description": "non-roster invitee"
+          },
+          "prospectRank": {
+            "type": "number",
+            "nullable": true,
+            "description": "always null: MLB's Stats API has no prospect rankings"
+          }
+        },
+        "required": [
+          "mlbId",
+          "name",
+          "pos",
+          "number",
+          "invitee",
+          "prospectRank"
+        ]
+      },
+      "CampGroupDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CampGroupKey"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "example": "Pitchers"
+          },
+          "players": {
+            "description": "40-man first (by number), then invitees (by name)",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampPlayerDto"
+            }
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "players"
+        ]
+      },
+      "CampDateDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2027-02-19"
+          },
+          "label": {
+            "type": "string",
+            "example": "First spring game"
+          },
+          "approximate": {
+            "type": "boolean",
+            "description": "editorial report dates"
+          }
+        },
+        "required": [
+          "date",
+          "label",
+          "approximate"
+        ]
+      },
+      "BattleCandidateDto": {
+        "type": "object",
+        "properties": {
+          "mlbId": {
+            "type": "number",
+            "nullable": true
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "CampBattleDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "fifth-starter"
+          },
+          "title": {
+            "type": "string",
+            "example": "Fifth starter"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattleCandidateDto"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "candidates"
+        ]
+      },
+      "CampFirstGameDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2027-02-19"
+          },
+          "opponentId": {
+            "type": "number",
+            "nullable": true,
+            "description": "MLB team id; null for a club outside MLB's list (e.g. a college)"
+          },
+          "opponentName": {
+            "type": "string",
+            "example": "Washington Nationals"
+          },
+          "home": {
+            "type": "boolean",
+            "description": "true when this club is the home team"
+          }
+        },
+        "required": [
+          "date",
+          "opponentId",
+          "opponentName",
+          "home"
+        ]
+      },
+      "CampDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "number",
+            "example": 2027
+          },
+          "site": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CampSiteDto"
+              }
+            ]
+          },
+          "counts": {
+            "$ref": "#/components/schemas/CampCountsDto"
+          },
+          "groups": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampGroupDto"
+            }
+          },
+          "dates": {
+            "description": "report dates (editorial, approximate), first and last spring game, Opening Day; oldest first",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampDateDto"
+            }
+          },
+          "battles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CampBattleDto"
+            }
+          },
+          "firstGame": {
+            "nullable": true,
+            "description": "the first spring game; null until the spring schedule is out",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CampFirstGameDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "season",
+          "site",
+          "counts",
+          "groups",
+          "dates",
+          "battles",
+          "firstGame"
+        ]
+      },
+      "UpsertBattleDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "candidates": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BattleCandidateDto"
+            }
+          }
+        },
+        "required": [
+          "title",
+          "candidates"
+        ]
+      },
+      "CampReportDatesDto": {
+        "type": "object",
+        "properties": {
+          "pitchersCatchers": {
+            "type": "string",
+            "example": "2027-02-09"
+          },
+          "fullSquad": {
+            "type": "string",
+            "example": "2027-02-14"
+          }
+        }
+      },
       "TeamLineScoreDto": {
         "type": "object",
         "properties": {
@@ -3703,6 +4217,612 @@
           "away",
           "home",
           "ts"
+        ]
+      },
+      "LeaguePhase": {
+        "type": "string",
+        "enum": [
+          "preseason",
+          "regular",
+          "postseason",
+          "offseason"
+        ]
+      },
+      "LeagueDatesDto": {
+        "type": "object",
+        "properties": {
+          "openingDay": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-03-25"
+          },
+          "tradeDeadline": {
+            "type": "string",
+            "nullable": true,
+            "description": "ISO datetime with time zone",
+            "example": "2026-08-03T18:00:00-04:00"
+          },
+          "postseasonStart": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-09-28"
+          },
+          "worldSeriesEnd": {
+            "type": "string",
+            "nullable": true,
+            "description": "null until the World Series ends",
+            "example": "2026-10-28"
+          },
+          "lastWorldSeriesEnd": {
+            "type": "string",
+            "nullable": true,
+            "description": "The end of the most recent World Series already played: this season's once it's over, else last season's (so it carries through the preseason, when worldSeriesEnd is still null). The off-season began the day after.",
+            "example": "2026-10-28"
+          }
+        },
+        "required": [
+          "openingDay",
+          "tradeDeadline",
+          "postseasonStart",
+          "worldSeriesEnd",
+          "lastWorldSeriesEnd"
+        ]
+      },
+      "LockoutDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "nullable": true,
+            "example": "2026-12-02"
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "active",
+          "since",
+          "endedAt"
+        ]
+      },
+      "CalendarStatus": {
+        "type": "string",
+        "enum": [
+          "postponed",
+          "canceled"
+        ]
+      },
+      "LeagueCalendarEventDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "non-tender-2026"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-11-20"
+          },
+          "label": {
+            "type": "string",
+            "example": "Non-tender deadline · Nov 20"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "description": "one line, ≤ 90 characters"
+          },
+          "status": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CalendarStatus"
+              }
+            ]
+          },
+          "approximate": {
+            "type": "boolean",
+            "description": "e.g. pitchers & catchers (varies by club)"
+          },
+          "showInLedger": {
+            "type": "boolean",
+            "description": "true for the markers the Transactions ledgers draw (the dates that existed before the Key dates card)"
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "label",
+          "note",
+          "status",
+          "approximate",
+          "showInLedger"
+        ]
+      },
+      "LeagueStatusDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "number",
+            "example": 2026
+          },
+          "phase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LeaguePhase"
+              }
+            ]
+          },
+          "dates": {
+            "$ref": "#/components/schemas/LeagueDatesDto"
+          },
+          "tradeDeadlineWindow": {
+            "type": "boolean",
+            "description": "true from 14 days before to 3 days after tradeDeadline"
+          },
+          "lockout": {
+            "$ref": "#/components/schemas/LockoutDto"
+          },
+          "calendar": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeagueCalendarEventDto"
+            }
+          }
+        },
+        "required": [
+          "season",
+          "phase",
+          "dates",
+          "tradeDeadlineWindow",
+          "lockout",
+          "calendar"
+        ]
+      },
+      "UpdateLockoutDto": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "since": {
+            "type": "string",
+            "nullable": true
+          },
+          "endedAt": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "active"
+        ]
+      },
+      "UpsertCalendarEntryDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-12-09"
+          },
+          "label": {
+            "type": "string",
+            "example": "Rule 5 Draft"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true,
+            "maxLength": 90
+          },
+          "status": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CalendarStatus"
+              }
+            ]
+          },
+          "approximate": {
+            "type": "boolean"
+          },
+          "showInLedger": {
+            "type": "boolean",
+            "description": "default false"
+          }
+        },
+        "required": [
+          "date",
+          "label"
+        ]
+      },
+      "OffseasonAward": {
+        "type": "string",
+        "enum": [
+          "mvp",
+          "cyYoung",
+          "rookie",
+          "reliever",
+          "manager"
+        ]
+      },
+      "AwardWinnerDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Yordan Alvarez"
+          },
+          "mlbId": {
+            "type": "number",
+            "nullable": true,
+            "description": "MLB person id (a manager's too, when MLB has one)"
+          },
+          "teamId": {
+            "type": "number",
+            "nullable": true,
+            "description": "MLB club id"
+          }
+        },
+        "required": [
+          "name",
+          "mlbId",
+          "teamId"
+        ]
+      },
+      "AwardRowDto": {
+        "type": "object",
+        "properties": {
+          "award": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OffseasonAward"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "example": "MVP"
+          },
+          "al": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AwardWinnerDto"
+              }
+            ]
+          },
+          "nl": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/AwardWinnerDto"
+              }
+            ]
+          },
+          "unanimous": {
+            "type": "boolean",
+            "nullable": true,
+            "description": "true only when both winners were unanimous. MLB's API has no vote totals, so this is the editorial setting; null when unset."
+          }
+        },
+        "required": [
+          "award",
+          "label",
+          "al",
+          "nl",
+          "unanimous"
+        ]
+      },
+      "OffseasonAwardsDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "number",
+            "description": "The season just played",
+            "example": 2026
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AwardRowDto"
+            }
+          }
+        },
+        "required": [
+          "season",
+          "rows"
+        ]
+      },
+      "HallOfFameWatchDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Chase Utley"
+          },
+          "note": {
+            "type": "string",
+            "example": "59.1% last year · 4th year"
+          }
+        },
+        "required": [
+          "name",
+          "note"
+        ]
+      },
+      "HallOfFameElectedDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Buster Posey"
+          },
+          "percent": {
+            "type": "number",
+            "example": 87.4
+          }
+        },
+        "required": [
+          "name",
+          "percent"
+        ]
+      },
+      "HallOfFameDto": {
+        "type": "object",
+        "properties": {
+          "classYear": {
+            "type": "number",
+            "example": 2027
+          },
+          "resultsAt": {
+            "type": "string",
+            "description": "ISO datetime of the announcement",
+            "example": "2027-01-19T23:00:00Z"
+          },
+          "inductionDate": {
+            "type": "string",
+            "example": "2027-07-25"
+          },
+          "onBallot": {
+            "type": "number",
+            "example": 27
+          },
+          "newcomers": {
+            "type": "number",
+            "example": 14
+          },
+          "watch": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HallOfFameWatchDto"
+            }
+          },
+          "elected": {
+            "nullable": true,
+            "description": "set after the announcement",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HallOfFameElectedDto"
+            }
+          }
+        },
+        "required": [
+          "classYear",
+          "resultsAt",
+          "inductionDate",
+          "onBallot",
+          "newcomers",
+          "watch",
+          "elected"
+        ]
+      },
+      "SpringMilestoneKey": {
+        "type": "string",
+        "enum": [
+          "pitchersCatchers",
+          "springGames",
+          "openingNight",
+          "openingDay"
+        ]
+      },
+      "SpringMilestoneDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2027-02-19"
+          },
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/SpringMilestoneKey"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "example": "Spring games begin"
+          },
+          "approximate": {
+            "type": "boolean",
+            "description": "true for an editorial, league-wide estimate (pitchers & catchers)"
+          }
+        },
+        "required": [
+          "date",
+          "key",
+          "label",
+          "approximate"
+        ]
+      },
+      "OffseasonSpringDto": {
+        "type": "object",
+        "properties": {
+          "season": {
+            "type": "number",
+            "example": 2027
+          },
+          "milestones": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpringMilestoneDto"
+            }
+          }
+        },
+        "required": [
+          "season",
+          "milestones"
+        ]
+      },
+      "LaborUpdateDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "a1b2c3d4"
+          },
+          "date": {
+            "type": "string",
+            "example": "2026-12-10"
+          },
+          "text": {
+            "type": "string",
+            "example": "First bargaining session since the lockout began"
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "id",
+          "date",
+          "text",
+          "sourceUrl"
+        ]
+      },
+      "OffseasonLaborDto": {
+        "type": "object",
+        "properties": {
+          "since": {
+            "type": "string",
+            "nullable": true,
+            "description": "lockout.since while a lockout is active, else null"
+          },
+          "updates": {
+            "description": "newest first, at most 5",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LaborUpdateDto"
+            }
+          },
+          "previousLockoutDays": {
+            "type": "number",
+            "description": "Length of the 2021–22 lockout, for context",
+            "example": 99
+          }
+        },
+        "required": [
+          "since",
+          "updates",
+          "previousLockoutDays"
+        ]
+      },
+      "OffseasonDto": {
+        "type": "object",
+        "properties": {
+          "phase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LeaguePhase"
+              }
+            ]
+          },
+          "awards": {
+            "nullable": true,
+            "description": "null until the first winner is announced",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OffseasonAwardsDto"
+              }
+            ]
+          },
+          "hallOfFame": {
+            "nullable": true,
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/HallOfFameDto"
+              }
+            ]
+          },
+          "spring": {
+            "nullable": true,
+            "description": "the next spring; null during the regular season and postseason",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/OffseasonSpringDto"
+              }
+            ]
+          },
+          "labor": {
+            "$ref": "#/components/schemas/OffseasonLaborDto"
+          }
+        },
+        "required": [
+          "phase",
+          "awards",
+          "hallOfFame",
+          "spring",
+          "labor"
+        ]
+      },
+      "AddLaborUpdateDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2026-12-10"
+          },
+          "text": {
+            "type": "string",
+            "maxLength": 140
+          },
+          "sourceUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "date",
+          "text"
+        ]
+      },
+      "SetDateDto": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "example": "2027-02-09"
+          }
+        },
+        "required": [
+          "date"
+        ]
+      },
+      "SetUnanimousDto": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "value"
         ]
       },
       "AlertProgDto": {
@@ -5422,612 +6542,6 @@
           "player",
           "items",
           "fetchedAt"
-        ]
-      },
-      "LeaguePhase": {
-        "type": "string",
-        "enum": [
-          "preseason",
-          "regular",
-          "postseason",
-          "offseason"
-        ]
-      },
-      "LeagueDatesDto": {
-        "type": "object",
-        "properties": {
-          "openingDay": {
-            "type": "string",
-            "nullable": true,
-            "example": "2026-03-25"
-          },
-          "tradeDeadline": {
-            "type": "string",
-            "nullable": true,
-            "description": "ISO datetime with time zone",
-            "example": "2026-08-03T18:00:00-04:00"
-          },
-          "postseasonStart": {
-            "type": "string",
-            "nullable": true,
-            "example": "2026-09-28"
-          },
-          "worldSeriesEnd": {
-            "type": "string",
-            "nullable": true,
-            "description": "null until the World Series ends",
-            "example": "2026-10-28"
-          },
-          "lastWorldSeriesEnd": {
-            "type": "string",
-            "nullable": true,
-            "description": "The end of the most recent World Series already played: this season's once it's over, else last season's (so it carries through the preseason, when worldSeriesEnd is still null). The off-season began the day after.",
-            "example": "2026-10-28"
-          }
-        },
-        "required": [
-          "openingDay",
-          "tradeDeadline",
-          "postseasonStart",
-          "worldSeriesEnd",
-          "lastWorldSeriesEnd"
-        ]
-      },
-      "LockoutDto": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "type": "boolean"
-          },
-          "since": {
-            "type": "string",
-            "nullable": true,
-            "example": "2026-12-02"
-          },
-          "endedAt": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "required": [
-          "active",
-          "since",
-          "endedAt"
-        ]
-      },
-      "CalendarStatus": {
-        "type": "string",
-        "enum": [
-          "postponed",
-          "canceled"
-        ]
-      },
-      "LeagueCalendarEventDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "non-tender-2026"
-          },
-          "date": {
-            "type": "string",
-            "example": "2026-11-20"
-          },
-          "label": {
-            "type": "string",
-            "example": "Non-tender deadline · Nov 20"
-          },
-          "note": {
-            "type": "string",
-            "nullable": true,
-            "description": "one line, ≤ 90 characters"
-          },
-          "status": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CalendarStatus"
-              }
-            ]
-          },
-          "approximate": {
-            "type": "boolean",
-            "description": "e.g. pitchers & catchers (varies by club)"
-          },
-          "showInLedger": {
-            "type": "boolean",
-            "description": "true for the markers the Transactions ledgers draw (the dates that existed before the Key dates card)"
-          }
-        },
-        "required": [
-          "id",
-          "date",
-          "label",
-          "note",
-          "status",
-          "approximate",
-          "showInLedger"
-        ]
-      },
-      "LeagueStatusDto": {
-        "type": "object",
-        "properties": {
-          "season": {
-            "type": "number",
-            "example": 2026
-          },
-          "phase": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LeaguePhase"
-              }
-            ]
-          },
-          "dates": {
-            "$ref": "#/components/schemas/LeagueDatesDto"
-          },
-          "tradeDeadlineWindow": {
-            "type": "boolean",
-            "description": "true from 14 days before to 3 days after tradeDeadline"
-          },
-          "lockout": {
-            "$ref": "#/components/schemas/LockoutDto"
-          },
-          "calendar": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LeagueCalendarEventDto"
-            }
-          }
-        },
-        "required": [
-          "season",
-          "phase",
-          "dates",
-          "tradeDeadlineWindow",
-          "lockout",
-          "calendar"
-        ]
-      },
-      "UpdateLockoutDto": {
-        "type": "object",
-        "properties": {
-          "active": {
-            "type": "boolean"
-          },
-          "since": {
-            "type": "string",
-            "nullable": true
-          },
-          "endedAt": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "required": [
-          "active"
-        ]
-      },
-      "UpsertCalendarEntryDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "example": "2026-12-09"
-          },
-          "label": {
-            "type": "string",
-            "example": "Rule 5 Draft"
-          },
-          "note": {
-            "type": "string",
-            "nullable": true,
-            "maxLength": 90
-          },
-          "status": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/CalendarStatus"
-              }
-            ]
-          },
-          "approximate": {
-            "type": "boolean"
-          },
-          "showInLedger": {
-            "type": "boolean",
-            "description": "default false"
-          }
-        },
-        "required": [
-          "date",
-          "label"
-        ]
-      },
-      "OffseasonAward": {
-        "type": "string",
-        "enum": [
-          "mvp",
-          "cyYoung",
-          "rookie",
-          "reliever",
-          "manager"
-        ]
-      },
-      "AwardWinnerDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Yordan Alvarez"
-          },
-          "mlbId": {
-            "type": "number",
-            "nullable": true,
-            "description": "MLB person id (a manager's too, when MLB has one)"
-          },
-          "teamId": {
-            "type": "number",
-            "nullable": true,
-            "description": "MLB club id"
-          }
-        },
-        "required": [
-          "name",
-          "mlbId",
-          "teamId"
-        ]
-      },
-      "AwardRowDto": {
-        "type": "object",
-        "properties": {
-          "award": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OffseasonAward"
-              }
-            ]
-          },
-          "label": {
-            "type": "string",
-            "example": "MVP"
-          },
-          "al": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AwardWinnerDto"
-              }
-            ]
-          },
-          "nl": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/AwardWinnerDto"
-              }
-            ]
-          },
-          "unanimous": {
-            "type": "boolean",
-            "nullable": true,
-            "description": "true only when both winners were unanimous. MLB's API has no vote totals, so this is the editorial setting; null when unset."
-          }
-        },
-        "required": [
-          "award",
-          "label",
-          "al",
-          "nl",
-          "unanimous"
-        ]
-      },
-      "OffseasonAwardsDto": {
-        "type": "object",
-        "properties": {
-          "season": {
-            "type": "number",
-            "description": "The season just played",
-            "example": 2026
-          },
-          "rows": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/AwardRowDto"
-            }
-          }
-        },
-        "required": [
-          "season",
-          "rows"
-        ]
-      },
-      "HallOfFameWatchDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Chase Utley"
-          },
-          "note": {
-            "type": "string",
-            "example": "59.1% last year · 4th year"
-          }
-        },
-        "required": [
-          "name",
-          "note"
-        ]
-      },
-      "HallOfFameElectedDto": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "example": "Buster Posey"
-          },
-          "percent": {
-            "type": "number",
-            "example": 87.4
-          }
-        },
-        "required": [
-          "name",
-          "percent"
-        ]
-      },
-      "HallOfFameDto": {
-        "type": "object",
-        "properties": {
-          "classYear": {
-            "type": "number",
-            "example": 2027
-          },
-          "resultsAt": {
-            "type": "string",
-            "description": "ISO datetime of the announcement",
-            "example": "2027-01-19T23:00:00Z"
-          },
-          "inductionDate": {
-            "type": "string",
-            "example": "2027-07-25"
-          },
-          "onBallot": {
-            "type": "number",
-            "example": 27
-          },
-          "newcomers": {
-            "type": "number",
-            "example": 14
-          },
-          "watch": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HallOfFameWatchDto"
-            }
-          },
-          "elected": {
-            "nullable": true,
-            "description": "set after the announcement",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/HallOfFameElectedDto"
-            }
-          }
-        },
-        "required": [
-          "classYear",
-          "resultsAt",
-          "inductionDate",
-          "onBallot",
-          "newcomers",
-          "watch",
-          "elected"
-        ]
-      },
-      "SpringMilestoneKey": {
-        "type": "string",
-        "enum": [
-          "pitchersCatchers",
-          "springGames",
-          "openingNight",
-          "openingDay"
-        ]
-      },
-      "SpringMilestoneDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "example": "2027-02-19"
-          },
-          "key": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/SpringMilestoneKey"
-              }
-            ]
-          },
-          "label": {
-            "type": "string",
-            "example": "Spring games begin"
-          },
-          "approximate": {
-            "type": "boolean",
-            "description": "true for an editorial, league-wide estimate (pitchers & catchers)"
-          }
-        },
-        "required": [
-          "date",
-          "key",
-          "label",
-          "approximate"
-        ]
-      },
-      "OffseasonSpringDto": {
-        "type": "object",
-        "properties": {
-          "season": {
-            "type": "number",
-            "example": 2027
-          },
-          "milestones": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/SpringMilestoneDto"
-            }
-          }
-        },
-        "required": [
-          "season",
-          "milestones"
-        ]
-      },
-      "LaborUpdateDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "example": "a1b2c3d4"
-          },
-          "date": {
-            "type": "string",
-            "example": "2026-12-10"
-          },
-          "text": {
-            "type": "string",
-            "example": "First bargaining session since the lockout began"
-          },
-          "sourceUrl": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "required": [
-          "id",
-          "date",
-          "text",
-          "sourceUrl"
-        ]
-      },
-      "OffseasonLaborDto": {
-        "type": "object",
-        "properties": {
-          "since": {
-            "type": "string",
-            "nullable": true,
-            "description": "lockout.since while a lockout is active, else null"
-          },
-          "updates": {
-            "description": "newest first, at most 5",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/LaborUpdateDto"
-            }
-          },
-          "previousLockoutDays": {
-            "type": "number",
-            "description": "Length of the 2021–22 lockout, for context",
-            "example": 99
-          }
-        },
-        "required": [
-          "since",
-          "updates",
-          "previousLockoutDays"
-        ]
-      },
-      "OffseasonDto": {
-        "type": "object",
-        "properties": {
-          "phase": {
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/LeaguePhase"
-              }
-            ]
-          },
-          "awards": {
-            "nullable": true,
-            "description": "null until the first winner is announced",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OffseasonAwardsDto"
-              }
-            ]
-          },
-          "hallOfFame": {
-            "nullable": true,
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/HallOfFameDto"
-              }
-            ]
-          },
-          "spring": {
-            "nullable": true,
-            "description": "the next spring; null during the regular season and postseason",
-            "allOf": [
-              {
-                "$ref": "#/components/schemas/OffseasonSpringDto"
-              }
-            ]
-          },
-          "labor": {
-            "$ref": "#/components/schemas/OffseasonLaborDto"
-          }
-        },
-        "required": [
-          "phase",
-          "awards",
-          "hallOfFame",
-          "spring",
-          "labor"
-        ]
-      },
-      "AddLaborUpdateDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "example": "2026-12-10"
-          },
-          "text": {
-            "type": "string",
-            "maxLength": 140
-          },
-          "sourceUrl": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "required": [
-          "date",
-          "text"
-        ]
-      },
-      "SetDateDto": {
-        "type": "object",
-        "properties": {
-          "date": {
-            "type": "string",
-            "example": "2027-02-09"
-          }
-        },
-        "required": [
-          "date"
-        ]
-      },
-      "SetUnanimousDto": {
-        "type": "object",
-        "properties": {
-          "value": {
-            "type": "boolean"
-          }
-        },
-        "required": [
-          "value"
         ]
       },
       "WinsByDayEntryDto": {
