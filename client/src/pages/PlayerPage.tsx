@@ -32,6 +32,7 @@ import { TEAMS } from '../utils/teams';
 import { teamLogoById } from '../utils/mlbAssets';
 import { LEAGUE_AVG } from '../utils/leagueAverages';
 import { UpcomingTab } from './player/UpcomingTab';
+import { MovesView } from './player/MovesView';
 
 // ── helpers ───────────────────────────────────────────────────────────────────
 
@@ -2134,8 +2135,23 @@ function toVsRowDisplay(r: VsTeamRowDto): VsRow {
 
 // ── HistoryTab ────────────────────────────────────────────────────────────────
 
-function HistoryTab({ mlbId }: { mlbId: string }): ReactElement {
-  const [sub,     setSub]     = useState(0);
+function HistoryTab({ mlbId, debut, currentTeamId, openMoves }: {
+  mlbId: string;
+  /** The bio's mlbDebutDate (YYYY-MM-DD), for the Moves career path. */
+  debut: string | null;
+  currentTeamId: number | null;
+  /** A navigation key when the URL asks for Moves (?view=moves), else null. */
+  openMoves: string | null;
+}): ReactElement {
+  const [sub,     setSub]     = useState(openMoves != null ? 4 : 0);
+  const [mvScope, setMvScope] = useState(0);
+  // A follow alert's "Moves →" while History is already open.
+  const [movesNav, setMovesNav] = useState(openMoves);
+  if (movesNav !== openMoves) {
+    setMovesNav(openMoves);
+    if (openMoves != null) setSub(4);
+  }
+  const mlbIdNum = Number.isFinite(Number(mlbId)) ? Number(mlbId) : null;
   const [season,  setSeason]  = useState(0);
   const [vsSort,  setVsSort]  = useState(0);
   const [drilldown, setDrilldown] = useState<PlayerDrilldownDto | null>(null);
@@ -2450,15 +2466,19 @@ function HistoryTab({ mlbId }: { mlbId: string }): ReactElement {
   return (
     <div className="ht">
       <div className="ht__header">
-        <Segmented items={['Game log', 'Career', 'vs Team', 'Postseason']} active={sub} onClick={setSub} />
+        <Segmented items={['Game log', 'Career', 'vs Team', 'Postseason', 'Moves']} active={sub} onClick={setSub} />
         {sub === 0 && (
           <Segmented items={HIST_SEASONS} active={season} onClick={setSeason} size="sm" />
+        )}
+        {sub === 4 && (
+          <Segmented items={['All moves', 'Major league']} active={mvScope} onClick={setMvScope} size="sm" />
         )}
       </div>
       {sub === 0 && gameLog}
       {sub === 1 && careerView}
       {sub === 2 && vsTeamView}
       {sub === 3 && postView}
+      {sub === 4 && <MovesView mlbId={mlbIdNum} scope={mvScope === 1 ? 'mlb' : 'all'} debut={debut} currentTeamId={currentTeamId} />}
     </div>
   );
 }
@@ -2502,7 +2522,7 @@ export default function PlayerPage(): ReactElement {
   const [drilldown, setDrilldown] = useState<PlayerDrilldownDto | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  // ?tab=history opens History (follow alerts link moves there).
+  // ?tab=history opens History; &view=moves its Moves view (follow alerts link there).
   const [activeTab, setActiveTab] = useState<PlayerTab>(() =>
     new URLSearchParams(location.search).get('tab') === 'history' ? 4 : 0,
   );
@@ -2512,6 +2532,7 @@ export default function PlayerPage(): ReactElement {
     setTabNav(location.key);
     if (new URLSearchParams(location.search).get('tab') === 'history') setActiveTab(4);
   }
+  const openMoves = new URLSearchParams(location.search).get('view') === 'moves' ? location.key : null;
 
   const decodedId = useMemo(() => {
     if (mlbId == null) return '';
@@ -2589,6 +2610,7 @@ export default function PlayerPage(): ReactElement {
       height:  asStr(p.height),
       weight:  asNum(p.weight),
       debut:   formatDebut(asStr(p.mlbDebutDate)),
+      debutIso: asStr(p.mlbDebutDate)?.slice(0, 10) ?? null,
     };
   }, [player]);
 
@@ -2638,7 +2660,7 @@ export default function PlayerPage(): ReactElement {
       case 1: return <StatsTab overview={overview} mlbId={batterIdNum} />;
       case 2: return <SplitsTab mlbId={batterIdNum} season={CURRENT_SEASON_STR} />;
       case 3: return <PitchingTab mlbId={batterIdNum} name={view.name} pos={view.pos} />;
-      case 4: return <HistoryTab mlbId={decodedId} />;
+      case 4: return <HistoryTab mlbId={decodedId} debut={view.debutIso} currentTeamId={view.teamId} openMoves={openMoves} />;
       default: return <ComingSoon tab="—" />;
     }
   };

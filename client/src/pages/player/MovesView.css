@@ -1,0 +1,229 @@
+/* Player → History → Moves (PROMPT_player_moves.md). Values from holistic/player.jsx MovesView. */
+
+.mv__path-card {
+  margin-bottom: 16px;
+}
+
+.mv__path {
+  display: flex;
+  align-items: stretch;
+  overflow-x: auto;
+}
+
+.mv__join {
+  flex: 0 0 18px;
+  align-self: center;
+  height: 2px;
+  background: var(--color-border-strong);
+}
+
+.mv__step {
+  flex: 1;
+  min-width: 92px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.mv__step--level {
+  background: var(--color-surface-alt);
+}
+
+.mv__step--now {
+  border-color: color-mix(in srgb, var(--color-accent) 33%, transparent);
+  background: var(--color-accent-soft);
+}
+
+.mv__step--ghost {
+  height: 58px;
+  border-color: var(--color-border);
+  background: var(--color-surface-alt);
+  opacity: 0.6;
+}
+
+.mv__step-club {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.mv__eyebrow {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--color-text-faint);
+}
+
+.mv__step-yr {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--color-text);
+}
+
+.mv__step--now .mv__step-yr {
+  color: var(--color-accent);
+}
+
+.mv__msg {
+  padding: 28px 18px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.mv__link {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.mv__link:hover {
+  text-decoration: underline;
+}
+
+.mv__more {
+  display: block;
+  margin-top: 10px;
+}
+
+.mv__year {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  border-top: 1px solid var(--color-border);
+}
+
+.mv__year:first-child {
+  border-top: none;
+}
+
+.mv__year-n {
+  padding: 14px 0 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.mv__row {
+  display: grid;
+  grid-template-columns: 62px 108px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 11px 18px 11px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.mv__row:first-child {
+  border-top: none;
+}
+
+.mv__date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+}
+
+.mv__clubs {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.mv__side {
+  display: inline-flex;
+}
+
+.mv__arrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.mv__lvl {
+  display: inline-grid;
+  place-items: center;
+  min-width: 30px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface-alt);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.mv__text {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+  text-wrap: pretty;
+}
+
+.mv__text--minors {
+  font-size: 13px;
+}
+
+.mv__em {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.mv__tag {
+  padding: 3px 10px;
+  border: 1px solid #cfc8b4;
+  border-radius: 999px;
+  background: #efeae0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: #5c574f;
+}
+
+.mv__tag--trade {
+  border-color: #bcc8dd;
+  background: #e9edf5;
+  color: #2c4a78;
+}
+
+.mv__tag--signing {
+  border-color: #c0d3b6;
+  background: #eaf1e6;
+  color: #3f6b34;
+}
+
+.mv__tag--draft {
+  border-color: #e9b9a3;
+  background: #fbe9dd;
+  color: #9a3818;
+}
+
+.mv__tag--assignment {
+  border-style: dashed;
+  background: transparent;
+  color: #6f685f;
+}
+
+.mv__foot {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--color-text-faint);
+}
