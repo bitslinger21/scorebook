@@ -35,7 +35,6 @@ function PlayerTile({ p, teamColor, lockedOut }: { p: CampPlayerDto; teamColor: 
         <div className="spr__pl-m">
           {meta}
           {p.invitee && <span className="spr__tg spr__tg--nri">Invitee</span>}
-          {p.prospectRank != null && <span className="spr__tg spr__tg--top">Top-30 prospect</span>}
           {lockedOut && !p.invitee && <span className="spr__tg spr__tg--lock">Locked out</span>}
         </div>
       </div>

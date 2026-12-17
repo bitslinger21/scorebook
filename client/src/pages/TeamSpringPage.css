@@ -139,12 +139,6 @@
   color: var(--color-text-muted);
 }
 
-.spr__tg--top {
-  border: 1px solid #e9b9a3;
-  background: #fbe9dd;
-  color: #9a3818;
-}
-
 .spr__tg--lock {
   border: 1px solid var(--color-border);
   background: var(--color-surface-alt);
