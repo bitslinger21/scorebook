@@ -2,7 +2,7 @@
 
 Live MLB baseball, followed pitch by pitch. Scorebook shows the day's games, a live game view with a strike zone, a pitch-by-pitch feed and a scorebook card, plus pages for players and teams. It also has standings, leaders, transactions, the off-season calendar, and alerts for the players and clubs you follow.
 
-**Live site:** <https://scorebook.bitslinger.us>
+**Live site:** <https://scorebook.pdeline.com>
 
 ## Repository layout
 
