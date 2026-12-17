@@ -6,7 +6,7 @@ import { TEAMS, type TeamInfo } from "../../utils/teams";
 // grouping. Follows are device-local, so the server broadcasts every
 // alertable move and the device matches them here, by id.
 
-export type FollowPillKind = "il" | "back" | "trade" | "signing" | "away" | "minors" | "fa";
+export type FollowPillKind = "il" | "back" | "trade" | "claim" | "signing" | "away" | "minors" | "fa";
 export interface FollowPill {
   kind: FollowPillKind;
   label: string;
@@ -63,7 +63,7 @@ const AWAY_LABEL: Readonly<Record<string, string>> = {
 };
 
 const playerLink = (id: number, moves: boolean): { to: string; label: string } => ({
-  to: moves ? `/player/${id}?tab=history` : `/player/${id}`,
+  to: moves ? `/player/${id}?tab=history&view=moves` : `/player/${id}`,
   label: moves ? "Moves →" : "Player →",
 });
 
@@ -99,6 +99,9 @@ export function tradeSub(tx: TransactionDto): string {
 }
 
 const posName = (tx: TransactionDto): string => [tx.player.pos, tx.player.name].filter(Boolean).join(" ");
+
+/** A waiver claim (MLB's CLW, served as a `roster` move): "… claimed X off waivers from …". */
+const isClaim = (tx: TransactionDto): boolean => tx.type === "roster" && /\bclaimed\b.*\bwaivers\b/i.test(tx.description);
 
 type Draft = Omit<FollowAlert, "at" | "timed" | "read" | "landed" | "txIds" | "key">;
 
@@ -137,6 +140,25 @@ function playerAlert(tx: TransactionDto, newClub: boolean): Draft | null {
       };
     }
     case "roster": {
+      // Rev 3: a claim changes his club, so it pops up like a trade.
+      if (isClaim(tx)) {
+        if (toNick == null) return null;
+        const fromNick = nick(tx.fromTeam?.id);
+        return {
+          ...base,
+          pill: { kind: "claim", label: "Claimed" },
+          line: `claimed off waivers by the ${toNick}`,
+          deal: true,
+          big: true,
+          pop: {
+            title: `${name} claimed off waivers by the ${toNick}`,
+            sub: fromNick != null ? `From the ${fromNick}` : d,
+            from: teamOf(tx.fromTeam?.id)?.abbr ?? null,
+            to: teamOf(tx.toTeam?.id)?.abbr ?? null,
+          },
+          link: playerLink(id, true),
+        };
+      }
       const fa = (line: string): Draft => ({ ...base, pill: { kind: "fa", label: "Free agent" }, line, deal: false, big: false, pop: null, link: playerLink(id, true) });
       if (/elected free agency/i.test(d)) return fa("became a free agent");
       if (/non-tender/i.test(d)) return fa(club != null ? `non-tendered by the ${club}` : "non-tendered");
@@ -256,6 +278,19 @@ function clubAlert(tx: TransactionDto, f: FollowIdSets): Draft | null {
       names: [tx.player.name],
       pill: { kind: "signing", label: "Signing" },
       line: `signed ${posName(tx)}`,
+      deal: true,
+      big: false,
+      pop: null,
+      link: link(to),
+    };
+  }
+  // Rev 3: a followed club's claims, tray only (clubs make many small ones).
+  if (isClaim(tx) && to != null && f.teams.has(to.id)) {
+    return {
+      who: who(to),
+      names: [tx.player.name],
+      pill: { kind: "claim", label: "Claimed" },
+      line: from != null ? `claimed ${posName(tx)} off waivers from the ${from.short}` : `claimed ${posName(tx)} off waivers`,
       deal: true,
       big: false,
       pop: null,

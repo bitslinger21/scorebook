@@ -1,6 +1,6 @@
 # Alerts for your follows (frontend)
 
-**Rev 2 · Dec 16, 2026** (rev 1 Dec 13). Rev 2 answers the developer's four questions up front (§0) and adds grouping (§3a) and dismiss/clear (§3b). The backend (`transactions:new`, `player:status`, `GET …/transactions/since`) is live; use its real paths. Hand this to Claude Code in the **frontend** repo **after** `handoff_api_follow_alerts` (backend) is built. Extends the shipped alerts (direction C: bell pill, tray, bottom-right pop-up; in-app only) with alerts about **moves involving what you follow**. **Frontend only.**
+**Rev 3 · Dec 17, 2026** (rev 1 Dec 13, rev 2 Dec 16). **Rev 3 adds waiver claims** (§1, §6): a followed player claimed off waivers counts as a move and pops up, like a trade; a followed club's claims go to the tray. If rev 2 is built, do those rows only. Rev 2 answered the developer's four questions up front (§0) and adds grouping (§3a) and dismiss/clear (§3b). The backend (`transactions:new`, `player:status`, `GET …/transactions/since`) is live; use its real paths. Hand this to Claude Code in the **frontend** repo **after** `handoff_api_follow_alerts` (backend) is built. Extends the shipped alerts (direction C: bell pill, tray, bottom-right pop-up; in-app only) with alerts about **moves involving what you follow**. **Frontend only.**
 
 Design: `Alerts - Follows.html` and `holistic/alerts.jsx` (`FOLLOW_ALERTS`, `TrayCF`, `ToastFollow`, `FollowAlertSetting`).
 
@@ -19,6 +19,7 @@ Match `transactions:new` items and `player:status` events against the device's f
 | Move | Pill | Line (after the name) | Pop-up? |
 |---|---|---|---|
 | Traded | `Trade` (blue) | `traded to the {Club}` | **Yes** |
+| Claimed off waivers (rev 3) | `Claimed` (blue) | `claimed off waivers by the {Club}` | **Yes** (he changes clubs, like a trade) |
 | Signs with a club (`signing`) | `Signing` (green) | `signed with the {Club}` | **Yes** if it's a new club; re-signing: tray only |
 | Elected free agency · released · non-tendered | `Free agent` (neutral) | `became a free agent` / `released by the {Club}` / `non-tendered by the {Club}` | No |
 | DFA'd | `DFA` (neutral) | `designated for assignment by the {Club}` | No |
@@ -28,7 +29,7 @@ Match `transactions:new` items and `player:status` events against the device's f
 | IL activated | `Activated` (green) | `activated from the {list}` | No |
 | Paternity / bereavement / restricted on/off | list name (blue-grey) / `Back` (green) | `placed on the {list}` / `back from the {list}` | No |
 
-**Clubs you follow:** their **trades** (`Trade`, line `acquired {pos} {Name} from the {Club}` / `traded {pos} {Name} to the {Club}`; **pop-up yes**) and **free-agent signings** (`Signing`, line `signed {pos} {Name}`; tray only). Nothing else for clubs.
+**Clubs you follow:** their **trades** (`Trade`, line `acquired {pos} {Name} from the {Club}` / `traded {pos} {Name} to the {Club}`; **pop-up yes**) and **free-agent signings** (`Signing`, line `signed {pos} {Name}`; tray only) and **waiver claims** (rev 3: `Claimed`, line `claimed {pos} {Name} off waivers from the {Club}`; tray only). Nothing else for clubs.
 
 - If a player and his club are both followed, one alert (the player's).
 - A trade involving several followed players: one alert per player; one pop-up max (the first), the rest in the tray.
@@ -74,7 +75,7 @@ The pill keeps `{n} live` and adds ` · {k} new` (mono, `textMuted`) when there 
 ## 6. Setting
 In **Following → Manage**, a radio group **Alerts for your follows**:
 - **All moves** (default) — everything in §1.
-- **Trades & signings** — only the pop-up-class moves plus signings/re-signings and club signings.
+- **Trades & signings** — only the pop-up-class moves (incl. waiver claims of a followed player) plus signings/re-signings, club signings and club claims.
 - **Off** — no follow alerts; live stories unaffected.
 Stored on the device with the follows.
 
@@ -89,5 +90,6 @@ On reconnect (or app start), call `GET /api/transactions/since?at={last seen}` (
 - [ ] Rules per §1, matched by ids; one alert per player; club alerts only for trades and signings.
 - [ ] Pop-up only for trades / new-club signings / club trades; live stories take priority; catch-up never pops up.
 - [ ] Tray group with unread dots, 7-day retention; bell shows `· k new`.
+- [ ] (rev 3) Waiver claims: followed player → pop-up; followed club → tray.
 - [ ] (rev 2) Same-trade grouping; one pop-up per burst; remove-one and Clear; catch-up lands quietly.
 - [ ] Taps go to Moves / Transactions as §5; setting works and persists.
