@@ -2502,7 +2502,16 @@ export default function PlayerPage(): ReactElement {
   const [drilldown, setDrilldown] = useState<PlayerDrilldownDto | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [activeTab, setActiveTab] = useState<PlayerTab>(0);
+  // ?tab=history opens History (follow alerts link moves there).
+  const [activeTab, setActiveTab] = useState<PlayerTab>(() =>
+    new URLSearchParams(location.search).get('tab') === 'history' ? 4 : 0,
+  );
+  // …also when already on a player page (a new navigation, same component).
+  const [tabNav, setTabNav] = useState(location.key);
+  if (tabNav !== location.key) {
+    setTabNav(location.key);
+    if (new URLSearchParams(location.search).get('tab') === 'history') setActiveTab(4);
+  }
 
   const decodedId = useMemo(() => {
     if (mlbId == null) return '';

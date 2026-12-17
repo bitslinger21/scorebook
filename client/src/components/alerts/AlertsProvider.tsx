@@ -6,6 +6,10 @@ import { ClipOverlay } from "../../pages/home/ClipOverlay";
 import type { ClipWire } from "../../pages/game/clipTypes";
 import type { AlertWire } from "./alertTypes";
 import { AlertToast } from "./AlertToast";
+import { FollowToast } from "./FollowToast";
+import type { FollowAlert } from "./followAlerts";
+import { followAlertStore } from "./followAlertStore";
+import { useFollowAlertIntake } from "./useFollowAlertIntake";
 import "./Alerts.css";
 
 // Alerts (PROMPT_alerts.md, F-009) — one app-level owner for the header
@@ -27,7 +31,9 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
   const [feed, setFeed] = useState<AlertWire[]>([]);
   const [landed, setLanded] = useState<ReadonlySet<string>>(new Set());
   const [queue, setQueue] = useState<string[]>([]);
-  const [toast, setToast] = useState<{ id: string; leaving: boolean } | null>(null);
+  // The one pop-up: a live story (by feed id) or a big follow move (§2 of
+  // PROMPT_follow_alerts.md), which lands in the follow tray group.
+  const [toast, setToast] = useState<{ id: string; leaving: boolean; follow?: FollowAlert } | null>(null);
   const [life, setLife] = useState(1);
   const [hover, setHover] = useState(false);
   const [pulse, setPulse] = useState(0);
@@ -41,6 +47,21 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
     setLanded((s) => new Set([...s, ...ids]));
     setPulse((p) => p + 1);
   }, []);
+
+  // Follow alerts: a big one pops up only when nothing else is showing or
+  // waiting (a live story wins); otherwise it goes straight to the tray.
+  const busy = useRef(false);
+  busy.current = toast != null || queue.length > 0;
+  useFollowAlertIntake({
+    canPop: () => !busy.current,
+    onPop: (a) => {
+      busy.current = true;
+      setToast({ id: a.key, leaving: false, follow: a });
+      setLife(1);
+      setHover(false);
+    },
+    onLanded: () => setPulse((p) => p + 1),
+  });
 
   useEffect(() => {
     let cancelled = false;
@@ -104,7 +125,10 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
   useEffect(() => {
     if (toast == null || !toast.leaving) return;
     const t = window.setTimeout(() => {
-      land([toast.id]);
+      if (toast.follow != null) {
+        followAlertStore.land(toast.follow.key);
+        setPulse((p) => p + 1);
+      } else land([toast.id]);
       setToast(null);
     }, TOAST_FADE_MS);
     return () => window.clearTimeout(t);
@@ -112,7 +136,7 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
 
   // A pop-up whose alert left the feed (the 4am reset) just goes.
   useEffect(() => {
-    if (toast != null && !feed.some((a) => a.id === toast.id)) setToast(null);
+    if (toast != null && toast.follow == null && !feed.some((a) => a.id === toast.id)) setToast(null);
   }, [toast, feed]);
 
   const dismiss = useCallback((): void => {
@@ -139,7 +163,8 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
 
   const tray = useMemo(() => feed.filter((a) => landed.has(a.id)), [feed, landed]);
   const liveCount = tray.filter((a) => a.live).length;
-  const toastAlert = toast != null ? feed.find((a) => a.id === toast.id) : undefined;
+  const followToast = toast?.follow ?? null;
+  const toastAlert = toast != null && toast.follow == null ? feed.find((a) => a.id === toast.id) : undefined;
   const value = useMemo(() => ({ tray, liveCount, pulse, act }), [tray, liveCount, pulse, act]);
 
   return (
@@ -154,6 +179,19 @@ export function AlertsProvider({ children }: { children: ReactNode }): ReactElem
           onClose={dismiss}
           onAct={() => {
             act(toastAlert);
+            dismiss();
+          }}
+        />
+      )}
+      {toast != null && followToast != null && (
+        <FollowToast
+          a={followToast}
+          life={life}
+          leaving={toast.leaving}
+          onHover={setHover}
+          onClose={dismiss}
+          onAct={() => {
+            navigate(followToast.link.to);
             dismiss();
           }}
         />

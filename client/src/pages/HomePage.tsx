@@ -32,6 +32,7 @@ import { followStatus, usePlayerStatuses, useTeamIlCounts } from "../utils/avail
 import type { StatusPillModel } from "../components/primitives/StatusPill";
 import { followIds, txSummary, txWindow, useTransactions, useTxList, type TxFilter } from "./home/transactions";
 import { TransactionsBody } from "./home/TransactionsSection";
+import { FollowAlertSetting } from "../components/alerts/FollowAlertSetting";
 import "./HomePage.css";
 
 // HOME — the app's front door. Answers "what deserves my attention", not
@@ -194,6 +195,7 @@ function ManagePanel({ onClose }: { onClose: () => void }): ReactElement {
             </div>
           ))}
         </div>
+        <FollowAlertSetting />
       </div>
     </div>
   );

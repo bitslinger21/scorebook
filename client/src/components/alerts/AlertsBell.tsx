@@ -1,17 +1,39 @@
 import { useEffect, useRef, useState } from "react";
 import type { KeyboardEvent, ReactElement } from "react";
+import { useNavigate } from "react-router-dom";
 import { TEAMS } from "../../utils/teams";
 import { Headshot } from "../primitives/Headshot";
 import { AlertGame, AlertProgress, BellGlyph } from "./AlertParts";
 import { alertAction, alertTime, type AlertWire } from "./alertTypes";
 import { useAlerts } from "./alertsContext";
+import { FollowRow } from "./FollowParts";
+import type { FollowAlert } from "./followAlerts";
+import { followAlertStore, useFollowAlertState, visibleFollowAlerts } from "./followAlertStore";
 
 // The header bell (AlBell, direction C) + its tray (TrayC). The bell says how
-// many stories are live ("3 live"), not an unread count; the tray opens only
-// on a click, and Esc or an outside click closes it.
+// many stories are live ("3 live"), plus " · k new" for unread follow alerts
+// (PROMPT_follow_alerts.md §4); the tray opens only on a click, and Esc or
+// an outside click closes it. Opening it reads the follow alerts: the count
+// clears at once, the dots go when it closes.
 export function AlertsBell(): ReactElement | null {
   const ctx = useAlerts();
+  const navigate = useNavigate();
+  const followState = useFollowAlertState();
+  const follows = visibleFollowAlerts(followState);
+  const newCount = follows.filter((a) => !a.read).length;
   const [open, setOpen] = useState(false);
+  const wasOpen = useRef(false);
+  useEffect(() => {
+    if (wasOpen.current && !open) followAlertStore.markAllRead();
+    wasOpen.current = open;
+  }, [open]);
+  // Every page mounts its own header: leaving with the tray open reads too.
+  useEffect(
+    () => () => {
+      if (wasOpen.current) followAlertStore.markAllRead();
+    },
+    [],
+  );
   const wrapRef = useRef<HTMLDivElement>(null);
   const btnRef = useRef<HTMLButtonElement>(null);
   const pulse = ctx?.pulse ?? 0;
@@ -54,6 +76,12 @@ export function AlertsBell(): ReactElement | null {
     setOpen(false);
     act(a);
   };
+  const goFollow = (a: FollowAlert): void => {
+    setOpen(false);
+    navigate(a.link.to);
+  };
+  const shownNew = open ? 0 : newCount;
+  const label = [liveCount > 0 ? `${liveCount} live` : null, shownNew > 0 ? `${shownNew} new` : null].filter(Boolean).join(", ");
 
   return (
     <div className="al-bell-wrap" ref={wrapRef}>
@@ -61,12 +89,18 @@ export function AlertsBell(): ReactElement | null {
         ref={btnRef}
         type="button"
         className={`al-bell${open ? " al-bell--open" : ""}${liveCount > 0 ? " al-bell--live" : ""}`}
-        aria-label={`Alerts, ${liveCount} live`}
+        aria-label={label !== "" ? `Alerts, ${label}` : "Alerts"}
         aria-expanded={open}
         onClick={() => setOpen((o) => !o)}
       >
         <BellGlyph />
         {liveCount > 0 && <span className="al-bell__count num">{liveCount} live</span>}
+        {shownNew > 0 && (
+          <span className="al-bell__new num">
+            {liveCount > 0 ? "· " : ""}
+            {shownNew} new
+          </span>
+        )}
       </button>
       {open && (
         <div className="al-tray" role="dialog" aria-label="Alerts">
@@ -81,6 +115,25 @@ export function AlertsBell(): ReactElement | null {
               now.map((a) => <AlertCard key={a.id} a={a} onGo={go} />)
             )}
           </div>
+          {follows.length > 0 && (
+            <>
+              <div className="al-tray__fhead">
+                <span className="al-eyebrow al-eyebrow--ink">Your follows</span>
+                {newCount > 0 && <span className="al-tray__fnew num">{newCount} new</span>}
+                <span className="al-tray__fright">
+                  <button type="button" className="al-tray__clear" onClick={() => followAlertStore.clear()}>
+                    Clear
+                  </button>
+                  <span className="al-tray__fcap">Last 7 days</span>
+                </span>
+              </div>
+              <div className="al-tray__follows">
+                {follows.map((a) => (
+                  <FollowRow key={a.key} a={a} onGo={goFollow} onRemove={(x) => followAlertStore.remove(x.key)} />
+                ))}
+              </div>
+            </>
+          )}
           {earlier.length > 0 && (
             <>
               <div className="al-tray__earlier-head al-eyebrow">Earlier tonight</div>
