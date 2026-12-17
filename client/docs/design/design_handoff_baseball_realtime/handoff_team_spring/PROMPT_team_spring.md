@@ -1,6 +1,6 @@
 # Team page: Spring tab (frontend)
 
-**Rev 1 · Dec 13, 2026.** Hand this to Claude Code in the **frontend** repo **after** `handoff_api_spring` (backend). Adds a **Spring** tab to the team page. **Frontend only.** Design: `Team Page - Spring.html` (use its **Mock · lockout** switch).
+**Rev 2 · Dec 16, 2026** (rev 1 Dec 13). Rev 2 drops the Top-30 prospect tag: MLB's data has no prospect rankings, and no other source is in scope. Hand this to Claude Code in the **frontend** repo **after** `handoff_api_spring` (backend). Adds a **Spring** tab to the team page. **Frontend only.** Design: `Team Page - Spring.html` (use its **Mock · lockout** switch).
 
 ## 1. When
 - Tab order: Overview · Schedule · Transactions · **Spring**. Shown only while `GET /api/team/:teamId/camp` returns data (from the first invitations, about January, to Opening Day); hidden otherwise. Tab links on the other team tabs update to match.
@@ -15,7 +15,7 @@ When league status `lockout.active`: a gold notice (`#fbf3df` / `#e6d3a1`, label
 - Four groups: **Pitchers · Catchers · Infielders · Outfielders**. Group header: label (15 / 700) + mono 12 `textMuted` `{n} in camp · {k} invitees`, 1px rule under.
 - Grid `repeat(auto-fill, minmax(230px, 1fr))`, gap 8. Player tile: 30×38 headshot (shared `Headshot`, photo or initials, club band) · name (13.5 / 700, link to player) · meta (11 / 600 uppercase): `{pos} · #{number}` (no number for invitees without one) + tags.
 - **40-man players:** solid tile (`surface`, 1px `#e0dccd`). **Invitees:** transparent tile with a **dashed** `borderStrong` border and an `Invitee` tag (dashed). Order: 40-man first, by number; then invitees by name.
-- `Top-30 prospect` tag (`#fbe9dd` / `#e9b9a3` / `#9a3818`) only if the backend reports a prospect rank; otherwise don't render it.
+- **No prospect tag** (rev 2): there's no ranking source. Remove any prospect-rank code and the `prospectRank` field use.
 - Under the groups: `Dashed = non-roster invitee (on a minor-league deal, invited to big-league camp).`
 
 ## 5. Right column (340px; stacks under the roster below 980px)
@@ -28,5 +28,5 @@ When league status `lockout.active`: a gold notice (`#fbf3df` / `#e6d3a1`, label
 
 ## Acceptance
 - [ ] Tab appears only while camp data exists; header stats per §2.
-- [ ] Groups, ordering, solid vs dashed tiles, tags per §4; no prospect tag without data.
+- [ ] Groups, ordering, solid vs dashed tiles, Invitee tag per §4; no prospect tag.
 - [ ] Battles and camp dates per §5; lockout notice and `Locked out` tags only during a lockout.
