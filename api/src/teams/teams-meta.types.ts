@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ * Copyright (c) 2025 - 2026 Pete DeLine. All rights reserved.
  *
  * This file is part of Scorebook, proprietary software
  * owned by Pete DeLine.
@@ -18,3 +18,4 @@ export type TeamMeta = {
 };
 
 export type TeamMetaIndex = ReadonlyMap<string, TeamMeta>; // key = abbr
+
