@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Diamond corner coordinates, field viewBox 0 0 100 100 — matches the geometry
 // baked into public/scorebook-cell.js. That file is loaded as a plain <script>
 // (not a module) so it can't import this; keep the two numerically in sync.

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import type { GameRow } from './types';
 
 const API = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';

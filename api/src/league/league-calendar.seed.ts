@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import type { LeagueCalendarEventDto } from './dtos/league-status.dto';
 
 // The editorial Key dates seeded for 2026–27 (PROMPT_api_offseason.md §6),

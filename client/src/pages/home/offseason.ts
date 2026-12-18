@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { LeagueCalendarEventDto, LeagueStatusDto, OffseasonDto } from "@bitslinger21/scorebook-client";
 import { monDay } from "../../components/transactions/txPaging";

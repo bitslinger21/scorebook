@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Column, Entity, Index, PrimaryColumn } from 'typeorm';
 
 // One player in one MLB transaction (PROMPT_api_transactions.md §2–§3).

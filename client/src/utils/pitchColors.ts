@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 const PITCH_COLORS: Record<string, string> = {
   FF: "#e53e3e", // 4-Seam Fastball
   SI: "#c53030", // Sinker

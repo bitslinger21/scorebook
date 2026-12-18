@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // The player-page Upcoming tab's state (PROMPT_upcoming_empty.md). When kind
 // is "games" the tab renders the normal rail; otherwise it renders one card of
 // a "why" sentence plus only the facts that are known.

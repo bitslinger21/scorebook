@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Sends every MLB Stats API request through a relay when one is configured.
 //
 // MLB refuses requests from DigitalOcean's addresses (406 from its origin,

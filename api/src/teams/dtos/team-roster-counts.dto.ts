@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { ApiProperty } from '@nestjs/swagger';
 
 /** MLB's roster counts for one club; nothing decided by season here. */

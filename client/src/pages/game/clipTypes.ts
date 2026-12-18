@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Mirror of the server-side ClipDto (PROMPT_video_clips.md §6b).
 export interface ClipWire {
   id: string;

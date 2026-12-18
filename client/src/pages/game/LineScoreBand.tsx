@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Fragment, useEffect, useRef, useState } from "react";
 import type { ReactElement, ReactNode } from "react";
 import type { GameViewDto, BoxScoreDto } from "@bitslinger21/scorebook-client";

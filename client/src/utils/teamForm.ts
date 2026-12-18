@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // A team's recent form from its dated games — regular season AND postseason
 // together (GET /games/season?postseason=true), so "last 10" and the streak
 // run into October instead of stopping at the regular season's end

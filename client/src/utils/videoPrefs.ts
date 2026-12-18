@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // "Autoplay video" preference (Settings). Covers every in-app player: game
 // view clips and the postseason drawer's recaps. On by default — the
 // behavior both had before this was a setting.

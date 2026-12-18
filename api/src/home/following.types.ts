@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 export type FollowState = 'live' | 'final' | 'scheduled' | 'idle';
 
 // One layer of a Following card (PROMPT_video_clips.md §3a): a label plus two

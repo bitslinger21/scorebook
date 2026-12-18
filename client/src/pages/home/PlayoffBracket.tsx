@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Fragment, useCallback, useRef, useState } from "react";
 import type { ReactElement } from "react";
 import { TeamDot } from "../../components/primitives/TeamDot";

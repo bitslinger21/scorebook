@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Approximate MLB league-wide averages used for comparison displays (Stats tab
 // League column, split deltas, matchup-splits deltas). No real league-average
 // endpoint exists yet — hand-maintained, update yearly. Single source of truth

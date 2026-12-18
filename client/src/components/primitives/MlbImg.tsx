@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { useEffect, useState } from 'react';
 import type { CSSProperties, ReactElement } from 'react';
 import { MLB_PLAYER_PHOTOS } from '../../utils/mlbAssets';

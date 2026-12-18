@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { LEGACY_TX_TYPES } from './transactions.types';
 
 // Which stored moves the follow-alert events carry (PROMPT_api_follow_alerts.md

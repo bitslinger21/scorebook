@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Alert detection for the header bell (PROMPT_alerts.md, F-009). Pure: one
 // game's raw live feed in, the stories and one-off moments it shows out. The
 // feed service (alert-feed.service.ts) owns state — which stories already

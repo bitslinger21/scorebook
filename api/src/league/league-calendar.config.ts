@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // League dates the MLB Stats API doesn't provide (PROMPT_api_transactions.md
 // §5). The seasons endpoint gives spring training, Opening Day, the
 // All-Star Game and the postseason; the trade deadline and the off-season

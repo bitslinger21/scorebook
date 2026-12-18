@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // GET /api/alerts/feed (PROMPT_alerts.md "Data"). Re-sending a storyId
 // updates that story in place; an ended story arrives as a new id with
 // live:false. The server decides `big` (pop-up vs tray-only).

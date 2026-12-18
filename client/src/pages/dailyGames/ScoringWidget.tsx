@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { useState, useRef, useEffect, useId } from 'react';
 import type { ReactElement } from 'react';
 import type { PitchMixData, WinProbData, FieldData, WeatherData } from '../../realtime/useRealtimeDailyGames';

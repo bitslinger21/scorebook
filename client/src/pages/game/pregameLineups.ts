@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import type { GameLineupsDto } from "@bitslinger21/scorebook-client";
 
 /** A clock time in the viewer's timezone, no zone label: "7:05p". */

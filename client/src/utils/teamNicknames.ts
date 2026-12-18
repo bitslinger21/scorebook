@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Team nickname (short) — unique across all 30 clubs.
 // Used in the line-score band where the fixed 132px column can't fit a full club name.
 // Keys cover both common abbreviation variants (e.g. KC/KCR, SD/SDP, SF/SFG, TB/TBR).

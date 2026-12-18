@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // The live situation as one short phrase — "1 out · runner on 2nd",
 // "2 outs · bases loaded", or "Middle of the 6th" between halves. Shared by
 // the postseason drawer, Home Following and the clip player's live strip.

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { useMemo } from "react";
 import type { LeagueStatusDto, TransactionDto } from "@bitslinger21/scorebook-client";
 import { transactionsApi } from "../../api/baseballApiClient";

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Pill } from '../../components/primitives/Pill';
 import { BroadcastLine } from '../../components/primitives/BroadcastLine';
 import './GameCardUpcoming.css';

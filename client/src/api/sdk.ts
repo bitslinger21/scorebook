@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // /client/src/api/sdk.ts
 import { Configuration, GamesApi } from "@bitslinger21/scorebook-client";
 // Pick the correct API class exported by your SDK.

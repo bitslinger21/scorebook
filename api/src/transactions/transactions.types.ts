@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Shared types for the transactions feed (PROMPT_api_transactions.md).
 
 export const LEVELS = ['MLB', 'AAA', 'AA', 'A+', 'A', 'ROK'] as const;

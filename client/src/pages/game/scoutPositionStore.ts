@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Session-scoped store for Scout mode play-head position, keyed by providerGameId.
 // Survives React Router navigation (in-memory) but is lost on hard refresh.
 // Extended from the PR-12 position-persistence design: the same record that

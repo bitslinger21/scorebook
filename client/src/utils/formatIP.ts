@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Convert MLB innings-pitched string (decimal thirds: "5.1", "5.2", "3.0")
 // to display form: "5 1/3", "5 2/3", "3". Even innings drop the fraction.
 export function formatIP(ip: string | null | undefined): string {

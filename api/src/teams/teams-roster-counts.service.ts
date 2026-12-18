@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Injectable, ServiceUnavailableException } from '@nestjs/common';
 import { TeamRosterCountsDto } from './dtos/team-roster-counts.dto';
 

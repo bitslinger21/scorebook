@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { Controller, Get, Param, Post, Query } from '@nestjs/common';
 import { PollerProducer } from './poller.producer';
 import { GameMeta, PollerService } from './poller.service';

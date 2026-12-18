@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Races (was briefly "September" — rejected: it read as a mistake outside
 // the season's last month, since the section is shown all year). Two
 // SEPARATE sections, not one shared band — a race has a cut line, a

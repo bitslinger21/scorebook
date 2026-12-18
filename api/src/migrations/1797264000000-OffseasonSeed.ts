@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 import { MigrationInterface, QueryRunner } from 'typeorm';
 
 // PROMPT_api_offseason.md §3: seed the editorial off-season records so Home

@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Trimmed real MLB Stats API responses saved during §1 (Dec 2026):
 //  transactions.sample.json  /v1/transactions rows, one or two per typeCode
 //                            and per description family, plus full trades

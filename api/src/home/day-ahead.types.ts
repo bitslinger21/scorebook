@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Day ahead — the What's Hot section's fallback body/tail
 // (PROMPT_home_layout.md §A4). A SHORTLIST of today's games picked by a
 // lower-bar significance heuristic, never "the first four by start time" —

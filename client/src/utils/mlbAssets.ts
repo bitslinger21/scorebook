@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Switches for the MLB-owned images the browser loads directly from MLB's CDN:
 // player photos (img.mlbstatic.com) and team logos (www.mlbstatic.com).
 // Stats data is unaffected — that comes from the API.

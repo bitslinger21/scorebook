@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // MLB's innings-pitched notation is thirds, not decimal tenths — "5.2" means
 // 5 and 2/3 innings (17 outs), not 5.2 innings.
 export function ipToOuts(ip: string): number {

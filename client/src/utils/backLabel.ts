@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 const NAV_ROUTES = new Set(["/", "/games", "/teams", "/leaders", "/standings", "/settings"]);
 
 // The contextual return renders only when the previous screen was a specific

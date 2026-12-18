@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Postseason bracket + series drawer (PROMPT_postseason_bracket.md). Replaces
 // Races on Home once all 12 berths are clinched — a condition, not a date.
 //

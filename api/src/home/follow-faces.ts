@@ -1,3 +1,10 @@
+/*
+ * Copyright (c) 2025-2027 Pete DeLine. All rights reserved.
+ *
+ * This file is part of Scorebook, proprietary software
+ * owned by Pete DeLine.
+ */
+
 // Home Following layers (PROMPT_video_clips.md §3a): every layer is a label +
 // two content lines at a fixed height, so cycling never moves the rail.
 //   TODAY     — the game today (live / final / tonight), or "No game today"
