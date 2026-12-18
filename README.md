@@ -107,7 +107,7 @@ The UI follows a design handoff. Before changing anything in `client/`, read `cl
 
 ## Copyright and Licensing
 
-Copyright © 2026 Pete DeLine. All rights reserved.
+Copyright © 2025-2027 Pete DeLine. All rights reserved.
 
 Scorebook is proprietary software owned and independently developed by Pete DeLine.
 
